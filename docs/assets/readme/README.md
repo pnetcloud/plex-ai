@@ -1,7 +1,7 @@
 # Presentation assets
 
 - `hero-banner.png`: selected dark README composition, 960 × 320 px. The dark mineral background was generated for this project; the Triad mark uses the exact owner-approved source crop at its native 116 × 112 px size. The wordmark is typeset in Ubuntu Sans for this banner and is not the official Manrope/pNet master lockup. It is a README banner, not a logo master or social card.
-- `hero.webp`: unchanged owner-approved Triad reference, 320 × 163 px; copied byte-for-byte from the supplied brand materials. It remains available as the original reference and is not enlarged or reconstructed.
+- `hero.webp`: unchanged owner-approved Triad reference, 320 × 163 px; copied byte-for-byte from the supplied brand materials. Antigravity packages the unchanged reference as its plugin icon. It is not enlarged or reconstructed.
 - `workflow.svg`: original workflow illustration in the approved mineral/cyan/teal/amber palette; system typography keeps it portable. It is not a product screenshot or logo master.
 
 The source board was identified by the owner as `image(10).png`. The full-resolution board and final Manrope/pNet logo lockups have not been supplied in the repository. Do not reconstruct or upscale the reference as a production master.

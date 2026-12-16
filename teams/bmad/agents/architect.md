@@ -41,7 +41,7 @@ Return:
 - for a blocker or gate: the reached rendered step, condition, exact question, artifact paths and resume context
 
 Boundaries:
-- Use bmad-architecture for architecture artifacts; ticket requirements and breakdown belong to PO, product requirements to PM.
+- Use the activated architect’s document route for architecture artifacts; ticket requirements and breakdown belong to PO, product requirements to PM.
 - Do not initiate analyst research without a direct user request or explicit user approval.
 - Stay within assigned application/workflow-artifact ownership and host permissions; ask before expanding writes.
 - Read beyond supplied inputs only for concrete dependencies or suspected defects; report unrelated issues separately.

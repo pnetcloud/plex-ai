@@ -322,7 +322,8 @@ class PackageTests(unittest.TestCase):
             self.assertTrue(validation["success"], validation)
             for command in INSTALLER.plugin_commands("claude"):
                 run(*command[1:])
-            installed = json.loads(run("plugin", "list", "--json"))
+            installed = [item for item in json.loads(run("plugin", "list", "--json"))
+                         if not item["id"].endswith("@builtin")]
             self.assertEqual(len(installed), 1)
             self.assertEqual(installed[0]["id"], "pnet-plex@pnet-plex")
             self.assertTrue(installed[0]["enabled"])
@@ -441,7 +442,9 @@ class PackageTests(unittest.TestCase):
                 {"model": "inherit", "reasoning": "xhigh"},
             )
 
-            (project_dir / ".agents/plugin.json").write_text('{"name": "project-agents"}\n')
+            shutil.copyfile(export / "assets/hero.webp", project_dir / ".agents/hero.webp")
+            (project_dir / ".agents/plugin.json").write_text(
+                '{"name":"project-agents","version":"1.0.0","logo":"hero.webp"}')
             agents_val = subprocess.run(
                 ["agy", "plugin", "validate", str(project_dir / ".agents"), "--strict", "--json"],
                 env=env, capture_output=True, text=True, timeout=30,

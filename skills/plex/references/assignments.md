@@ -217,10 +217,11 @@ host completion event before closing work; a progress message is never completio
   repeated status requests. Otherwise obtain a concrete changed technical step;
   route only a demonstrated unresolved decision to its owner. Do not restart Build,
   add a manager cycle or stop a live worker solely because the task is taking time.
-- Use interruptible waits within host limits and back off unchanged polls. A wait
-  timeout is not a new result and does not justify another worker message. User
-  updates report verified changes, decisions or blockers; honor required host update
-  cadence without inventing progress from unchanged observations.
+- Prefer completion notifications. Otherwise use interruptible waits; after an
+  unchanged timeout, double the next wait up to the host limit or next required
+  update. Reset on new evidence or user input. A timeout alone triggers no ping,
+  reassignment or restart. Waiting on workflow children is not evidence of drift.
+  Honor host update cadence; distinguish activity from verified results.
 
 ## Help and continuation
 

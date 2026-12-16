@@ -50,7 +50,7 @@ Docker 检查使用不含 uv、questionary 或客户端 CLI 的纯 Python 环境
 
 ## 仓库开发的 BMad 环境
 
-通过客户端管理器安装指定的官方 BMad 技能和插件，然后在仓库中使用已安装 Toolbox 的 `bmad` 配置流程。
+通过客户端管理器安装指定的官方 BMad 技能和插件，然后在仓库中使用已安装 Core Tools 的 `bmad` 配置流程。
 它会生成 `_bmad/`；共享定制指向 `docs/` 与 `_bmad-output/`。
 不要从 vendor 源码复制运行时，也不要创建第二套初始化机制。
 

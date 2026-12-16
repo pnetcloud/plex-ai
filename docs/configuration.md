@@ -96,10 +96,9 @@ Catalog entries do not eagerly activate skills, install BMad or grant approval.
 Workflow procedures remain in installed BMad. Edit the team catalog and refresh
 setup after changes; existing snapshots do not update automatically.
 
-Before installing official BMad user skills, setup checks the pinned source catalog
-and stops before writing if a requested skill is unavailable. It installs only
-missing skills, keeps valid existing files, and can be retried after a partial
-installation without reinstalling skills that already succeeded.
+Codex uses the official `bmad-core-tools` and `bmad-method` plugins. Claude Code and Antigravity install missing skills from the BMad 7.2.1 catalog. Valid existing skills are preserved.
+
+`plex status` reports local Core, ticket and lint files. Check the selected workflow in the client. Use `--init-bmad` to repair missing Method scripts. For ticket trees, PO checks coverage with `tickets.py trace` when supported. Lint warnings are advisory.
 
 Vendor-specific IDs such as `openai-plus` or `google-anthropic-plus` are available
 through single-client `--host` setup and the resolver. Multi-client `--client` setup

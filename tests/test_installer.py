@@ -396,6 +396,9 @@ class InstallerTests(unittest.TestCase):
                 patch.object(installer, "plan_bmad_init") as plan:
             self.assertEqual(installer.main(["--project", temp, "--host", "codex", "--scope", "project",
                                              "--team", "bmad", "--init-bmad", "--dry-run"]), 0)
+            with patch.object(installer, "run", side_effect=AssertionError("preview ran a command")):
+                self.assertEqual(installer.main(["--project", temp, "--host", "codex", "--scope", "project",
+                                                 "--team", "bmad", "--install-bmad", "--dry-run"]), 0)
             plan.assert_not_called()
             self.assertEqual(list(Path(temp).iterdir()), [])
 
@@ -472,15 +475,58 @@ class InstallerTests(unittest.TestCase):
             with patch.object(installer, "bmad_user_skills", return_value=root), \
                     patch.object(installer, "run", side_effect=AssertionError("unnecessary command")), \
                     patch.object(installer.shutil, "which", side_effect=AssertionError("unnecessary npx check")):
-                installer.install_bmad_dependencies(ROOT, "codex")
+                installer.install_bmad_dependencies(ROOT, "claude")
             incomplete = root / "bmad-agent-po"
             (incomplete / "SKILL.md").unlink()
             (incomplete / "notes.txt").write_text("user data")
             with patch.object(installer, "bmad_user_skills", return_value=root), \
                     patch.object(installer, "run", side_effect=AssertionError("must not overwrite")):
                 with self.assertRaisesRegex(ValueError, "left unchanged"):
-                    installer.install_bmad_dependencies(ROOT, "codex")
+                    installer.install_bmad_dependencies(ROOT, "claude")
             self.assertEqual((incomplete / "notes.txt").read_text(), "user data")
+
+    def test_codex_bmad_install_uses_official_plugins_without_copying_skills(self):
+        spec = importlib.util.spec_from_file_location("plex_bmad_codex_plugins", ROOT / "setup.py")
+        installer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(installer)
+        plugin_names = ("bmad-core-tools", "bmad-method")
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            home = Path(temp).resolve()
+            codex_home = home / ".codex"
+            installed = []
+
+            def run(command, project):
+                self.assertEqual(project, ROOT)
+                self.assertEqual(command[:2], ["codex", "plugin"])
+                if command[2:] == ["list", "--json", "--marketplace", "bmad"]:
+                    return json.dumps({"installed": installed})
+                if command[2:] == ["marketplace", "list", "--json"]:
+                    market = {"name": "bmad", "marketplaceSource": {"source": installer.BMAD_CODEX_MARKETPLACE}}
+                    return json.dumps({"marketplaces": [market] if installed else []})
+                if command[2] == "marketplace":
+                    self.assertEqual(command[3:], ["add", installer.BMAD_CODEX_MARKETPLACE, "--json"])
+                    return "{}"
+                self.assertEqual(command[2], "add")
+                name = command[3].removesuffix("@bmad")
+                self.assertIn(name, plugin_names)
+                marker = codex_home / "plugins/cache/bmad" / name / "7.2.1/skills" / (
+                    "bmod-" + name.removeprefix("bmad-")) / "SKILL.md"
+                marker.parent.mkdir(parents=True)
+                marker.write_text("fixture")
+                installed.append({"name": name, "marketplaceName": "bmad", "installed": True,
+                                  "enabled": True, "version": "7.2.1"})
+                return "{}"
+
+            with (patch.dict(os.environ, {"HOME": str(home), "CODEX_HOME": str(codex_home)}),
+                  patch.object(installer, "host_cli", return_value="codex"),
+                  patch.object(installer, "run", side_effect=run) as command):
+                installer.install_bmad_dependencies(ROOT, "codex")
+                self.assertEqual([x["name"] for x in installed], list(plugin_names))
+                self.assertFalse((home / ".agents/skills").exists())
+                command.reset_mock()
+                installer.install_bmad_dependencies(ROOT, "codex")
+                self.assertEqual(command.call_count, 2)
+                self.assertTrue(all("list" in call.args[0] for call in command.call_args_list))
 
     def test_missing_bmad_plugins_offer_installation_or_clean_cancel(self):
         spec = importlib.util.spec_from_file_location("plex_bmad_offer", ROOT / "setup.py")
@@ -492,7 +538,7 @@ class InstallerTests(unittest.TestCase):
                 project = Path(temp).resolve()
                 plan = {"skill": project / "installed/bmad", "command": [], "answers": {}}
                 def choose(label, choices, default):
-                    if label == "Install required official BMad skills for this user?":
+                    if label == "Install required official BMad dependencies for this user?":
                         return answer
                     return "yes" if label == "Apply this plan?" else default
                 def initialize(project, plan):
@@ -546,6 +592,13 @@ class InstallerTests(unittest.TestCase):
                 self.assertFalse((project / "_bmad").exists())
                 installer.initialize_bmad(project, plan)
             self.assertTrue(installer.bmad_runtime_ready(project))
+            self.assertFalse(installer.needs_bmad_init(project, False))
+            self.assertTrue(installer.needs_bmad_init(project, True))
+            method = project / "_bmad/method/scripts"
+            method.mkdir(parents=True)
+            (method / "tickets.py").touch()
+            self.assertFalse(installer.needs_bmad_init(project, True))
+            self.assertFalse(installer.bmad_runtime_files(project)["spec_lint"])
             self.assertFalse(paths[0].exists())
 
     def test_bmad_setup_discovery_requires_enabled_installed_codex_plugin(self):
@@ -556,21 +609,78 @@ class InstallerTests(unittest.TestCase):
             home = Path(temp).resolve()
             project = home / "project"
             project.mkdir()
-            skill = home / ".codex/plugins/cache/bmad/bmad-toolbox/1.0.0/skills/bmad"
+            skill = home / ".codex/plugins/cache/bmad/bmad-core-tools/7.2.1/skills/bmad"
             for name in ("SKILL.md", "module-manifest.toml", "scripts/setup.py", "assets/config.template.toml"):
                 target = skill / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text("fixture")
-            entry = {"name": "bmad-toolbox", "installed": True, "enabled": True,
-                     "marketplaceName": "bmad", "version": "1.0.0"}
-            with patch.dict(os.environ, {"HOME": str(home), "CODEX_HOME": str(home / ".codex")}), \
-                    patch.object(installer, "run", return_value=json.dumps({"installed": [entry]})):
+            marker = skill.parent / "bmod-core-tools/SKILL.md"
+            marker.parent.mkdir()
+            marker.write_text("fixture")
+            entry = {"name": "bmad-core-tools", "installed": True, "enabled": True,
+                     "marketplaceName": "bmad", "version": "7.2.1"}
+            method = {**entry, "name": "bmad-method"}
+            method_marker = home / ".codex/plugins/cache/bmad/bmad-method/7.2.1/skills/bmod-method/SKILL.md"
+            method_marker.parent.mkdir(parents=True)
+            method_marker.write_text("fixture")
+            with (patch.dict(os.environ, {"HOME": str(home), "CODEX_HOME": str(home / ".codex")}),
+                  patch.object(installer.shutil, "which", return_value="fixture"),
+                  patch.object(installer, "codex_bmad_marketplace", return_value=True),
+                  patch.object(installer, "bmad_plugin_inventory", return_value=[entry, method]) as inventory):
                 self.assertEqual(installer.find_bmad_skill(project, "codex"), skill)
-            for inventory in ({"installed": []}, {"installed": [{**entry, "enabled": False}]}):
-                with patch.dict(os.environ, {"HOME": str(home), "CODEX_HOME": str(home / ".codex")}), \
-                        patch.object(installer, "run", return_value=json.dumps(inventory)):
-                    with self.assertRaisesRegex(ValueError, "Install the official BMad Toolbox"):
-                        installer.find_bmad_skill(project, "codex")
+                with patch.object(installer, "run", return_value="[]"):
+                    plan = installer.plan_bmad_init(project, "codex", None, False)
+                    self.assertEqual(plan["command"].count("--root"), 2)
+                    explicit = installer.plan_bmad_init(project, "codex", skill, False)
+                    self.assertEqual(explicit["command"], plan["command"])
+                    inventory.return_value = [
+                        {"id": item["name"]+"@bmad", "scope": "user", "version": "7.2.1",
+                         "enabled": True, "installPath": str(root.parent)}
+                        for item, root in [(entry, skill.parent), (method, method_marker.parent.parent)]]
+                    self.assertEqual(installer.plan_bmad_init(project, "claude", skill, False)["command"],
+                                     plan["command"])
+                    with self.assertRaisesRegex(ValueError, "Method runtime missing"):
+                        installer.initialize_bmad(project, plan)
+                inventory.return_value = [entry]
+                with self.assertRaisesRegex(installer.BMadNotInstalled, "Core Tools and Method"):
+                    installer.find_bmad_skill(project, "codex")
+                inventory.return_value = [{**entry, "enabled": False}]
+                with self.assertRaisesRegex(ValueError, "disabled"):
+                    installer.find_bmad_skill(project, "codex")
+                inventory.return_value = []
+                with self.assertRaises(installer.BMadNotInstalled):
+                    installer.find_bmad_skill(project, "codex")
+                old = project / ".agents/skills/bmad"
+                shutil.copytree(skill, old)
+                self.assertEqual(installer.find_bmad_skill(project, "codex"), old)
+                inventory.return_value = [entry, method]
+                self.assertEqual(installer.find_bmad_skill(project, "codex"), skill)
+                self.assertEqual(installer.find_bmad_skill(project, "codex", old), old)
+
+    def test_bmad_antigravity_global_skill_precedence(self):
+        spec = importlib.util.spec_from_file_location("installer", ROOT / "setup.py")
+        installer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(installer)
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, {"HOME": temp}):
+            home = Path(temp).resolve()
+            self.assertEqual(installer.bmad_user_skills("antigravity"), home / ".agents/skills")
+            for folder in (".gemini/antigravity/skills", ".agents/skills", ".gemini/config/skills"):
+                skill = home / folder / "bmad"
+                for name in ("SKILL.md", "bmod.toml", "scripts/setup.py", "assets/config.template.toml"):
+                    (skill / name).parent.mkdir(parents=True, exist_ok=True)
+                    (skill / name).touch()
+                self.assertEqual(installer.find_bmad_skill(home / "project", "antigravity"), skill)
+
+    def test_bmad_codex_foreign_marketplace_preserved(self):
+        spec = importlib.util.spec_from_file_location("installer", ROOT / "setup.py")
+        installer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(installer)
+        foreign = {"name": "bmad", "marketplaceSource": {"source": "other"}}
+        with patch.object(installer, "run", return_value=json.dumps({"marketplaces": [foreign]})) as run:
+            with self.assertRaisesRegex(ValueError, "differs"):
+                installer.install_bmad_dependencies(ROOT, "codex")
+            self.assertEqual(run.call_count, 1)
+            self.assertIn("list", run.call_args.args[0])
 
     def test_interactive_bmad_init_can_be_cancelled_without_writes(self):
         spec = importlib.util.spec_from_file_location("plex_installer", ROOT / "setup.py")

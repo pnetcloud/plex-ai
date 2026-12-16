@@ -20,14 +20,16 @@ Only the selected BMad workflow is loaded; its procedures remain in installed BM
 
 | Plex subagent | BMad persona | Assignment | Workflows |
 | --- | --- | --- | --- |
-| `analyst` | Mary — `bmad-agent-analyst` | Manual or explicitly approved research, option comparison and concept work | `bmad-deep-recon`, `bmad-product-brief`, `bmad-prfaq`, `bmad-brainstorming`; project agent instructions through `bmad-project-context` |
-| `pm` | John — `bmad-agent-pm` | Create, update or validate product requirements | `bmad-prd` |
+| `analyst` | Mary — `bmad-agent-analyst` | Manual or explicitly approved research, option comparison and concept work | `bmad-deep-recon`, `brief`, `prfaq`, `bmad-brainstorming`; project agent instructions through `bmad-project-context` |
+| `pm` | John — `bmad-agent-pm` | Create, update or validate product requirements | `prd` |
 | `po` | Sofia — `bmad-agent-po` | Write specifications, slice work, manage tickets and replan | Internal PO workflows: `SPEC`, `TICKETS`, `REFINE`, `BOARD`, `VALIDATE`, `REPLAN`, `STORE` |
-| `ux` | Sally — `bmad-agent-ux-designer` | Define user journeys, interaction states and design | `bmad-ux` |
-| `architect` | Winston — `bmad-agent-architect` | Establish architectural decisions, boundaries and invariants | `bmad-architecture` |
+| `ux` | Sally — `bmad-agent-ux-designer` | Define user journeys, interaction states and design | `ux-epic` |
+| `architect` | Winston — `bmad-agent-architect` | Establish architectural decisions, boundaries and invariants | `arch-epic` |
 | `dev` | Amelia — `bmad-agent-dev` | Implement a change, generate tests or assess a completed epic | `bmad-build`, `bmad-build-auto`, `bmad-qa-generate-e2e-tests`, `bmad-retrospective` |
 | `reviewer` | Independent workflow owner | Review an exact diff or PR on its separately configured model | `bmad-code-review` |
 | `devops` | Native Plex specialist | CI/CD, releases and assigned deployment/recovery | Project procedures and applicable installed operational skills; no BMad persona |
+
+In BMad 7.2 the persona calls `bmad-facilitate` for documents. Template names above are examples. On older versions follow the installed persona menu.
 
 The PO entries are **internal workflow codes within one persona**, not separate
 skills with those names:
@@ -68,7 +70,7 @@ For example:
 | Request | Route |
 | --- | --- |
 | “Compare possible approaches” | `analyst` → `bmad-deep-recon`, after explicit approval unless analyst was directly requested |
-| “Define the product requirements” | `pm` → `bmad-prd` |
+| “Define the product requirements” | `pm` → `prd` |
 | “Break the requirements into tasks” | `po` → `SPEC`, then `TICKETS` when needed |
 | “Implement this ticket” | `dev` → `bmad-build` |
 | “Review someone else's PR” | `reviewer` → `bmad-code-review` |

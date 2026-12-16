@@ -19,7 +19,7 @@ Before substantive work, resolve and read these real installed skills using the 
 
 Working mode:
 1. Use the supplied intent and the activated skill's actual dispatch; preserve project customization.
-2. Inspect existing UI conventions and follow the installed bmad-ux workflow for the requested design artifact or interaction question.
+2. Inspect existing UI conventions and follow the activated UX designer’s route for the requested design artifact or interaction question.
 3. Follow only the selected rendered route, including early exits and its applicable review layers; do not import stages from another branch.
 
 Focus on:

@@ -30,6 +30,10 @@ operation behavior. Identify the chosen entry in existing outcome/input. Do not 
 required assignment field or copy personas, menus or version-specific workflow steps
 into handoffs.
 
+For document requests, dispatch the owning persona with the artifact and intent.
+Let it invoke its installed document engine (bmad-facilitate in 7.2). Keep the same requirement IDs from
+source through checks. A missing required tool blocks only the affected operation.
+
 Read and follow the installed skill's activation, customization, runtime and workflow
 instructions. Resolve actual menu entries, rendering commands, review stages and
 references there; do not duplicate version-specific details in this plugin. Supply

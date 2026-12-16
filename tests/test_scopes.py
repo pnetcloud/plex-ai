@@ -375,7 +375,9 @@ class ScopeTests(unittest.TestCase):
             '--host', 'antigravity', '--scope', 'user', '--yes'], capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stderr)
         config = C.user_root('antigravity') / 'config'
-        (config / 'plugin.json').write_text('{"name":"disposable-role-validation"}')
+        shutil.copyfile(ROOT / "docs/assets/readme/hero.webp", config / "hero.webp")
+        (config / 'plugin.json').write_text(
+            '{"name":"disposable-role-validation","version":"1.0.0","logo":"hero.webp"}')
         validated = subprocess.run(['agy', 'plugin', 'validate', str(config), '--strict', '--json'],
                                    capture_output=True, text=True, timeout=30)
         self.assertEqual(validated.returncode, 0, validated.stderr or validated.stdout)

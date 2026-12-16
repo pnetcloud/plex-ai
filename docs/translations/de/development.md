@@ -55,7 +55,7 @@ Eine Veröffentlichung erfordert den Erfolg aller Jobs dieses Workflows.
 ## BMad für die Repository-Entwicklung
 
 Die vorgesehenen offiziellen BMad-Skills/Plugins über den Clientmanager installieren,
-dann den Setup-Ablauf des installierten Toolbox-`bmad` aus dem Repository nutzen.
+dann den Setup-Ablauf des installierten Core-Tools-`bmad` aus dem Repository nutzen.
 Er erzeugt `_bmad/`; gemeinsame Anpassungen verweisen auf `docs/` und `_bmad-output/`.
 Keine Runtime aus Vendor-Checkouts kopieren und keinen zweiten Bootstrap erfinden.
 

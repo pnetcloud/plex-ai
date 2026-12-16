@@ -145,6 +145,9 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("bmad-build-auto", {item["skill"] for item in resolved["workflows"]["dev"]})
         unavailable = {"bmad-spec", "bmad-create-epics-and-stories",
                        "bmad-sprint-planning", "bmad-correct-course"}
+        unavailable.update({"bmad-architecture", "bmad-prd", "bmad-ux", "bmad-prfaq", "bmad-product-brief"})
+        for role in ("analyst", "pm", "ux", "architect"):
+            self.assertIn(resolved["skills"][role][0], {item["skill"] for item in resolved["workflows"][role]})
         catalog_skills = {entry["skill"] for entries in resolved["workflows"].values() for entry in entries}
         self.assertTrue(unavailable.isdisjoint(catalog_skills))
         self.assertIn("bmad-walkthrough", {item["skill"] for item in resolved["workflows"]["dev"]})

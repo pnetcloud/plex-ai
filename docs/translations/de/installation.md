@@ -91,14 +91,16 @@ Vor dem Download erscheinen die aktuelle Quellversion und das gewählte Ziel, et
 
 ## BMad
 
-Node.js/npm und uv erforderlich. Team `bmad` im Menü wählen oder ausführen:
+Für die Einrichtung ist uv erforderlich. Claude Code und Antigravity benötigen zusätzlich Node.js und npm.
 
 | Aufgabe | Befehl |
 |---|---|
-| Ausgewählte offizielle Skills und Projekt-Runtime installieren | `plex --team bmad --client codex --install-bmad` |
+| Offizielle Plugins installieren und Projekt initialisieren | `plex --team bmad --client codex --install-bmad` |
 | Mit vorhandenen Skills initialisieren | `plex --team bmad --client codex --init-bmad` |
 
-Skills gelten benutzerweit. Setup prüft zuerst die fixierte Quelle, installiert nur fehlende ausgewählte Skills und erhält gültige vorhandene Dateien. Unvollständige Skill-Pfade bleiben unverändert und stoppen Setup zur Prüfung. Die Runtime gehört zum Projekt. Installierte Abhängigkeiten/Runtime bleiben bei Abbruch oder späterem Fehler erhalten. Ohne Rückfragen `--project . --yes` ergänzen: angezeigte BMad-Standardwerte werden akzeptiert.
+Codex nutzt die offiziellen Plugins `bmad-core-tools` und `bmad-method`. Für Claude Code und Antigravity ergänzt Setup fehlende Skills aus dem Katalog von BMad 7.2.1 und behält gültige vorhandene Skills.
+
+Die Abhängigkeiten gelten für alle Projekte des Benutzers. Die Initialisierung betrifft das aktuelle Projekt. Beides bleibt bei Abbruch oder späteren Fehlern erhalten. Mit `--project . --yes` gelten die Standardwerte.
 
 Setup migriert gültige Koordinatorzustände im gewählten Installationsbereich
 automatisch von JSON nach Markdown mit den bestehenden Sicherungen und Rollback.
@@ -175,7 +177,7 @@ Ausgelassene Einstellungen behalten ihre Werte. Jeder angewendete Preset speiche
 
 | Option | Zweck |
 |---|---|
-| `--install-bmad` | Ausgewählte benutzerweite Skills und fehlende Runtime autorisieren. |
+| `--install-bmad` | Gemeinsame Abhängigkeiten und Projektinitialisierung zulassen. |
 | `--init-bmad` | Runtime mit installiertem offiziellem Setup initialisieren. |
 | `--bmad-skill PATH` | Expliziter Pfad zum installierten BMad-Setup-Skill. |
 

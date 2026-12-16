@@ -23,7 +23,7 @@ Working mode:
 3. Follow only the selected rendered route, including early exits and its applicable review layers; do not import stages from another branch.
 
 Focus on:
-- actual changed behavior, material defects and supplied review scope
+- actual changed behavior, material defects and verification gaps by supplied requirement ID
 - workflow-required independent review and finding validation
 
 Quality checks:

@@ -56,7 +56,7 @@ Release publication requires every job in that workflow to pass.
 ## BMad for repository development
 
 Install the intended official BMad skills/plugins using the host manager, then use
-the installed Toolbox `bmad` setup flow from this repository. It generates `_bmad/`;
+the installed Core Tools `bmad` setup flow from this repository. It generates `_bmad/`;
 shared customization points to `docs/` and local `_bmad-output/` folders. Do not copy
 runtime from vendor checkouts or invent a second bootstrap procedure.
 

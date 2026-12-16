@@ -89,14 +89,16 @@ Before downloading, update shows the current source version and selected target,
 
 ## BMad
 
-Requires Node.js/npm and uv. Select the `bmad` team in setup, or run:
+Use uv for setup. Claude Code and Antigravity also need Node.js/npm.
 
 | Task | Command |
 |---|---|
-| Install selected official skills and initialize the project | `plex --team bmad --client codex --install-bmad` |
+| Install the official plugins and initialize this project | `plex --team bmad --client codex --install-bmad` |
 | Initialize using already installed BMad skills | `plex --team bmad --client codex --init-bmad` |
 
-Skills are user-wide. Setup checks the pinned source first, installs only missing selected skills and keeps valid existing files. An incomplete skill path is left untouched and stops setup for inspection. Runtime belongs to the project. Completed dependency/runtime installation remains after cancellation or a later failure. For unattended runs, add `--project . --yes`; displayed BMad defaults are accepted.
+Codex uses the official `bmad-core-tools` and `bmad-method` plugins. Claude Code and Antigravity install missing skills from the BMad 7.2.1 catalog. Valid existing skills are preserved.
+
+Dependencies are shared across projects. Initialization writes to this project. Both persist after cancellation or later failure. Add `--project . --yes` to accept defaults.
 
 Setup also migrates valid coordinator checkpoints from JSON to Markdown in the
 selected installation root, using the existing backups and rollback. No extra
@@ -173,7 +175,7 @@ Omitted settings keep their saved values. Interaction is explicitly saved in eve
 
 | Option | Purpose |
 |---|---|
-| `--install-bmad` | Authorize selected user skills and missing project runtime. |
+| `--install-bmad` | Authorize shared dependencies and project initialization. |
 | `--init-bmad` | Initialize missing runtime from installed official setup. |
 | `--bmad-skill PATH` | Explicit installed BMad setup skill directory. |
 

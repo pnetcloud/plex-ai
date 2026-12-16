@@ -36,6 +36,7 @@ English is the maintained source; translations mirror these filenames.
 
 | Version | Changes |
 |---|---|
+| [v0.21.0](releases/v0.21.0.md) | BMad 7.2 · Runtime checks |
 | [v0.20.0](releases/v0.20.0.md) | Gemini 4 · Claude 5.5 |
 | [v0.19.4](releases/v0.19.4.md) | GPT-6.3 Astra for OpenAI Ultra and Ultra+ specialists in both teams. |
 | [v0.19.3](releases/v0.19.3.md) | GPT-6.2 Sol and Astra in both OpenAI team profiles. |

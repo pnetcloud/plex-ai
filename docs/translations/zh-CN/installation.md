@@ -90,14 +90,16 @@ Codex 原生角色选择还需要受信任的项目配置和新会话。安装�
 
 ## BMad
 
-需要 Node.js/npm 和 uv。在菜单选择 `bmad` 团队，或运行：
+安装需要 uv。Claude Code 和 Antigravity 还需要 Node.js 和 npm。
 
 | 任务 | 命令 |
 |---|---|
-| 安装选定官方技能并初始化项目 runtime | `plex --team bmad --client codex --install-bmad` |
+| 安装官方插件并初始化项目 | `plex --team bmad --client codex --install-bmad` |
 | 使用已安装技能初始化 | `plex --team bmad --client codex --init-bmad` |
 
-技能为用户共享。Setup 会先核对固定版本的来源，只安装缺失的所选技能并保留已有的有效文件。遇到不完整的技能目录时会保持原样并停止，等待检查。Runtime 属于项目。取消或后续失败时，已安装依赖/runtime 会保留。无人值守运行可添加 `--project . --yes`，接受显示的 BMad 默认值。
+Codex 使用官方插件 `bmad-core-tools` 和 `bmad-method`。Claude Code 和 Antigravity 从 BMad 7.2.1 目录安装缺失的技能，保留现有有效技能。
+
+依赖由当前用户的项目共享，初始化只作用于当前项目。取消或后续失败不会撤销这两项操作。添加 `--project . --yes` 即可接受默认值。
 
 Setup 还会在所选安装范围内自动将有效的协调器状态从 JSON 迁移为 Markdown，使用
 现有备份与回滚机制，无需额外确认。`plex status` 显示实际存储格式；有冲突或无效的
@@ -173,7 +175,7 @@ Codex 也可通过 `/plugins` 浏览器卸载插件。参见 [OpenAI 插件指�
 
 | 参数 | 用途 |
 |---|---|
-| `--install-bmad` | 授权安装选定用户级技能及缺失 runtime。 |
+| `--install-bmad` | 允许安装共享依赖并初始化项目。 |
 | `--init-bmad` | 使用已安装的官方 setup 初始化 runtime。 |
 | `--bmad-skill PATH` | 显式指定已安装的 BMad setup 技能目录。 |
 

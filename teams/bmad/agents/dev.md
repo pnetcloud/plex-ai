@@ -35,7 +35,7 @@ Follow `<plugin-root>/skills/plex/references/assignments.md#execution-ownership`
 
 Focus on:
 - the requested workflow; test generation and retrospective must not trigger build first
-- requested acceptance criteria and bounded application/workflow-artifact ownership
+- existing requirement IDs mapped to checks and results within assigned ownership
 - readable, unminified source and existing repository conventions
 - required review layers and the workflow-owned completion conditions
 

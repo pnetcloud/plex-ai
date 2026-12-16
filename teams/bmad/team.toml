@@ -21,12 +21,8 @@ skill = "bmad-deep-recon"
 description = "Research a topic or compare options using cited evidence."
 
 [[workflows.analyst]]
-skill = "bmad-product-brief"
-description = "Create, update or validate a product brief."
-
-[[workflows.analyst]]
-skill = "bmad-prfaq"
-description = "Test a product concept through a Working Backwards PRFAQ."
+skill = "bmad-agent-analyst"
+description = "Create, update or validate a product brief or Working Backwards PRFAQ through the analyst."
 
 [[workflows.analyst]]
 skill = "bmad-brainstorming"
@@ -37,7 +33,7 @@ skill = "bmad-project-context"
 description = "Set up, refresh or audit project agent instructions."
 
 [[workflows.pm]]
-skill = "bmad-prd"
+skill = "bmad-agent-pm"
 description = "Create, update or validate product requirements."
 
 [[workflows.po]]
@@ -76,11 +72,11 @@ operation = "STORE"
 description = "Configure ticket storage or connect a tracker."
 
 [[workflows.ux]]
-skill = "bmad-ux"
+skill = "bmad-agent-ux-designer"
 description = "Define user journeys, interaction states and product design."
 
 [[workflows.architect]]
-skill = "bmad-architecture"
+skill = "bmad-agent-architect"
 description = "Record technical boundaries, architectural decisions and invariants."
 
 [[workflows.dev]]

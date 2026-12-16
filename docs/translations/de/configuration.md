@@ -88,11 +88,9 @@ Der Katalog aktiviert nicht alle Skills, installiert kein BMad und ersetzt keine
 Freigabe. Die Abläufe bleiben im installierten BMad. Nach Katalogänderungen Setup
 aktualisieren; vorhandene Snapshots ändern sich nicht automatisch.
 
-Vor der Installation offizieller BMad-Benutzerskills prüft Setup den Katalog der
-fixierten Quelle und bricht vor Änderungen ab, wenn ein angeforderter Skill fehlt.
-Installiert werden nur fehlende Skills; gültige vorhandene Dateien bleiben erhalten.
-Nach einem Teilfehler kann Setup erneut ausgeführt werden, ohne bereits installierte
-Skills erneut anzufordern.
+Codex nutzt die offiziellen Plugins `bmad-core-tools` und `bmad-method`. Für Claude Code und Antigravity ergänzt Setup fehlende Skills aus dem Katalog von BMad 7.2.1 und behält gültige vorhandene Skills.
+
+`plex status` zeigt lokale Core-, Ticket- und Lint-Dateien. Den gewählten Workflow im Client prüfen. Fehlende Ticket-Skripte mit `--init-bmad` wiederherstellen. Der PO prüft die Anforderungsabdeckung im Ticketbaum mit `tickets.py trace`, sofern verfügbar. Lint-Hinweise sind Empfehlungen.
 
 Anbieterspezifische IDs wie `openai-plus` oder `google-anthropic-plus` sind über
 Einzelclient-Setup mit `--host` und den Resolver verfügbar. Multi-Client-Setup mit

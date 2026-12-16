@@ -348,6 +348,8 @@ def build_plugin(host):
             name = source.relative_to(ROOT).as_posix()
             if name.startswith(prefix):
                 target = name[len(prefix):]
+            elif host == "antigravity" and name == "docs/assets/readme/hero.webp":
+                target = "assets/hero.webp"
             elif source.relative_to(ROOT).parts[0] in ("skills", "teams") or name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
                 target = name
             else:
@@ -360,6 +362,8 @@ def build_plugin(host):
                 "skills/plex-setup/assets/AGENTS.md.template", "teams/pnet/team.toml",
                 "teams/pnet/profiles/inherit.toml",
                 "teams/pnet/coordinator.md", "teams/bmad/coordinator.md"}
+    if host == "antigravity":
+        required.add("assets/hero.webp")
     if not required <= files.keys():
         raise ValueError("Missing or unsafe public package files: incomplete plugin")
     package = ROOT / ".build/plugins" / host
@@ -444,10 +448,12 @@ def install_command():
         show_command('export PATH="$HOME/.local/bin:$PATH"')
 
 
-# This official skills revision includes PO; the plugin marketplace still lags it.
-BMAD_SKILLS_SOURCE = "https://github.com/bmad-code-org/BMAD-METHOD/tree/495ef6e0996d07b23359cc4d6c73a1aa2f3ba5ad/skills"
+# The standalone revision is retained for clients that use the Skills CLI.
+BMAD_SKILLS_SOURCE = "https://github.com/bmad-code-org/BMAD-METHOD/tree/5b9138e610fb5f9d16e302b4be3f5f031f440864/skills"
 SKILLS_CLI = "skills@1.7.4"
-BMAD_AGENTS = {"codex": "codex", "claude": "claude-code", "antigravity": "antigravity"}
+BMAD_AGENTS = {"claude": "claude-code", "antigravity": "antigravity"}
+BMAD_CODEX_MARKETPLACE = "https://github.com/bmad-code-org/bmad-plugins.git"
+BMAD_PLUGINS = ("bmad-core-tools", "bmad-method")
 
 
 class BMadNotInstalled(ValueError):
@@ -455,7 +461,10 @@ class BMadNotInstalled(ValueError):
 
 
 def bmad_plugin_inventory(project, host):
-    data = json.loads(run([host_cli(host), "plugin", "list", "--json"], project))
+    command = [host_cli(host), "plugin", "list", "--json"]
+    if host == "codex":
+        command += ["--marketplace", "bmad"]
+    data = json.loads(run(command, project))
     entries = data.get("installed") if host == "codex" and isinstance(data, dict) else data
     if not isinstance(entries, list):
         raise ValueError(f"Unsupported {host} plugin inventory for BMad discovery")
@@ -467,9 +476,78 @@ def bmad_plugin_id(item, host):
             else item.get("id"))
 
 
+def official_bmad_source(source):
+    return (isinstance(source, dict) and source.get("sourceType", "git") == "git"
+            and source.get("source") == BMAD_CODEX_MARKETPLACE)
+
+
+def codex_bmad_marketplace(project):
+    catalogs = json.loads(run([host_cli("codex"), "plugin", "marketplace", "list", "--json"], project))
+    entries = catalogs.get("marketplaces") if isinstance(catalogs, dict) else None
+    if not isinstance(entries, list) or not all(isinstance(m, dict) and m.get("name") for m in entries):
+        raise ValueError("Unsupported Codex marketplace inventory; check the client version.")
+    matches = [m for m in entries if m["name"] == "bmad"]
+    market = matches[0] if matches else None
+    if len(matches) > 1 or (market and not official_bmad_source(market.get("marketplaceSource"))):
+        raise ValueError("The configured bmad marketplace differs from the official Codex source.")
+    return market
+
+
+def bmad_plugin_roots(project, host):
+    """Use only the selected client's installed inventory, never scan cache versions."""
+    roots = {}
+    for item in bmad_plugin_inventory(project, host):
+        identity = bmad_plugin_id(item, host)
+        if identity not in {f"{name}@bmad" for name in (*BMAD_PLUGINS, "bmad-toolbox")}:
+            continue
+        name = identity.split("@")[0]
+        if host == "codex" and not item.get("installed"):
+            continue
+        if host == "codex" and "marketplaceSource" in item and not official_bmad_source(item["marketplaceSource"]):
+            raise ValueError(f"Unexpected source for {identity}; check the official marketplace.")
+        if host == "claude" and item.get("scope") != "user":
+            continue
+        if not item.get("enabled") or item.get("errors"):
+            if name == "bmad-toolbox":
+                continue
+            raise ValueError(f"Check disabled or unhealthy {identity}; plugins preserved.")
+        version = item.get("version")
+        if not isinstance(version, str) or version in {"", ".", ".."} or "/" in version or chr(92) in version:
+            raise ValueError("Invalid BMad plugin inventory path")
+        root = CONFIG.user_root(host) / "plugins/cache/bmad" / name / version / "skills"
+        if host == "claude" and item.get("installPath"):
+            root = Path(item["installPath"]) / "skills"
+            if not root.is_absolute():
+                raise ValueError("Invalid BMad plugin installation path")
+        if name in roots:
+            raise ValueError(f"Multiple enabled {identity} copies; check the client inventory.")
+        if name != "bmad-toolbox" and not (root / f"bmod-{name.removeprefix('bmad-')}" / "SKILL.md").is_file():
+            raise ValueError(f"Incomplete {identity} cache; repair it in the client.")
+        roots[name] = root
+    return roots
+
+
+def install_bmad_codex_plugins(project):
+    marketplace = codex_bmad_marketplace(project)
+    installed = bmad_plugin_roots(project, "codex") if marketplace else {}
+    missing = [name for name in BMAD_PLUGINS if name not in installed]
+    if not missing:
+        notice("Official BMad Codex plugins are already installed.", "ok")
+        return
+    codex = host_cli("codex")
+    if marketplace is None:
+        run([codex, "plugin", "marketplace", "add", BMAD_CODEX_MARKETPLACE, "--json"], project)
+    for name in missing:
+        command = [codex, "plugin", "add", f"{name}@bmad", "--json"]
+        show_command(command)
+        run(command, project)
+    if set(BMAD_PLUGINS) - bmad_plugin_roots(project, "codex").keys():
+        raise ValueError("Official BMad Codex plugin installation is incomplete.")
+
+
 def bmad_required_skills():
     team = CONFIG.named_file("teams", "bmad")
-    names = {"bmad", "bmod-method", "bmod-core-tools"}
+    names = {"bmad", "bmod-method", "bmod-core-tools", "bmad-facilitate"}
     names.update(name for bindings in team["skills"].values() for name in bindings)
     names.update(entry["skill"] for entries in team["workflows"].values() for entry in entries)
     return sorted(names)
@@ -513,14 +591,16 @@ def bmad_install_commands(host, skills=None):
 
 
 def bmad_user_skills(host):
-    if host == "codex":
+    if host in {"codex", "antigravity"}:
+        # Skills CLI's universal agents install into the shared global directory.
         return Path.home() / ".agents/skills"
-    if host == "antigravity":
-        return Path.home() / ".gemini/antigravity/skills"
     return CONFIG.user_root(host) / "skills"
 
 
 def install_bmad_dependencies(project, host):
+    if host == "codex":
+        install_bmad_codex_plugins(project)
+        return
     missing = bmad_missing_skills(host)
     if not missing:
         notice("All required official BMad skills are already installed; existing files were kept.", "ok")
@@ -533,6 +613,7 @@ def install_bmad_dependencies(project, host):
         raise ValueError("Pinned official BMad source does not provide required skills: "
                          f"{', '.join(unsupported)}. No user skills were changed.")
     heading("Install BMad dependencies")
+    field("Shared skills", bmad_user_skills(host))
     notice(f"Installing {len(missing)} missing official BMad skills for this user. Existing "
            "skills are kept; other projects share these user-level files. Installed plugins "
            "are not changed.", "warn")
@@ -552,6 +633,18 @@ def bmad_runtime_ready(project):
     return all((project / "_bmad/scripts" / name).is_file() for name in BMAD_RUNTIME_SCRIPTS)
 
 
+def bmad_runtime_files(project):
+    method = project / "_bmad/method/scripts"
+    return {"core_files": bmad_runtime_ready(project),
+            "tickets": (method / "tickets.py").is_file(),
+            "spec_lint": (method / "spec_lint.py").is_file()}
+
+
+def needs_bmad_init(project, repair):
+    files = bmad_runtime_files(project)
+    return not files["core_files"] or (repair and not files["tickets"])
+
+
 def find_bmad_skill(project, host, explicit=None):
     def usable(path):
         return (all((path / name).is_file() for name in
@@ -563,39 +656,35 @@ def find_bmad_skill(project, host, explicit=None):
         if not usable(path):
             raise ValueError(f"Not a BMad setup skill: {path}")
         return path
-    # Prefer project skills, then user skills; do not scan arbitrary cached versions.
-    for roots in ((project / ".agents/skills", project / CONFIG.host_dotdir(host) / "skills"),
-                  (bmad_user_skills(host), Path.home() / ".agents/skills", CONFIG.user_root(host) / "skills")):
+    plugins = {}
+    if host in {"codex", "claude"} and shutil.which(host_cli(host)):
+        if host == "claude" or codex_bmad_marketplace(project):
+            plugins = bmad_plugin_roots(project, host)
+    if all(name in plugins for name in BMAD_PLUGINS):
+        skill = plugins["bmad-core-tools"] / "bmad"
+        if not usable(skill):
+            raise ValueError("Incomplete BMad Core Tools setup skill; repair it in the client.")
+        return skill.resolve()
+    # Preserve standalone setups when the official plugin pair is absent.
+    locations = [(project / ".agents/skills", project / CONFIG.host_dotdir(host) / "skills")]
+    if host == "antigravity":
+        locations.append((CONFIG.user_root(host) / "config/skills",))
+    locations.append((bmad_user_skills(host), Path.home() / ".agents/skills", CONFIG.user_root(host) / "skills"))
+    if host == "antigravity":
+        locations.append((CONFIG.user_root(host) / "antigravity/skills",))
+    for roots in locations:
         candidates = {root.resolve() / "bmad" for root in roots if usable(root / "bmad")}
         if len(candidates) == 1:
             return candidates.pop()
         if candidates:
             raise ValueError("Multiple BMad setup skills found; select one with --bmad-skill PATH")
-    if host in {"codex", "claude"}:
-        candidates = set()
-        for item in bmad_plugin_inventory(project, host):
-            identity = bmad_plugin_id(item, host)
-            if identity != "bmad-toolbox@bmad" or not item.get("enabled") or item.get("errors"):
-                continue
-            if host == "codex" and not item.get("installed"):
-                continue
-            if host == "claude" and item.get("scope") != "user":
-                continue
-            version = item.get("version")
-            if not isinstance(version, str) or version in {"", ".", ".."} or "/" in version or "\\" in version:
-                raise ValueError("Invalid BMad plugin inventory path")
-            path = CONFIG.user_root(host) / "plugins/cache/bmad/bmad-toolbox" / version / "skills/bmad"
-            if host == "claude" and isinstance(item.get("installPath"), str):
-                path = Path(item["installPath"]) / "skills/bmad"
-            if usable(path):
-                candidates.add(path.resolve())
-        if len(candidates) == 1:
-            return candidates.pop()
-        if candidates:
-            raise ValueError("Multiple enabled BMad Toolbox copies; select one with --bmad-skill PATH")
+    if "bmad-toolbox" in plugins and usable(plugins["bmad-toolbox"] / "bmad"):
+        return (plugins["bmad-toolbox"] / "bmad").resolve()
+    if plugins:
+        raise BMadNotInstalled("BMad needs Core Tools and Method. Run --install-bmad to add missing dependencies.")
     raise BMadNotInstalled(
-        "BMad setup skill is not available. Install the official BMad Toolbox for your client, "
-        "or rerun with --install-bmad to install the required official user skills and initialize this project.\n"
+        "BMad setup skill is not available. Install the official BMad Core Tools for your client, "
+        "or rerun with --install-bmad to install BMad dependencies and initialize this project.\n"
         "For an existing installation, use --bmad-skill PATH; or choose team pnet without BMad."
     )
 
@@ -606,6 +695,16 @@ def plan_bmad_init(project, host, explicit, interactive):
     skill = find_bmad_skill(project, host, explicit)
     command = ["uv", "run", "--no-cache", str(skill / "scripts/setup.py"),
                "--project-root", str(project), "--skill", str(skill)]
+    if host in {"codex", "claude"} and (skill.parent / "bmod-core-tools/SKILL.md").is_file() and not (
+            skill.parent / "bmod-method/SKILL.md").is_file():
+        if host == "codex" and not codex_bmad_marketplace(project):
+            raise ValueError("Cannot verify the official BMad marketplace.")
+        roots = bmad_plugin_roots(project, host)
+        if not all(name in roots for name in BMAD_PLUGINS) or (
+                roots["bmad-core-tools"] / "bmad").resolve() != skill:
+            raise ValueError("BMad plugin inventory changed or incomplete; check Core Tools and Method.")
+        for name in BMAD_PLUGINS:
+            command += ["--root", str(roots[name])]
     questions = json.loads(run([*command, "--list-config-questions"], project))
     if not isinstance(questions, list):
         raise ValueError("Unsupported BMad setup question response")
@@ -623,7 +722,7 @@ def plan_bmad_init(project, host, explicit, interactive):
             answer = question["default"]
             field("BMad default", f"{question['prompt']} = {answer}")
         answers[identity] = answer
-    return {"command": command, "answers": answers, "skill": skill}
+    return {"command": command, "answers": answers, "skill": skill, "method": "--root" in command or (skill.parent / "bmod-method/SKILL.md").is_file()}
 
 
 def initialize_bmad(project, plan):
@@ -640,6 +739,8 @@ def initialize_bmad(project, plan):
             answers_path.write_text(text)
             command += ["--module-answers", str(answers_path)]
         run(command, project)
+    if plan.get("method") and not bmad_runtime_files(project)["tickets"]:
+        raise ValueError("Method runtime missing after setup; check installed BMad modules before retrying.")
     if not bmad_runtime_ready(project):
         raise ValueError("Official BMad setup did not produce the required runtime; inspect its output before retrying")
     notice("BMad runtime initialized by its official setup. It remains if a later Plex step fails.", "ok")
@@ -941,7 +1042,8 @@ def plex_status(project, clients, scope=None):
                 if skill_aliases != "enabled":
                     report["conflicts"].append(f"Short skill links: {skill_aliases}")
         resolved = report.get("resolved") or {}
-        reports.append({"client": client, "scope": report.get("scope", scope or "auto"),
+        reports.append({"bmad_runtime": bmad_runtime_files(project) if resolved.get("process") == "bmad" else None,
+                        "client": client, "scope": report.get("scope", scope or "auto"),
                         "root": report.get("root"), "configured": configured,
                         "status": report["status"] if configured or report.get("conflicts") else "unconfigured",
                         "team": resolved.get("team"), "profile": resolved.get("model_profile"),
@@ -1001,6 +1103,10 @@ def maintenance(args):
                 field("Status", item["status"], tone)
                 field("Team / profile", f"{item['team'] or '—'} / {item['profile'] or '—'}")
                 field("Plugin", item["plugin"], tone)
+                if runtime := item.get("bmad_runtime"):
+                    field("BMad files", ", ".join(f"{key}={'present' if present else 'missing'}"
+                                                  for key, present in runtime.items()))
+                    notice("Check active skills and the selected workflow in the client. Spec lint is advisory.")
                 if item.get("metadata"):
                     field("Config format", item["metadata"]["format"])
                 coordinator_memory_summary(item.get("coordinator_memory"))
@@ -1099,7 +1205,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
     team_options.add_argument("--interaction", choices=CONFIG.INTERACTIONS,
                         help="Interaction mode: interactive, balanced (default), auto; preserve saved selection")
     team_options.add_argument("--max-agents", type=int, help="Shared limit of concurrent Plex assignments (positive integer)")
-    bmad_options.add_argument("--install-bmad", action="store_true", help="Install missing official BMad user skills; project scope also initializes runtime")
+    bmad_options.add_argument("--install-bmad", action="store_true", help="Install missing official BMad dependencies; project scope also initializes runtime")
     bmad_options.add_argument("--init-bmad", action="store_true", help="Initialize missing project runtime using installed official BMad setup; --yes accepts module defaults")
     bmad_options.add_argument("--bmad-skill", type=Path, help="Installed bmad setup skill directory; otherwise discover supported installed sources")
     target_options.add_argument("--dev", action=argparse.BooleanOptionalAction, default=None,
@@ -1243,7 +1349,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
             plugin_started = True
             install_bmad_dependencies(project, args.host)
         if (CONFIG.resolve(team_config)["process"] == "bmad" and args.scope == "project"
-                and not args.dry_run and not bmad_runtime_ready(project)):
+                and not args.dry_run and needs_bmad_init(project, args.init_bmad or args.install_bmad)):
             action = "init" if args.init_bmad or args.install_bmad else None
             if action is None and interactive:
                 action = choose("BMad project runtime is missing or incomplete", {
@@ -1266,10 +1372,10 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
                 except BMadNotInstalled:
                     if not interactive or args.install_bmad:
                         raise
-                    notice("Official BMad setup is missing. Install only missing selected user skills; other projects share these files. Existing plugins remain unchanged.", "warn")
-                    if choose("Install required official BMad skills for this user?", {
-                        "yes": "Install the team skill set, then initialize this project",
-                        "no": "Cancel; keep user skills and project unchanged",
+                    notice("Official BMad setup is missing. Dependencies are shared by other projects for this user.", "warn")
+                    if choose("Install required official BMad dependencies for this user?", {
+                        "yes": "Install missing dependencies, then initialize this project",
+                        "no": "Cancel; keep user dependencies and project unchanged",
                     }, "yes") != "yes":
                         if selection is not None:
                             selection["cancelled"] = True
@@ -1520,7 +1626,10 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
             field("BMad setup", bmad_init["skill"], "muted")
             field("BMad runtime", project / "_bmad", "command")
         if args.dry_run:
-            if resolved["process"] == "bmad" and args.install_bmad:
+            if resolved["process"] == "bmad" and args.install_bmad and args.host == "codex":
+                notice("Codex will check the official bmad marketplace and install missing user plugins: "
+                       "bmad-core-tools, bmad-method. Other projects share them.", "warn")
+            elif resolved["process"] == "bmad" and args.install_bmad:
                 missing_skills = bmad_missing_skills(args.host)
                 if missing_skills:
                     notice(f"BMad will install {len(missing_skills)} missing user skills after checking the pinned source:", "warn")
@@ -1528,7 +1637,8 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
                         show_command(command)
                 else:
                     notice("All required BMad user skills are already installed; no skill files will be changed.", "ok")
-            if resolved["process"] == "bmad" and args.scope == "project" and not bmad_runtime_ready(project):
+            if resolved["process"] == "bmad" and args.scope == "project" and needs_bmad_init(
+                    project, args.init_bmad or args.install_bmad):
                 notice("BMad runtime is missing: normal setup will offer official initialization.", "warn")
             notice("Preview only. No files or plugins changed.", "ok")
             return 0

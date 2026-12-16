@@ -4,6 +4,13 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.21.0] — 2026-12-16
+
+- Route BMad 7.2 document work through the owning personas. Carry requirement IDs through implementation and review, with ticket coverage checks and advisory spec linting.
+- Install official Core Tools and Method plugins for Codex. Pin standalone BMad dependencies to 7.2.1 for Claude Code and Antigravity and detect the shared Antigravity skills directory.
+- Show BMad runtime files in `plex status` and repair missing ticket tooling with `--init-bmad`.
+- Prefer completion notifications and back off unchanged waits without restarting active work.
+
 ## [0.20.0] — 2026-12-16
 
 - Recommend Gemini 4 Hydrogen, Carbon and Neon across both Antigravity teams. Dev and Reviewer inherit the selected main-chat model.
