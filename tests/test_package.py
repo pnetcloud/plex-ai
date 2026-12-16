@@ -438,7 +438,7 @@ class PackageTests(unittest.TestCase):
             )
             self.assertEqual(
                 applied_payload["effective_roles"]["dev"],
-                {"model": "flash", "reasoning": "xhigh"},
+                {"model": "inherit", "reasoning": "xhigh"},
             )
 
             (project_dir / ".agents/plugin.json").write_text('{"name": "project-agents"}\n')

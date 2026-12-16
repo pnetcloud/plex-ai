@@ -127,8 +127,10 @@ Each cell shows **development → code review** in the bundled `pnet` team.
 |---|---|---|---|---|---|---|
 | OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Sol → Astra | Sol → Astra |
 | Claude Code / Anthropic | Haiku → Haiku | Haiku → Sonnet | Haiku → Sonnet | Sonnet → Sonnet | Sonnet → Opus | Sonnet → Opus |
-| Antigravity / Google Gemini | `flash` → `flash` | `flash` → `inherit` | `flash` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
+| Antigravity / Google Gemini | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
 | Antigravity / Anthropic | Sonnet low → Sonnet low | Sonnet low → Sonnet medium | Sonnet low → Sonnet high | Sonnet medium → Sonnet high | Sonnet medium → Opus medium | Sonnet high → Opus high |
+
+For Google Antigravity, select the recommended main-chat model so Dev inherits it: Gemini 4 Hydrogen (Basic–Pro), Carbon (Pro+) or Neon (Ultra/Ultra+). Carbon and Neon require eligible Google access.
 
 - **Basic:** one base model across `pnet` roles. **Plus:** separate implementation and review models where configured.
 - **Pro:** Terra development in Codex; more reasoning for selected roles in other clients. **Pro+:** Sol/Sonnet development and review. **Ultra:** Astra/Opus specialists join. **Ultra+:** higher reasoning effort.
@@ -138,8 +140,9 @@ Each cell shows **development → code review** in the bundled `pnet` team.
 - **Inherit:** use client/session defaults. In the Gemini profiles, `inherit` is not a pinned Gemini Pro model.
 
 Configured IDs: Luna = `gpt-6-luna`, Terra = `gpt-6.1-terra`, Sol (GPT-6.2 Sol) = `gpt-6.2-sol`, Astra (GPT-6.3 Astra) = `gpt-6.3-astra`.
-Claude Code uses `haiku`, `sonnet`, `opus` aliases; the Antigravity Anthropic profiles use
-`claude-sonnet-5-5-{low,medium,high}` and `claude-opus-5-5-{low,medium,high}`.
+Claude Code profiles pin Haiku 5.5, Sonnet 5.5 and Opus 5.5. Use Claude Code 2.1.293 or newer with access to these Anthropic model IDs. For a provider with different IDs, set a project model override or choose the inherit profile.
+
+Antigravity’s Anthropic profiles use `claude-sonnet-5-5-{low,medium,high}` and `claude-opus-5-5-{low,medium,high}`.
 These are shipped settings, not a guarantee of model availability or cost savings. Setup shows effective settings including project overrides.
 
 [All pnet role settings](teams/pnet/profiles/) · [All BMad role settings](teams/bmad/profiles/) · [Profile configuration](docs/configuration.md)

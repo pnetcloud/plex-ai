@@ -1,7 +1,5 @@
 # Google model profiles for Antigravity
-# Flash handles lightweight work; inherit uses the main chat model.
-# Select a strong Gemini main-chat model for Pro+ and higher.
-# Ultra tiers increase requested effort; inherit does not select another model.
+# Dev inherits the selected main-chat model; lightweight roles can use the native flash tier.
 host = "antigravity"
 # Coordinator settings are main-chat recommendations only; never applied.
 # Basic shares defaults with a reviewer override; other tiers configure each role.
@@ -9,11 +7,11 @@ host = "antigravity"
 # ==================== Basic ====================
 
 [coordinator.basic]
-  model     = "flash"
-  reasoning = "high"
+  model     = "gemini-4-hydrogen-medium"
+  reasoning = "medium"
 
 [profiles.basic]
-  model     = "flash"
+  model     = "inherit"
   reasoning = "high"
 
 [profiles.basic.reviewer]
@@ -24,7 +22,7 @@ host = "antigravity"
 # ==================== Plus ====================
 
 [coordinator.plus]
-  model     = "flash"
+  model     = "gemini-4-hydrogen-high"
   reasoning = "high"
 
 [profiles.plus.pm]
@@ -48,7 +46,7 @@ host = "antigravity"
   reasoning = "high"
 
 [profiles.plus.dev]
-  model     = "flash"
+  model     = "inherit"
   reasoning = "xhigh"
 
 [profiles.plus.reviewer]
@@ -62,7 +60,7 @@ host = "antigravity"
 # ==================== Pro ====================
 
 [coordinator.pro]
-  model     = "flash"
+  model     = "gemini-4-hydrogen-xhigh"
   reasoning = "xhigh"
 
 [profiles.pro.pm]
@@ -86,8 +84,8 @@ host = "antigravity"
   reasoning = "low"
 
 [profiles.pro.dev]
-  model     = "flash"
-  reasoning = "max"
+  model     = "inherit"
+  reasoning = "xhigh"
 
 [profiles.pro.reviewer]
   model     = "inherit"
@@ -100,8 +98,8 @@ host = "antigravity"
 # ==================== Pro+ ====================
 
 [coordinator.pro-plus]
-  model     = "flash"
-  reasoning = "max"
+  model     = "gemini-4-carbon-medium"
+  reasoning = "medium"
 
 [profiles.pro-plus.pm]
   model     = "inherit"
@@ -138,8 +136,8 @@ host = "antigravity"
 # ==================== Ultra ====================
 
 [coordinator.ultra]
-  model     = "inherit"
-  reasoning = "low"
+  model     = "gemini-4-neon-medium"
+  reasoning = "medium"
 
 [profiles.ultra.pm]
   model     = "inherit"
@@ -176,7 +174,7 @@ host = "antigravity"
 # ==================== Ultra+ ====================
 
 [coordinator.ultra-plus]
-  model     = "inherit"
+  model     = "gemini-4-neon-high"
   reasoning = "high"
 
 [profiles.ultra-plus.pm]
@@ -189,7 +187,7 @@ host = "antigravity"
 
 [profiles.ultra-plus.architect]
   model     = "inherit"
-  reasoning = "max"
+  reasoning = "xhigh"
 
 [profiles.ultra-plus.ux]
   model     = "inherit"
@@ -205,7 +203,7 @@ host = "antigravity"
 
 [profiles.ultra-plus.reviewer]
   model     = "inherit"
-  reasoning = "max"
+  reasoning = "xhigh"
 [profiles.ultra-plus.devops]
   model     = "inherit"
-  reasoning = "max"
+  reasoning = "xhigh"

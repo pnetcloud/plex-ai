@@ -129,8 +129,10 @@ Jede Zelle zeigt **Entwicklung → Code-Review** für das mitgelieferte `pnet`-T
 |---|---|---|---|---|---|---|
 | OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Sol → Astra | Sol → Astra |
 | Claude Code / Anthropic | Haiku → Haiku | Haiku → Sonnet | Haiku → Sonnet | Sonnet → Sonnet | Sonnet → Opus | Sonnet → Opus |
-| Antigravity / Google Gemini | `flash` → `flash` | `flash` → `inherit` | `flash` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
+| Antigravity / Google Gemini | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
 | Antigravity / Anthropic | Sonnet low → Sonnet low | Sonnet low → Sonnet medium | Sonnet low → Sonnet high | Sonnet medium → Sonnet high | Sonnet medium → Opus medium | Sonnet high → Opus high |
+
+Wählen Sie in Google Antigravity das empfohlene Modell im Hauptchat, damit Dev es übernimmt: Gemini 4 Hydrogen (Basic–Pro), Carbon (Pro+) oder Neon (Ultra/Ultra+). Carbon und Neon erfordern den entsprechenden Google-Zugang.
 
 - **Basic:** ein Basismodell für alle `pnet`-Rollen. **Plus:** getrennte Modelle für Umsetzung und Review, sofern konfiguriert.
 - **Pro:** Terra für Codex-Entwicklung; höhere Reasoning-Stufen für ausgewählte Rollen anderer Clients. **Pro+:** Sol/Sonnet für Entwicklung und Review. **Ultra:** Spezialisten mit Astra/Opus. **Ultra+:** höherer Reasoning-Effort.
@@ -138,8 +140,9 @@ Jede Zelle zeigt **Entwicklung → Code-Review** für das mitgelieferte `pnet`-T
 - **Inherit:** Vorgaben des Clients/der Sitzung. In Gemini-Profilen legt `inherit` kein bestimmtes Gemini-Pro-Modell fest.
 
 Konfigurierte IDs: Luna = `gpt-6-luna`, Terra = `gpt-6.1-terra`, Sol (GPT-6.2 Sol) = `gpt-6.2-sol`, Astra (GPT-6.3 Astra) = `gpt-6.3-astra`.
-Claude Code nutzt die Aliase `haiku`, `sonnet`, `opus`; die Anthropic-Profile in Antigravity verwenden
-`claude-sonnet-5-5-{low,medium,high}` und `claude-opus-5-5-{low,medium,high}`.
+Die Claude-Code-Profile verwenden fest Haiku 5.5, Sonnet 5.5 und Opus 5.5. Verwenden Sie Claude Code ab 2.1.293 mit Zugriff auf diese Anthropic-Modelle. Bei anderen Modell-IDs können Sie das Modell im Projekt überschreiben oder inherit wählen.
+
+Die Anthropic-Profile in Antigravity verwenden `claude-sonnet-5-5-{low,medium,high}` und `claude-opus-5-5-{low,medium,high}`.
 Dies sind mitgelieferte Einstellungen, keine Garantie für Modellverfügbarkeit oder Einsparungen. Setup zeigt die wirksamen Einstellungen einschließlich Projektüberschreibungen.
 
 [Alle pnet-Rollen](../../../teams/pnet/profiles/) · [Alle BMad-Rollen](../../../teams/bmad/profiles/) · [Profilkonfiguration](configuration.md)

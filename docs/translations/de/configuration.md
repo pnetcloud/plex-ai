@@ -31,7 +31,9 @@ Interaktives **Reconfigure** zeigt geänderte verwaltete Rollenpfade, sichert de
 
 Entfernt eine Neuschreibung der Codex-Konfiguration die Plex-Routing-Kommentare, während alle erforderlichen Werte erhalten bleiben, behält die Aktualisierung diese Werte bei und gibt deren Verwaltung auf. Auch die Deinstallation bewahrt sie. Fehlende oder widersprüchliche Werte, bearbeitete markierte Blöcke und beschädigte Marker stoppen Änderungen weiterhin zur Prüfung.
 
-Beide Teams bieten sechs benannte Stufen sowie `inherit`. In den Anbieterdateien steht die Koordinator-Empfehlung zuerst in jeder Stufe. Haiku/Sonnet/Opus entsprechen ungefähr Luna/Sol/Astra; gleiche Qualität ist nicht nachgewiesen. Native Google-Profile verwenden Flash oder das Modell des Hauptchats; Ultra erhöht den angeforderten Effort. Claude in Antigravity verwendet Sonnet statt des nicht verfügbaren Haiku; genaue Modell-IDs benötigen Client-Unterstützung.
+Beide Teams bieten sechs benannte Stufen sowie `inherit`. In den Anbieterdateien steht die Koordinator-Empfehlung zuerst in jeder Stufe. Haiku/Sonnet/Opus entsprechen ungefähr Luna/Sol/Astra; gleiche Qualität ist nicht nachgewiesen. Die Google-Profile empfehlen Gemini 4 Hydrogen (Basic–Pro), Carbon (Pro+) oder Neon (Ultra/Ultra+) für den Hauptchat. Dev übernimmt dieses Modell. Andere Rollen verwenden native Antigravity-Stufen oder übernehmen das Chatmodell. Claude in Antigravity verwendet Sonnet statt des nicht verfügbaren Haiku; genaue Modell-IDs benötigen Client-Unterstützung.
+
+Die Claude-Code-Profile verwenden fest Haiku 5.5, Sonnet 5.5 und Opus 5.5. Verwenden Sie Claude Code ab 2.1.293 mit Zugriff auf diese Anthropic-Modelle. Bei anderen Modell-IDs können Sie das Modell im Projekt überschreiben oder inherit wählen.
 
 Die Rollenrezepte sind je Team und Anbieter ausdrücklich festgelegt; die Profilübersicht in der README
 gilt nur für `pnet`. Beide Teams empfehlen Terra/medium für den Codex-Hauptchat auf Pro

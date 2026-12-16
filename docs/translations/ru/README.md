@@ -128,8 +128,10 @@ Luna, Sol и Astra либо Haiku, Sonnet и Opus между ролями; ко�
 |---|---|---|---|---|---|---|
 | OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Sol → Astra | Sol → Astra |
 | Claude Code / Anthropic | Haiku → Haiku | Haiku → Sonnet | Haiku → Sonnet | Sonnet → Sonnet | Sonnet → Opus | Sonnet → Opus |
-| Antigravity / Google Gemini | `flash` → `flash` | `flash` → `inherit` | `flash` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
+| Antigravity / Google Gemini | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
 | Antigravity / Anthropic | Sonnet low → Sonnet low | Sonnet low → Sonnet medium | Sonnet low → Sonnet high | Sonnet medium → Sonnet high | Sonnet medium → Opus medium | Sonnet high → Opus high |
+
+В Google Antigravity выберите рекомендованную модель в главном чате, чтобы её унаследовал Dev: Gemini 4 Hydrogen (Basic–Pro), Carbon (Pro+) или Neon (Ultra/Ultra+). Для Carbon и Neon нужен соответствующий доступ Google.
 
 - **Basic:** одна базовая модель для ролей `pnet`. **Plus:** разделение моделей реализации и ревью, где это задано профилем.
 - **Pro:** разработка в Codex на Terra; больше рассуждений для отдельных ролей других клиентов. **Pro+:** разработка и ревью на Sol/Sonnet. **Ultra:** подключаются специалисты Astra/Opus. **Ultra+:** повышается reasoning.
@@ -137,8 +139,9 @@ Luna, Sol и Astra либо Haiku, Sonnet и Opus между ролями; ко�
 - **Inherit:** настройки клиента/сессии. В профилях Gemini значение `inherit` не закрепляет модель Gemini Pro.
 
 Идентификаторы в конфигурации: Luna = `gpt-6-luna`, Terra = `gpt-6.1-terra`, Sol (GPT-6.2 Sol) = `gpt-6.2-sol`, Astra (GPT-6.3 Astra) = `gpt-6.3-astra`.
-Claude Code использует алиасы `haiku`, `sonnet`, `opus`; профили Anthropic в Antigravity —
-`claude-sonnet-5-5-{low,medium,high}` и `claude-opus-5-5-{low,medium,high}`.
+Профили Claude Code закрепляют Haiku 5.5, Sonnet 5.5 и Opus 5.5. Используйте Claude Code 2.1.293 или новее с доступом к этим моделям Anthropic. Если у провайдера другие ID, задайте переопределение модели в проекте или выберите inherit.
+
+Профили Anthropic в Antigravity используют `claude-sonnet-5-5-{low,medium,high}` и `claude-opus-5-5-{low,medium,high}`.
 Это поставляемые настройки, без гарантии доступности моделей или экономии. Установщик показывает итоговую конфигурацию с учётом переопределений проекта.
 
 [Все роли pnet](../../../teams/pnet/profiles/) · [Все роли BMad](../../../teams/bmad/profiles/) · [Настройка профилей](configuration.md)

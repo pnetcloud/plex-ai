@@ -26,7 +26,9 @@ selected team's OpenAI settings for Codex, Anthropic settings for Claude Code an
 Google settings for Antigravity. `inherit` leaves model/effort to host defaults.
 Profiles describe settings, not measured quality levels.
 
-Both teams provide six named tiers plus `inherit`. Coordinator recommendations appear first within each tier in the provider files. Anthropic uses Haiku/Sonnet/Opus as approximate Luna/Sol/Astra counterparts; these are not measured equivalents. Google native profiles use Flash or inherit the main-chat model, with higher requested effort for Ultra tiers. Claude on Antigravity substitutes Sonnet for unavailable Haiku; exact model IDs require host support.
+Both teams provide six named tiers plus `inherit`. Coordinator recommendations appear first within each tier in the provider files. Anthropic uses Haiku/Sonnet/Opus as approximate Luna/Sol/Astra counterparts; these are not measured equivalents. Google profiles recommend Gemini 4 Hydrogen (Basic–Pro), Carbon (Pro+) or Neon (Ultra/Ultra+) for the main chat. Dev inherits that chat model. Other roles use native Antigravity tiers or inherit. Claude on Antigravity substitutes Sonnet for unavailable Haiku; exact model IDs require host support.
+
+Claude Code profiles pin Haiku 5.5, Sonnet 5.5 and Opus 5.5. Use Claude Code 2.1.293 or newer with access to these Anthropic model IDs. For a provider with different IDs, set a project model override or choose the inherit profile.
 
 Role recipes are explicit per team and provider; the profile table in the README describes `pnet`
 only. Both teams recommend Terra/medium for the Codex main chat on Pro and Terra/high

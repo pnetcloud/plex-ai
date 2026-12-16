@@ -280,7 +280,7 @@ class ConfigTests(unittest.TestCase):
                 for role in render_host_roles(resolved, "antigravity").values():
                     self.assertIn(f'model: {json.dumps(model)}\n', role["content"])
         for model in ("claude-opus-5-5-medium", "claude-sonnet-5-5-low",
-                      "gemini-4-argon-medium", "gemini-3.8-flash-high"):
+                      "gemini-4-argon-medium", "gemini-3.8-flash-high", "gemini-4-neon-high"):
             with self.subTest(model=model):
                 resolved = resolve({"team": "pnet", "antigravity": {"model": model}})
                 with self.assertRaisesRegex(ValueError, "native model routing does not support"):
@@ -521,15 +521,15 @@ class ConfigTests(unittest.TestCase):
             "openai-pro-plus": ("gpt-6.2-sol", "gpt-6.2-sol"),
             "openai-ultra": ("gpt-6.3-astra", "gpt-6.2-sol"),
             "openai-ultra-plus": ("gpt-6.3-astra", "gpt-6.2-sol"),
-            "anthropic-basic": ("haiku", "haiku"),
-            "anthropic-plus": ("sonnet", "haiku"),
-            "anthropic-pro": ("sonnet", "haiku"),
-            "anthropic-pro-plus": ("sonnet", "sonnet"),
-            "anthropic-ultra": ("opus", "sonnet"),
-            "anthropic-ultra-plus": ("opus", "sonnet"),
-            "google-basic": ("flash", "flash"),
-            "google-plus": ("inherit", "flash"),
-            "google-pro": ("inherit", "flash"),
+            "anthropic-basic": ("claude-haiku-5-5", "claude-haiku-5-5"),
+            "anthropic-plus": ("claude-sonnet-5-5", "claude-haiku-5-5"),
+            "anthropic-pro": ("claude-sonnet-5-5", "claude-haiku-5-5"),
+            "anthropic-pro-plus": ("claude-sonnet-5-5", "claude-sonnet-5-5"),
+            "anthropic-ultra": ("claude-opus-5-5", "claude-sonnet-5-5"),
+            "anthropic-ultra-plus": ("claude-opus-5-5", "claude-sonnet-5-5"),
+            "google-basic": ("inherit", "inherit"),
+            "google-plus": ("inherit", "inherit"),
+            "google-pro": ("inherit", "inherit"),
             "google-pro-plus": ("inherit", "inherit"),
             "google-anthropic-basic": ("claude-sonnet-5-5-low", "claude-sonnet-5-5-low"),
             "google-anthropic-plus": ("claude-sonnet-5-5-medium", "claude-sonnet-5-5-low"),
@@ -544,16 +544,16 @@ class ConfigTests(unittest.TestCase):
             )
             resolved = resolve({"team": "bmad", "model_profile": profile})["hosts"][host]
             self.assertEqual(resolved["architect"]["model"], strong)
-            review_model = {"openai-basic": "gpt-6.2-sol", "anthropic-basic": "sonnet",
+            review_model = {"openai-basic": "gpt-6.2-sol", "anthropic-basic": "claude-sonnet-5-5",
                             "google-basic": "inherit", "google-anthropic-basic": "claude-sonnet-5-5-medium",
                             "google-anthropic-plus": "claude-sonnet-5-5-medium"}.get(profile, strong)
             self.assertEqual(resolved["reviewer"]["model"], review_model)
-            pm = {"openai-pro-plus": "gpt-6.2-sol", "anthropic-pro-plus": "sonnet",
+            pm = {"openai-pro-plus": "gpt-6.2-sol", "anthropic-pro-plus": "claude-sonnet-5-5",
                   "google-anthropic-plus": "claude-sonnet-5-5-low",
                   "google-anthropic-pro": "claude-sonnet-5-5-medium",
                   "google-anthropic-pro-plus": "claude-sonnet-5-5-medium",
                   "openai-ultra": "gpt-6.2-sol", "openai-ultra-plus": "gpt-6.2-sol",
-                  "anthropic-ultra": "sonnet", "anthropic-ultra-plus": "sonnet"}.get(profile, strong)
+                  "anthropic-ultra": "claude-sonnet-5-5", "anthropic-ultra-plus": "claude-sonnet-5-5"}.get(profile, strong)
             self.assertEqual(resolved["pm"]["model"], pm)
             self.assertEqual(resolved["dev"]["model"], dev)
 
@@ -580,25 +580,25 @@ class ConfigTests(unittest.TestCase):
 
     def test_anthropic_role_balance_has_explicit_bmad_exceptions(self):
         # Provider recipes remain independent; Terra does not change the existing Haiku role.
-        models = {"gpt-6-luna": "haiku", "gpt-6.1-terra": "haiku", "gpt-6.2-sol": "sonnet", "gpt-6.3-astra": "opus"}
+        models = {"gpt-6-luna": "claude-haiku-5-5", "gpt-6.1-terra": "claude-haiku-5-5", "gpt-6.2-sol": "claude-sonnet-5-5", "gpt-6.3-astra": "claude-opus-5-5"}
         bmad_anthropic_exceptions = {
-            "plus": {"devops": {"model": "sonnet", "reasoning": "medium"}},
+            "plus": {"devops": {"model": "claude-sonnet-5-5", "reasoning": "medium"}},
             "pro": {
-                "architect": {"model": "sonnet", "reasoning": "high"},
-                "reviewer": {"model": "sonnet", "reasoning": "high"},
-                "devops": {"model": "sonnet", "reasoning": "high"},
+                "architect": {"model": "claude-sonnet-5-5", "reasoning": "high"},
+                "reviewer": {"model": "claude-sonnet-5-5", "reasoning": "high"},
+                "devops": {"model": "claude-sonnet-5-5", "reasoning": "high"},
             },
             "pro-plus": {
-                "ux": {"model": "sonnet", "reasoning": "high"},
-                "architect": {"model": "sonnet", "reasoning": "high"},
-                "reviewer": {"model": "sonnet", "reasoning": "high"},
-                "devops": {"model": "sonnet", "reasoning": "high"},
+                "ux": {"model": "claude-sonnet-5-5", "reasoning": "high"},
+                "architect": {"model": "claude-sonnet-5-5", "reasoning": "high"},
+                "reviewer": {"model": "claude-sonnet-5-5", "reasoning": "high"},
+                "devops": {"model": "claude-sonnet-5-5", "reasoning": "high"},
             },
             "ultra": {
-                "ux": {"model": "opus", "reasoning": "low"},
-                "devops": {"model": "opus", "reasoning": "medium"},
+                "ux": {"model": "claude-opus-5-5", "reasoning": "low"},
+                "devops": {"model": "claude-opus-5-5", "reasoning": "medium"},
             },
-            "ultra-plus": {"devops": {"model": "opus", "reasoning": "high"}},
+            "ultra-plus": {"devops": {"model": "claude-opus-5-5", "reasoning": "high"}},
         }
         for tier in MODULE.PROFILE_TIERS:
             for team in ("pnet", "bmad"):
@@ -652,7 +652,8 @@ class ConfigTests(unittest.TestCase):
                     else:
                         expected = {
                             "model": settings["model"],
-                            "reasoning": levels[levels.index(settings["reasoning"]) + 1],
+                            "reasoning": levels[min(levels.index(settings["reasoning"]) + 1,
+                                                    levels.index("xhigh" if vendor == "google" else "max"))],
                         }
                     self.assertEqual(stronger[role], expected, key)
 
@@ -758,12 +759,13 @@ class ConfigTests(unittest.TestCase):
                 ("gpt-6.2-sol", "low"), ("gpt-6.2-sol", "high"),
             ]),
             "anthropic": ("claude", [
-                ("haiku", "high"), ("haiku", "high"), ("haiku", "xhigh"),
-                ("haiku", "max"), ("sonnet", "low"), ("sonnet", "high"),
+                ("claude-haiku-5-5", "high"), ("claude-haiku-5-5", "high"), ("claude-haiku-5-5", "xhigh"),
+                ("claude-haiku-5-5", "max"), ("claude-sonnet-5-5", "low"), ("claude-sonnet-5-5", "high"),
             ]),
             "google": ("antigravity", [
-                ("flash", "high"), ("flash", "high"), ("flash", "xhigh"),
-                ("flash", "max"), ("inherit", "low"), ("inherit", "high"),
+                ("gemini-4-hydrogen-medium", "medium"), ("gemini-4-hydrogen-high", "high"),
+                ("gemini-4-hydrogen-xhigh", "xhigh"), ("gemini-4-carbon-medium", "medium"),
+                ("gemini-4-neon-medium", "medium"), ("gemini-4-neon-high", "high"),
             ]),
             "google-anthropic": ("antigravity", [
                 ("claude-sonnet-5-5-low", "high"),
@@ -873,16 +875,16 @@ class ConfigTests(unittest.TestCase):
 
         claude_opus = resolve({"team": "pnet", "model_profile": "anthropic-ultra"})
         claude_roles = render_host_roles(claude_opus, "claude")
-        self.assertIn('\nmodel: "sonnet"\n', claude_roles["pm"]["content"])
-        self.assertIn('\nmodel: "opus"\n', claude_roles["reviewer"]["content"])
-        self.assertIn('\nmodel: "sonnet"\n', claude_roles["dev"]["content"])
+        self.assertIn('\nmodel: "claude-sonnet-5-5"\n', claude_roles["pm"]["content"])
+        self.assertIn('\nmodel: "claude-opus-5-5"\n', claude_roles["reviewer"]["content"])
+        self.assertIn('\nmodel: "claude-sonnet-5-5"\n', claude_roles["dev"]["content"])
 
         ag_plus = resolve({"team": "pnet", "model_profile": "google-plus"})
         ag_roles = render_host_roles(ag_plus, "antigravity")
         self.assertEqual(ag_roles["pm"]["relpath"], ".agents/agents/plex-pm.md")
         self.assertIn('\nmodel: "inherit"\n', ag_roles["pm"]["content"])
         self.assertIn('\neffort: low\n', ag_roles["pm"]["content"])
-        self.assertIn('\nmodel: "flash"\n', ag_roles["dev"]["content"])
+        self.assertIn('\nmodel: "inherit"\n', ag_roles["dev"]["content"])
         self.assertIn('\neffort: xhigh\n', ag_roles["dev"]["content"])
 
     def test_apply_check_and_switch_lifecycle_with_backups_and_dual_hosts(self):

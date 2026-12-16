@@ -6,203 +6,203 @@ host = "claude"
 # ==================== Basic ====================
 
 [coordinator.basic]
-  model     = "haiku"
+  model     = "claude-haiku-5-5"
   reasoning = "high"
 
 [profiles.basic]
-  model     = "haiku"
+  model     = "claude-haiku-5-5"
   reasoning = "high"
 
 [profiles.basic.reviewer]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 
 # ==================== Plus ====================
 
 [coordinator.plus]
-  model     = "haiku"
+  model     = "claude-haiku-5-5"
   reasoning = "high"
 
 [profiles.plus.pm]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "low"
 
 [profiles.plus.analyst]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "low"
 
 [profiles.plus.architect]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 [profiles.plus.ux]
-  model     = "haiku"
+  model     = "claude-haiku-5-5"
   reasoning = "high"
 
 [profiles.plus.po]
-  model     = "haiku"
+  model     = "claude-haiku-5-5"
   reasoning = "high"
 
 [profiles.plus.dev]
-  model     = "haiku"
+  model     = "claude-haiku-5-5"
   reasoning = "xhigh"
 
 [profiles.plus.reviewer]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 [profiles.plus.devops]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 # ==================== Pro ====================
 
 [coordinator.pro]
-  model     = "haiku"
+  model     = "claude-haiku-5-5"
   reasoning = "xhigh"
 
 [profiles.pro.pm]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 [profiles.pro.analyst]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "low"
 
 [profiles.pro.architect]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.pro.ux]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.pro.po]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "low"
 
 [profiles.pro.dev]
-  model     = "haiku"
+  model     = "claude-haiku-5-5"
   reasoning = "max"
 
 [profiles.pro.reviewer]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.pro.devops]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 # ==================== Pro+ ====================
 
 [coordinator.pro-plus]
-  model     = "haiku"
+  model     = "claude-haiku-5-5"
   reasoning = "max"
 
 [profiles.pro-plus.pm]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 [profiles.pro-plus.analyst]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "low"
 
 [profiles.pro-plus.architect]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.pro-plus.ux]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.pro-plus.po]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "low"
 
 [profiles.pro-plus.dev]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 [profiles.pro-plus.reviewer]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.pro-plus.devops]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 # ==================== Ultra ====================
 
 [coordinator.ultra]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "low"
 
 [profiles.ultra.pm]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 [profiles.ultra.analyst]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "low"
 
 [profiles.ultra.architect]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "medium"
 
 [profiles.ultra.ux]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "low"
 
 [profiles.ultra.po]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 [profiles.ultra.dev]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "medium"
 
 [profiles.ultra.reviewer]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "medium"
 
 [profiles.ultra.devops]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "medium"
 
 # ==================== Ultra+ ====================
 
 [coordinator.ultra-plus]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.ultra-plus.pm]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.ultra-plus.analyst]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "medium"
 
 [profiles.ultra-plus.architect]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "high"
 
 [profiles.ultra-plus.ux]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "medium"
 
 [profiles.ultra-plus.po]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.ultra-plus.dev]
-  model     = "sonnet"
+  model     = "claude-sonnet-5-5"
   reasoning = "high"
 
 [profiles.ultra-plus.reviewer]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "high"
 [profiles.ultra-plus.devops]
-  model     = "opus"
+  model     = "claude-opus-5-5"
   reasoning = "high"

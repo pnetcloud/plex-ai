@@ -23,7 +23,9 @@ Plex 在 `.plex/` 中将 `applied.toml`、`resolved.toml` 和 `skill-aliases.tom
 Codex 的 OpenAI、Claude Code 的 Anthropic、Antigravity 的 Google 设置。
 `inherit` 将模型和推理强度交由客户端决定。配置档描述设置，不是实测质量等级。
 
-两个团队均提供六个命名档位及 `inherit`。提供商文件在每个档位中先列出协调器建议。Haiku/Sonnet/Opus 大致对应 Luna/Sol/Astra，但并未验证质量等价。Google 原生配置使用 Flash 或继承主会话模型，Ultra 档位提高请求的推理强度。Antigravity 中的 Claude 使用 Sonnet 替代不可用的 Haiku；具体模型 ID 需要客户端支持。
+两个团队均提供六个命名档位及 `inherit`。提供商文件在每个档位中先列出协调器建议。Haiku/Sonnet/Opus 大致对应 Luna/Sol/Astra，但并未验证质量等价。Google 配置推荐在主会话中选择 Gemini 4 Hydrogen（Basic–Pro）、Carbon（Pro+）或 Neon（Ultra/Ultra+）。开发角色继承主会话模型，其他角色使用 Antigravity 原生档位或继承主会话模型。Antigravity 中的 Claude 使用 Sonnet 替代不可用的 Haiku；具体模型 ID 需要客户端支持。
+
+Claude Code 配置固定使用 Haiku 5.5、Sonnet 5.5 和 Opus 5.5。请使用 Claude Code 2.1.293 或更新版本，并确认有权访问这些 Anthropic 模型。如果提供商使用不同的模型 ID，请设置项目覆盖项或选择 inherit。
 
 各角色配方按团队和提供商分别明确配置；README 的配置表仅描述 `pnet`。例如，BMad 的 Codex 主对话建议与 `pnet` 相同：Pro 使用 Terra/medium，Pro+ 使用 Terra/high。
 在 Ultra，BMad 建议 Sol/medium，`pnet` 建议 Sol/low。BMad OpenAI Ultra+ 的 UX 仍为 Astra/medium。每个团队和提供商都单独配置

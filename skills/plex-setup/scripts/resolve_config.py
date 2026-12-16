@@ -25,6 +25,9 @@ CLAUDE_EFFORTS = {"low", "medium", "high", "xhigh", "max"}
 ANTIGRAVITY_NATIVE_MODELS = ("inherit", "flash_lite", "flash", "pro")
 ANTIGRAVITY_MODELS = (
     *ANTIGRAVITY_NATIVE_MODELS,
+    # Session recommendations only; custom subagent rendering still requires native tiers.
+    "gemini-4-hydrogen-medium", "gemini-4-hydrogen-high", "gemini-4-hydrogen-xhigh",
+    "gemini-4-carbon-medium", "gemini-4-neon-medium", "gemini-4-neon-high",
     "claude-sonnet-5-5-low", "claude-sonnet-5-5-medium", "claude-sonnet-5-5-high",
     "claude-opus-5-5-low", "claude-opus-5-5-medium", "claude-opus-5-5-high",
     "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-3.8-flash-high",

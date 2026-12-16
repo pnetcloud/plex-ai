@@ -4,6 +4,11 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.20.0] — 2026-12-16
+
+- Recommend Gemini 4 Hydrogen, Carbon and Neon across both Antigravity teams. Dev and Reviewer inherit the selected main-chat model.
+- Pin Claude Code profiles to Haiku 5.5, Sonnet 5.5 and Opus 5.5 in both teams. Preserve role assignments, reasoning levels and explicit overrides.
+
 ## [0.19.4] — 2026-12-16
 
 - Upgrade Astra defaults to `gpt-6.3-astra` in both teams’ OpenAI Ultra and Ultra+ profiles. Preserve role assignments, reasoning levels and explicit project overrides; synchronize current README translations and configuration tests.
