@@ -661,9 +661,12 @@ class InstallerTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("installer", ROOT / "setup.py")
         installer = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(installer)
-        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, {"HOME": temp}):
-            home = Path(temp).resolve()
-            self.assertEqual(installer.bmad_user_skills("antigravity"), home / ".agents/skills")
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, {"HOME": str(Path(temp) / "alias")}):
+            home = Path(temp).resolve() / "home"
+            home.mkdir()
+            # macOS also exposes temporary homes through /var -> /private/var.
+            (Path(temp) / "alias").symlink_to(home, target_is_directory=True)
+            self.assertEqual(installer.bmad_user_skills("antigravity").resolve(), home / ".agents/skills")
             for folder in (".gemini/antigravity/skills", ".agents/skills", ".gemini/config/skills"):
                 skill = home / folder / "bmad"
                 for name in ("SKILL.md", "bmod.toml", "scripts/setup.py", "assets/config.template.toml"):
