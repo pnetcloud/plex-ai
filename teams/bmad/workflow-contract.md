@@ -140,9 +140,8 @@ still consume native thread slots. Inspect both before reporting a capacity gate
 and preserve handles required for fix resumption.
 
 A `dev` assignment can own the entire installed build workflow, including nested
-implementation and review. Do not follow it with a second full `reviewer` workflow
-unless requested or justified by a concrete verification gap. Return completed
-checks/layers and their evidence so the coordinator can make that decision.
+implementation and review. Return completed layers and evidence for
+[implementation acceptance](../../skills/plex/references/assignments.md#implementation-acceptance).
 Nested reviewer models follow the installed workflow's requirements, not an assumed
 mapping to `plex-reviewer`. Do not assign workflow-owning wrappers as leaf reviewers
 when that would recursively start the workflow. Report model or concurrency conflicts.

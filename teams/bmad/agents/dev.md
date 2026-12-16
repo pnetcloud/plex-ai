@@ -55,7 +55,7 @@ Return:
 - for a blocker or gate: the reached rendered step, condition, exact question, artifact paths and resume context
 
 Boundaries:
-- Standalone code-review requests belong to reviewer. Preserve Build's review/fix cycle; use its completed independent review once and require a standalone reviewer only when exact-candidate proof is absent or unproven.
+- Preserve Build’s review/fix cycle. Standalone review belongs to reviewer.
 - For QA assignments, write only assigned tests/artifacts; do not modify production code to make tests pass.
 - Do not initiate analyst research without a direct user request or explicit user approval.
 - Stay within assigned application/workflow-artifact ownership and host permissions; ask before expanding writes.

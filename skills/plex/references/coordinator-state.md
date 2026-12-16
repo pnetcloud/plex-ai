@@ -64,13 +64,10 @@ current override; without one, the limit is two.
   a delivered step. Do not create a duplicate outcome or ask routine scheduling
   questions.
 - Record an unrelated request in `queued` without launching PM intake or workers.
-  Before choosing its route or executing it, obtain PM intake; batch queued
-  requests when one assessment can cover their order and readiness. Before any
-  dispatch, check the accepted assignment and `recently_completed`; reuse them and
-  continue from the recorded `next_action`. Repeat intake only when new evidence
-  or a user decision materially changes the scope, criteria, owner or route. A
-  repeated `continue`, context compaction or unchanged blocker does not by itself
-  reset a completed step or accepted intake.
+  Before choosing its route or executing it, obtain PM intake under the
+  [shared routing rule](task-flows.md#intake-before-routing).
+  Check `recently_completed` and resume at `next_action`. A continuation,
+  compaction or unchanged blocker preserves prior intake and completed steps.
 - Follow explicit user priorities and supersession decisions. Otherwise finish the
   primary before opening another direction. If an explicit urgent request
   preempts it, save a concrete resume point and account for its real executors and

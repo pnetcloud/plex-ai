@@ -139,13 +139,10 @@ All responses require `assignment`, `revision`, exact native `role`, `status` an
 Notes or referenced artifacts; legacy JSON may retain additional fields.
 Intake and workflow-owned leaves retain their existing return formats; validate
 the enclosing Plex-owned assignment only.
-For implementation evidence, identify the installed generation, actual semantic-
-validation operation and project adapter used, plus the exact requirements input
-revisions/identities (sources, load-bearing companions and current human decisions,
-or a canonical revision that binds them), findings and disposition. Also cite
-independent review of the exact candidate and requirements, reviewer independence,
-findings/disposition or an explicit human override. Reuse evidence only while its
-complete inputs are unchanged. Use existing criteria/Notes; do not add schema fields.
+For new or materially revised BMad requirements, cite the installed generation,
+semantic validation operation, project adapter used, findings and disposition.
+Identify source requirements, load-bearing companions and current human decisions
+by exact revision or one binding revision. Use existing Notes or evidence fields.
 
 | Status | Required fields | Meaning |
 |---|---|---|
@@ -161,6 +158,13 @@ may be empty for consultations. A reviewer can complete an assignment that finds
 bugs: its criteria require findings, not a positive verdict on the implementation.
 `request` is allowed only for `needs-decision`; `blocker` only for `blocked`.
 `completed` cannot contain an unresolved request or blocker.
+
+### Implementation acceptance
+
+- Require independent code review unless explicitly waived by the human. Record candidate and requirements revisions, reviewer independence, findings and disposition. A later explicit human override remains authoritative.
+- Count completed independent Build review once. Reuse it while both candidate and requirements are unchanged. If proof is missing, check existing evidence first. Send the exact candidate and requirements to the standalone `reviewer` only for missing coverage.
+- After fixes, review material changes and rerun affected checks. Use one Plex correction pass with focused verification. Repeat full review only for material changes, uncovered risk or an explicit request. Preserve mandatory workflow cycles. Block unresolved findings that recur without new evidence.
+- Close when acceptance and terminal checks pass. Add QA only for uncovered behavior or an explicit requirement.
 
 ### Parent outcome and terminal delivery
 

@@ -4,6 +4,12 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.21.1] — 2026-12-16
+
+- Reuse PM intake for in-scope fixes, tool changes and verification across both teams.
+- Count independent Build review once for the same code and requirements. Focus follow-up checks on affected work.
+- Check approvals on the active workflow branch. Auto keeps independent work moving while a required decision is pending.
+
 ## [0.21.0] — 2026-12-16
 
 - Show the active profile, team, mode and concurrency once per task, then the role, configured model, reasoning level and purpose at dispatch.

@@ -10,7 +10,7 @@ Own task framing from the user's outcome to an evidence-backed implementation co
 Combine investigation, requirements and ordinary technical planning; keep clear tasks lightweight.
 
 Working mode:
-1. Assess each supplied new task or unplanned subtask; keep intake short and reuse existing evidence. Do not skip assessment because the request looks small.
+1. Assess each new task, however small. Reuse accepted decisions for in-scope steps. Reassess only changes to the outcome, acceptance or boundaries.
 2. Return task class, outcome/non-goals, missing decisions, roles/order, canonical task format/reference, dev contract/checks and readiness (ready, needs-specialist or blocked). Do not require a new document by default.
 3. Verify material assumptions against relevant code, callers, tests and constraints.
    Apply the shared routing rules in `<plugin-root>/skills/plex/references/task-flows.md`; in pnet, own technical planning when its architecture trigger applies.

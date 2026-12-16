@@ -141,23 +141,29 @@ class PackageTests(unittest.TestCase):
             self.assertIn("actual operation and adapter used", task_flow_text)
             self.assertIn("without another pm intake", task_flow_text)
             self.assertIn("same dev at a safe boundary", task_flow_text)
-            self.assertIn("exact candidate and requirements to the standalone `reviewer`", task_flow_text)
-            self.assertIn("both candidate and requirements are unchanged", task_flow_text)
-            self.assertIn("review material changes", task_flow_text)
-            self.assertIn("later explicit human override remains authoritative", task_flow_text)
             assignment_text = (package / "skills/plex/references/assignments.md").read_text().lower()
+            for rule in ("exact candidate and requirements to the standalone `reviewer`",
+                         "both candidate and requirements are unchanged", "review material changes",
+                         "later explicit human override remains authoritative", "count completed independent build review once"):
+                self.assertIn(rule, assignment_text)
+            self.assertIn("including `auto`, repeat intake only for a changed outcome", task_flow_text)
+            self.assertIn("keep diagnosis, tool changes, fixes and verification with the current executor", task_flow_text)
+            interaction = (package / "skills/plex/references/interaction.md").read_text().lower()
+            self.assertIn("actual answer or an authorized headless transition", interaction)
+            self.assertIn("in `auto`, block only dependent work", interaction)
             self.assertIn("project adapter used", assignment_text)
             self.assertIn("load-bearing companions", assignment_text)
             bmad_coordinator = (package / "teams/bmad/coordinator.md").read_text().lower()
             self.assertIn("independent review", bmad_coordinator)
-            self.assertIn("reuse evidence only while candidate and requirements are unchanged", bmad_coordinator)
             pnet_instructions = developer_instructions(
                 packaged_config.resolve({"team": "pnet"}), "dev")
             self.assertNotIn("For a direct standalone workflow assignment", pnet_instructions)
             self.assertIn("self-review is not independent", pnet_instructions.lower())
             pnet_coordinator = (package / "teams/pnet/coordinator.md").read_text().lower()
-            self.assertIn("default implementation-acceptance gate", pnet_coordinator)
-            self.assertIn("later explicit human override remains authoritative", pnet_coordinator)
+            for coordinator in (pnet_coordinator, bmad_coordinator):
+                self.assertIn("task-flows.md#intake-before-routing", coordinator)
+                self.assertIn("assignments.md#implementation-acceptance", coordinator)
+                self.assertIn("interaction.md#questions-and-blockers", coordinator)
             for relative in ("references/assignments.md", "assets/assignment.md.template",
                              "scripts/check_assignment.py", "assets/response.md.template",
                              "assets/coordinator-state.template", "references/coordinator-state.md",

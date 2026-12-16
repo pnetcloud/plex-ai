@@ -8,7 +8,9 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
 1. Root locates the request, project instructions, existing task references and authority. Do not classify complexity, design the solution or declare the task ready.
 2. Keep one coordinator-owned [session state](coordinator-state.md). Related followups amend their current outcome; record unrelated requests there without dispatch or intake.
-3. Before routing or executing a new unrelated request, queued item or material decision outside an accepted plan, call the checked `plex-pm` for a short intake assessment. Batch related queued requests when one assessment covers them; reuse its identity with a new task label.
+3. Get one short `plex-pm` assessment before routing new work. Batch queued requests when one assessment covers them. Reuse the PM handle.
+   - In all modes, including `auto`, repeat intake only for a changed outcome, acceptance criteria or assignment boundaries. Send only the change.
+   - Keep diagnosis, tool changes, fixes and verification with the current executor. Route outstanding specialist decisions and permission requests directly to their owners. Resume the same assignment.
 4. Supply intent, constraints, existing artifacts, interaction mode and write authority. Do not activate a PRD or planning workflow by default.
 5. PM returns: task class; outcome/non-goals; accepted inputs and missing decisions; required roles/order; task format and canonical reference; dev contract and observable checks; `ready`, `needs-specialist` or `blocked` with evidence. PM/PO selects the execution approach through [assignment contracts](assignments.md); root does not choose it from apparent task size.
 6. Follow PM's route and collect required outputs before implementation. Give each worker only its assigned goal, inputs and constraints; workers do not read the global queue. Root checks team/permission consistency and schedules work; it does not replace specialist judgment.
@@ -20,7 +22,8 @@ These routes assign work; BMad retains its procedures and checkpoints.
 - If BMad owns the spec/ticket format, dispatch the installed PO operation or spec skill supported by that version. `bmad-spec` is an option when installed, not a universal prerequisite. External record mutation still needs the project's authority.
 - In BMad, PM reads the full `workflows` map once from the exact snapshot passed by root and selects the minimal sufficient route. Return each step's purpose, eligible role, exact entry, sequence and expected canonical output/input; root alone dispatches and integrates.
 - Reuse concrete accepted requirements for a ready bug or executable contract and send it to Dev Build. For a small new capability, use an assigned standalone spec workflow or Build's supported minimal-spec route before code. For larger unresolved requirements, select only the workflows needed to settle them; do not require a PRD, epic or story by default.
-- Before implementing code against newly authored or materially revised BMad executable requirements, require semantic validation through the installed generation's supported operation and project adapter (PO `VALIDATE` when supported). Build may investigate, diagnose, plan and draft its implementation spec before this gate; validation is required at the code boundary. Evidence names the installed generation, actual operation and adapter used, plus the canonical requirements revision and identities/revisions of checked source requirements, load-bearing companions and current human decisions (or a canonical revision that binds them), relevant scenarios/dependencies and terminal acceptance, findings and disposition. Reuse evidence only while this complete input bundle is unchanged. If Build drafts new executable requirements, the coordinator pauses only code implementation, routes that exact spec through PO `VALIDATE` or the installed equivalent without another PM intake, then resumes the same Dev at a safe boundary after material gaps are resolved. A missing required capability blocks only implementation against those requirements. Structural assignment checks and persona activation are not semantic validation. Continue already accepted work with its current owner and apply new deltas at a safe boundary; do not restart it retroactively.
+- Before coding against new or materially revised BMad executable requirements, verify semantic validation of the exact input bundle. Reuse valid evidence for unchanged inputs. Structural assignment checks and persona activation are not semantic validation.
+- Build can investigate, plan and draft first. Send its new spec to PO `VALIDATE` or the installed equivalent without another PM intake. Check the actual operation and adapter used, scenarios, dependencies, terminal acceptance and [input revisions](assignments.md#response-contract). Route material gaps to their owners. Block only affected implementation if validation is unavailable. Resume the same Dev at a safe boundary.
 - Classify by the planned change and unresolved decision, not labels like bug or feature:
 
   | Class | Route |
@@ -32,7 +35,6 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
 - PM includes the class and required role order in the intake. Reuse accepted decisions and the selected team's installed workflow catalog.
 - Only a specialist-produced or explicitly user-approved decision covering the current scope can satisfy a missing planning result. Root's previous analysis, a small diff or the label "bugfix" cannot.
-- Routine steps already covered by the assessment, workflow-owned leaves, status questions and unchanged continuation reuse that assessment. Intake itself does not recursively require another intake.
 - Missing/rejected required roles block their assignments. Root may gather bounded context and report status, but must not do the blocked planning/design/implementation locally or substitute generic agents.
 - This is a specialist-result prerequisite, not another user approval prompt. Apply `auto` and preserve actual project/workflow gates.
 
@@ -47,7 +49,7 @@ These routes assign work; BMad retains its procedures and checkpoints.
 - Before code, reuse concrete accepted requirements or have the selected spec/Build route produce them. Do not create a PRD, epic, story or duplicate specification automatically.
 - BMad: use the applicable project build route. Its owner handles investigation, planning, implementation, review and fixes. Do not skip its steps or add a duplicate planning/review pipeline.
 - In `auto`, PM/PO selects installed `bmad-build-auto` for suitable unattended implementation: one workflow iteration, not an endless loop. Verify its actual dispatch, mandatory subagents and capacity. If unavailable, use `bmad-build` only through an authorized supported route; never skip its checkpoints. Native Goal availability does not decide workflow readiness.
-- Before implementation acceptance, require independent code review of the exact candidate and requirements unless the human explicitly overrides. A completed applicable Build-internal independent review counts once; absent or unproven review routes the exact candidate and requirements to the standalone `reviewer`. Record exact requirement/candidate revisions, reviewer independence, findings and disposition; reuse evidence only while both candidate and requirements are unchanged, and review material changes. A later explicit human override remains authoritative. Do not add a second full review after a completed applicable internal review.
+- Apply [implementation acceptance](assignments.md#implementation-acceptance).
 - QA remains a separate behavior check; use only roles in the selected team.
 - Root may perform a mechanical step only when the PM assessment explicitly assigns it; this never bypasses intake.
 - Apply [execution ownership](assignments.md#execution-ownership): the assigned
@@ -110,7 +112,7 @@ These routes assign work; BMad retains its procedures and checkpoints.
 - Return actionable findings and verification gaps.
 - Review alone authorizes neither fixes nor unrelated audits.
 - If fixes are authorized: assign dev, then verify affected findings.
-- Repeat full review only for a material new change or uncovered risk.
+- For implementation fixes, follow [implementation acceptance](assignments.md#implementation-acceptance).
 
 ## 5. CI, release or deployment
 

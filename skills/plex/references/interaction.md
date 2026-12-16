@@ -17,7 +17,7 @@
 
 - In `interactive`, PM may return materially different task-appropriate routes with a recommendation; the root presents the choice to the user.
 - In `auto`, PM selects independently without optional route questions. `balanced` keeps the policy above.
-- Reuse a settled route without asking again. Route selection is separate from workflow plan approval and other genuine checkpoints; modes never bypass them. In `auto`, a checkpoint without an authorized headless path blocks that assignment.
+- Reuse settled routes. Route selection grants no workflow approval.
 
 ## Workspace ownership
 
@@ -39,9 +39,9 @@
    scope or effects, boundary crossing or unclear authority goes to the actual
    authority owner.
 3. Answer from existing authority, including the workspace policy above. Cite that authority to the executor; do not ask again for an already authorized action. Never fabricate consent.
-4. In `balanced`, group necessary questions into one concise request with a recommendation.
+4. Relay unresolved user decisions in `interactive` or `balanced`. In `balanced`, group necessary questions into one concise request with a recommendation.
 5. Continue independent work while an answer is pending.
-6. In `auto`, record unresolved gates as blockers; keep completed artifacts and finish with a clear partial/blocked report.
+6. For a required checkpoint, resume the same assignment after an actual answer or an authorized headless transition. In `auto`, block only dependent work if neither exists. Report the missing decision and preserve completed artifacts.
 
 Incomplete requirements are not approved implementation inputs.
 
@@ -60,13 +60,10 @@ If headless execution is unsupported:
 - Follow the actual rendered route. Being a subagent does not imply headless support.
 - Do not invent flags, force oneshot or skip required reviews/validation.
 - Verify early-exit conditions before escalating a checkpoint.
-- A genuine checkpoint with no authorized non-interactive path blocks `auto`; `interactive`/`balanced` may relay it to the user.
-- Resume the same assignment after an actual answer.
 
 ## Authority
 
 All modes preserve host permissions, write ownership, user exclusions and required checks/reviews.
 
 - `auto` grants no publication, destructive-action, scope-expansion or analyst-research authority.
-- Existing explicit authorization remains valid; do not request it again.
 - Report observed execution and checks; do not promise unattended completion.

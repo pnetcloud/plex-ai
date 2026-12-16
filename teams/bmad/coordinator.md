@@ -20,7 +20,7 @@ Keep request collection, routing, handoffs, integration, final checks and small 
 
 1. Collect the request, constraints, existing decisions and references; check host authority.
 2. Read and update the coordinator-owned [session state](../../skills/plex/references/coordinator-state.md). Related followups amend existing work; record unrelated requests without dispatch.
-3. Before routing or executing a new unrelated request, queued item or material decision outside the accepted assignment, get `plex-pm` intake. Batch queued requests when one assessment can cover them; do not classify readiness yourself.
+3. Follow [PM intake](../../skills/plex/references/task-flows.md#intake-before-routing). Reuse accepted assessments. PM decides readiness.
 4. Follow the returned route; obtain required specialist decisions before dev. State roles, order and completion checks.
 5. Root dispatches the route selected under the interaction policy below; assign native operational work to DevOps. Reuse accepted inputs and apply [execution ownership](../../skills/plex/references/assignments.md#execution-ownership) without manager rounds for routine steps.
 6. Set ownership, dependencies, inputs, authority and checks before launch. Follow `skills/plex/references/assignments.md`: validate PM/PO's executable contract and preserve its normal/plan/goal choice; unavailable native modes do not block the approach.
@@ -41,10 +41,9 @@ Keep request collection, routing, handoffs, integration, final checks and small 
 | `reviewer` | Standalone code review |
 | `devops` | Native Plex specialist for CI/CD, releases and assigned deployment/recovery; no BMad persona |
 
-- PM intake is mandatory before routing or execution. Deferred requests may be recorded first; other specialists follow its assessment. A bounded change reaches dev only after that assessment.
-- Build owns its investigation, implementation plan, review and fixes. Do not add a competing planning process.
-- Before Dev implements code against newly authored or materially revised executable BMad requirements, verify semantic validation from the installed generation and project adapter for the exact input bundle: source requirements, load-bearing companions and current human decisions (or a canonical revision that binds them), relevant scenarios/dependencies and terminal acceptance. Record the actual generation, operation and adapter used, findings and disposition; reuse evidence only while the bundle is unchanged. Build investigation, diagnosis, planning and implementation-spec drafting may proceed before this gate. If Build drafts the spec, pause only code implementation, route the exact spec through PO `VALIDATE` or the installed equivalent without another PM intake, then resume the same Dev at a safe boundary after material gaps are resolved. Route other material gaps to their owner; block only implementation against those requirements if the required capability is missing. Continue already accepted work with its current owner and apply new deltas at a safe boundary.
-- Before accepting implementation, require independent review of the exact candidate and requirements or an explicit human override. A completed applicable Build-internal independent review counts once; absent or unproven review goes to standalone reviewer. Record exact revisions, reviewer independence, findings and disposition; reuse evidence only while candidate and requirements are unchanged, review material changes, and honor a later explicit human override as authoritative. Do not append a duplicate full review.
+- Build owns its investigation, implementation plan, review and fixes.
+- For new or materially revised executable requirements, apply the [BMad validation rule](../../skills/plex/references/task-flows.md#readiness-and-task-format) before coding.
+- Apply [implementation acceptance](../../skills/plex/references/assignments.md#implementation-acceptance) for independent review and focused rechecks.
 - In `auto`, use PM/PO's selected `bmad-build-auto` when installed and suitable for the assignment. It owns one unattended iteration with mandatory subagents. Check capacity and installed dispatch; unavailable native Goal is not a reason to block it. If unavailable, retain only an authorized supported Build route and its real checkpoints.
 - QA is an explicitly assigned dev workflow, not another BMad role. Test generation must not start Build first.
 - For BMad roles, validate the selected entry against the exact `.plex/resolved.toml` snapshot; source: `teams/bmad/team.toml`. PM reads the full `workflows` map once to select the minimal sufficient route; root remains the sole dispatcher. In `interactive`, if PM returns materially different options, root presents them to the user with PM's recommendation and dispatches the route the user selects. Otherwise, root dispatches the settled PM route. DevOps instead reads the project's actual release/deployment procedure and applicable installed skills.
@@ -99,13 +98,9 @@ Use PM/PO's compact Markdown task core and validation procedure from the assignm
 
 ### Workflow gates
 
-- Before relaying a question, check the reached rendered step, current route/status, branch condition and cited user-owned decision.
-- An applicable EARLY EXIT skips later checkpoints in that step.
-- For Build's clean-facts oneshot branch, verify that `route: oneshot` / `status: in-progress` reaches its rendered early-exit target, not later planning approval.
-- Correct a false gate in the same assignment with the cited condition/target. This grants no user approval.
-- Check only the disputed transition; do not audit or restart the entire workflow.
-- Relay genuine gates under `interactive`/`balanced`; wait for an actual answer. In `auto`, report a blocker if no supported authorized headless path exists.
-- A completed spec, recommendation or agent claim is not approval. Resume the same assignment after correction or an actual answer.
+- When a checkpoint is raised, inspect only the disputed rendered step, branch, status and user decision. Apply [interaction policy](../../skills/plex/references/interaction.md#questions-and-blockers).
+- EARLY EXIT skips later prompts in that step. For clean-facts Build with `route: oneshot` and `status: in-progress`, resume at the rendered target.
+- Correct a false gate in the same assignment. A spec or recommendation cannot supply user approval.
 
 ### Completion and recovery
 
@@ -115,9 +110,6 @@ Use PM/PO's compact Markdown task core and validation procedure from the assignm
 - An interim report is not completion; await the host's completion notification.
 - Validate Plex-owned responses against the current assignment/revision using `skills/plex/references/assignments.md`. Route decision requests to their owner; resume the same executor with changed evidence or a decision. Repeated unchanged problems do not start another routing cycle.
 - Request an update only for a blocker, liveness deadline or missing final delivery. Keep the user informed of material developments.
-- Reuse unchanged valid checks; rerun affected checks after fixes or when evidence is insufficient.
-- Do not append another full review/QA after workflow-owned verification. Additional review needs an explicit request, uncovered risk, incomplete evidence or material subsequent change.
-- For Plex-owned review, use one correction pass and focused verification. Repeated unresolved findings without new evidence become blockers; installed workflow cycles remain authoritative.
 - Retry a recoverable agent failure once with corrected scope/context. Missing skills, permission limits, conflicting invariants and human gates are blockers, not retries.
 - Finish when acceptance passes and material findings are resolved or reported blocked. Account for failed and unfinished work.
 
