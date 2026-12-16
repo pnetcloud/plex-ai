@@ -33,6 +33,7 @@ Plex 在 Codex、Claude Code 和 Antigravity 中配置并协调智能体团队�
 
 | 版本 | 变更 |
 |---|---|
+| [v0.19.4](releases/v0.19.4.md) | 两个团队的 OpenAI Ultra 和 Ultra+ 专家升级至 GPT-6.3 Astra。 |
 | [v0.19.3](releases/v0.19.3.md) | 两个团队的 OpenAI 配置升级至 GPT-6.2 Sol 和 Astra。 |
 | [v0.19.2](releases/v0.19.2.md) | 以验收为依据监督进展并更新检查点，避免重复协调循环。 |
 | [v0.19.1](releases/v0.19.1.md) | 路由注释删除后保留匹配的 Codex 设置；明确 Terra 协调器建议。 |

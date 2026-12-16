@@ -519,8 +519,8 @@ class ConfigTests(unittest.TestCase):
             "openai-plus": ("gpt-6.2-sol", "gpt-6-luna"),
             "openai-pro": ("gpt-6.2-sol", "gpt-6.1-terra"),
             "openai-pro-plus": ("gpt-6.2-sol", "gpt-6.2-sol"),
-            "openai-ultra": ("gpt-6.2-astra", "gpt-6.2-sol"),
-            "openai-ultra-plus": ("gpt-6.2-astra", "gpt-6.2-sol"),
+            "openai-ultra": ("gpt-6.3-astra", "gpt-6.2-sol"),
+            "openai-ultra-plus": ("gpt-6.3-astra", "gpt-6.2-sol"),
             "anthropic-basic": ("haiku", "haiku"),
             "anthropic-plus": ("sonnet", "haiku"),
             "anthropic-pro": ("sonnet", "haiku"),
@@ -580,7 +580,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_anthropic_role_balance_has_explicit_bmad_exceptions(self):
         # Provider recipes remain independent; Terra does not change the existing Haiku role.
-        models = {"gpt-6-luna": "haiku", "gpt-6.1-terra": "haiku", "gpt-6.2-sol": "sonnet", "gpt-6.2-astra": "opus"}
+        models = {"gpt-6-luna": "haiku", "gpt-6.1-terra": "haiku", "gpt-6.2-sol": "sonnet", "gpt-6.3-astra": "opus"}
         bmad_anthropic_exceptions = {
             "plus": {"devops": {"model": "sonnet", "reasoning": "medium"}},
             "pro": {
@@ -637,7 +637,7 @@ class ConfigTests(unittest.TestCase):
     def test_ultra_plus_follows_the_explicit_effort_exception(self):
         levels = ["low", "medium", "high", "xhigh", "max"]
         exceptions = {
-            ("bmad", "openai", "ux"): {"model": "gpt-6.2-astra", "reasoning": "medium"},
+            ("bmad", "openai", "ux"): {"model": "gpt-6.3-astra", "reasoning": "medium"},
         }
         for team in ("pnet", "bmad"):
             for vendor, host in (("openai", "codex"), ("anthropic", "claude"),

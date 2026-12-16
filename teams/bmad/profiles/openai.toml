@@ -143,15 +143,15 @@ host = "codex"
   reasoning = "medium"
 
 [profiles.ultra.analyst]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "low"
 
 [profiles.ultra.architect]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "medium"
 
 [profiles.ultra.ux]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "medium"
 
 [profiles.ultra.po]
@@ -163,7 +163,7 @@ host = "codex"
   reasoning = "medium"
 
 [profiles.ultra.reviewer]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "medium"
 
 [profiles.ultra.devops]
@@ -181,15 +181,15 @@ host = "codex"
   reasoning = "high"
 
 [profiles.ultra-plus.analyst]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "medium"
 
 [profiles.ultra-plus.architect]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "high"
 
 [profiles.ultra-plus.ux]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "medium"
 
 [profiles.ultra-plus.po]
@@ -201,7 +201,7 @@ host = "codex"
   reasoning = "high"
 
 [profiles.ultra-plus.reviewer]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "high"
 
 [profiles.ultra-plus.devops]

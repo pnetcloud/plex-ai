@@ -131,7 +131,7 @@ host = "codex"
   reasoning = "medium"
 
 [profiles.ultra.researcher]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "low"
 
 [profiles.ultra.dev]
@@ -139,7 +139,7 @@ host = "codex"
   reasoning = "medium"
 
 [profiles.ultra.reviewer]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "medium"
 
 [profiles.ultra.qa]
@@ -147,7 +147,7 @@ host = "codex"
   reasoning = "high"
 
 [profiles.ultra.devops]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "medium"
 
 # ==================== Ultra+ ====================
@@ -165,7 +165,7 @@ host = "codex"
   reasoning = "high"
 
 [profiles.ultra-plus.researcher]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "medium"
 
 [profiles.ultra-plus.dev]
@@ -173,12 +173,12 @@ host = "codex"
   reasoning = "high"
 
 [profiles.ultra-plus.reviewer]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "high"
 
 [profiles.ultra-plus.qa]
   model     = "gpt-6.2-sol"
   reasoning = "xhigh"
 [profiles.ultra-plus.devops]
-  model     = "gpt-6.2-astra"
+  model     = "gpt-6.3-astra"
   reasoning = "high"

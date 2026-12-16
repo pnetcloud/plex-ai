@@ -4,6 +4,10 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.19.4] — 2026-12-16
+
+- Upgrade Astra defaults to `gpt-6.3-astra` in both teams’ OpenAI Ultra and Ultra+ profiles. Preserve role assignments, reasoning levels and explicit project overrides; synchronize current README translations and configuration tests.
+
 ## [0.19.3] — 2026-11-19
 
 - Upgrade OpenAI Sol and Astra defaults to `gpt-6.2-sol` and `gpt-6.2-astra` in both teams, including applicable coordinator recommendations. Preserve role assignments, reasoning levels, Terra/Luna settings and other providers; update current documentation and expected configurations without rewriting historical evaluation results.
