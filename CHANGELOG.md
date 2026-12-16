@@ -6,6 +6,7 @@ regular releases.
 
 ## [0.21.0] — 2026-12-16
 
+- Show the active profile, team, mode and concurrency once per task, then the role, configured model, reasoning level and purpose at dispatch.
 - Route BMad 7.2 document work through the owning personas. Carry requirement IDs through implementation and review, with ticket coverage checks and advisory spec linting.
 - Install official Core Tools and Method plugins for Codex. Pin standalone BMad dependencies to 7.2.1 for Claude Code and Antigravity and detect the shared Antigravity skills directory.
 - Show BMad runtime files in `plex status` and repair missing ticket tooling with `--init-bmad`.

@@ -41,14 +41,24 @@ Select the checked native `plex-<role>` for each Plex-owned assignment:
 | Where | Format |
 |---|---|
 | Task name, where supported | `plex_<role>_<short_task>` |
-| Handoff, progress and final return | `[plex:<role>:<short_task>]` |
+| Internal handoff, executor progress and final return | `[plex:<role>:<short_task>]` |
 
 - Use a role from the checked team and a concise task label.
-- Include role and current task in every handoff. Require executor labels in progress/final returns; label coordinator updates too.
+- Include role and current task in every handoff. Require executor labels in progress/final returns. Keep these labels internal.
 - A task label or runner nickname does not select or identify a native role.
 - Reuse an agent's identity with a new current-task label. Do not spawn another just to rename it.
 - Claude: put the task label in `description` and the handoff; omit `name`. With Agent Teams enabled, `name` can launch a teammate instead of a subagent.
 - Workflow-owned children retain the workflow's launch recipe and context contract.
+
+## Compact status
+
+Use short Markdown updates in the user's language. Respect requested output formats and host constraints.
+
+- **Plex Pro** · `BMad` `Auto` `×8` — once per new task after preflight and mode selection, before PM intake. Use the checked profile (e.g. `pro-plus` → Pro+), team, effective mode and Plex concurrency limit. Skip the header on continuation.
+- **→ PM** `gpt-6.2-sol · medium` — after each accepted Plex launch, including intake. Put the purpose on the next line. Group parallel launches.
+- Show the role's configured `model` and `reasoning` from `hosts.<host>.<role>`, including overrides. Use `inherit` for inherited models, omit unset effort. These are configuration values. Report observed discrepancies and rejected launches explicitly.
+- **↻ Dev** for resumed work (repeat settings only if changed), **✓ Dev** for a meaningful result, **! Dev** for risk, **? Dev** for a required user decision, **✗ Dev** for a blocker or failure. Name the actual role and give one concrete update. Skip unchanged waits.
+- **✓ Done** · outcome · checks · remaining caveats. Use only after verified completion. For partial work, state what remains and why.
 
 ## Execution
 

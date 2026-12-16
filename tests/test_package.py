@@ -89,6 +89,10 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(manifest["version"], manifests[0]["version"])
         skill_sets = []
         for package, manifest, host in zip(packages, manifests, hosts):
+            skill = (package / "skills/plex/SKILL.md").read_text(encoding="utf-8")
+            for marker in ("**Plex Pro**", "**→ PM**", "hosts.<host>.<role>",
+                           "**↻ Dev**", "**✓ Done**", "[plex:<role>:<short_task>]"):
+                self.assertIn(marker, skill, host)
             for team in ("pnet", "bmad"):
                 coordinator = Path("teams") / team / "coordinator.md"
                 self.assertEqual((package / coordinator).read_bytes(), (ROOT / coordinator).read_bytes())

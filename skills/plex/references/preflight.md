@@ -38,6 +38,7 @@ read-only, and the assignment checker accepts either snapshot format.
 | Field | Use |
 |---|---|
 | `team`, `process` | Selected team |
+| `model_profile` | Active profile for the task header |
 | `roles` | Active roles |
 | `skills`, optional `workflows` | Entry skills and assignment catalog |
 | `hosts.<host>.<role>` | Effective model/effort |
