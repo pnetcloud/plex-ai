@@ -36,6 +36,19 @@ class DevTests(unittest.TestCase):
         return I.main(["--project", str(project), "--client", "codex", "--scope", "project",
                        "--team", "pnet", "--yes", "--no-command", *options])
 
+    def test_legacy_managed_override_migrates_on_refresh(self):
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            project = Path(temp)
+            self.assertEqual(self.setup_project(project, "--dev"), 0)
+            config = project / ".codex/config.toml"
+            legacy = I.DEV_BLOCK.replace(I.DEV_PLUGIN, "pnet-plex@pnet-plex")
+            config.write_text("# personal rules\n" + config.read_text().replace(I.DEV_BLOCK, legacy))
+            self.assertEqual(self.setup_project(project, "--roles-only"), 0)
+            self.assertTrue(config.read_text().startswith("# personal rules"))
+            self.assertEqual(tomllib.loads(config.read_text())["plugins"], {"plex@plex": {"enabled": False}})
+            self.assertEqual(self.setup_project(project, "--no-dev", "--roles-only"), 0)
+            self.assertNotIn("plugins", tomllib.loads(config.read_text()))
+
     def test_live_source_instructions_status_refresh_and_exit(self):
         with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()), \
                 patch.object(I, "build_plugin") as build, patch.object(I, "run") as run:
@@ -101,7 +114,7 @@ class DevTests(unittest.TestCase):
             foreign.rmdir()
             config = project / ".codex/config.toml"
             config.parent.mkdir()
-            original = '[plugins."pnet-plex@pnet-plex"]\nenabled = true\n'
+            original = '[plugins."plex@plex"]\nenabled = true\n'
             config.write_text(original)
             self.assertEqual(self.setup_project(project, "--dev"), 1)
             self.assertEqual(config.read_text(), original)
@@ -112,7 +125,7 @@ class DevTests(unittest.TestCase):
             project = Path(temp)
             config = project / ".codex/config.toml"
             config.parent.mkdir()
-            original = '[plugins."pnet-plex@pnet-plex"]\nenabled = false\n'
+            original = '[plugins."plex@plex"]\nenabled = false\n'
             config.write_text(original)
             self.assertEqual(self.setup_project(project, "--dev"), 0)
             self.assertEqual(I.main(["uninstall", "--project", temp, "--client", "codex", "--yes"]), 0)
@@ -176,7 +189,7 @@ class DevTests(unittest.TestCase):
                 return json.loads(result.stdout)
             def enabled(cwd):
                 inventory = run("plugin", "list", "--json", cwd=cwd)
-                return next(item["enabled"] for item in inventory["installed"] if item["name"] == "pnet-plex")
+                return next(item["enabled"] for item in inventory["installed"] if item["name"] == "plex")
             I.build_plugin("codex")
             run("plugin", "marketplace", "add", str(ROOT), "--json")
             run("plugin", "add", I.DEV_PLUGIN, "--json")

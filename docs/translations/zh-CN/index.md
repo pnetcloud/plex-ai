@@ -33,6 +33,7 @@ Plex 在 Codex、Claude Code 和 Antigravity 中配置并协调智能体团队�
 
 | 版本 | 变更 |
 |---|---|
+| [v0.22.0](releases/v0.22.0.md) | 自动迁移插件 |
 | [v0.21.1](releases/v0.21.1.md) | 复用 PM 评估和独立审查结果 |
 | [v0.21.0](releases/v0.21.0.md) | BMad 7.2 · 运行环境检查 |
 | [v0.20.0](releases/v0.20.0.md) | Gemini 4 · Claude 5.5 |

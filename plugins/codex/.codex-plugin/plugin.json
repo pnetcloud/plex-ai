@@ -1,6 +1,6 @@
 {
-  "name": "pnet-plex",
-  "version": "0.21.1",
+  "name": "plex",
+  "version": "0.22.0",
   "description": "Coordinate specialized coding agents with project presets.",
   "skills": "./skills"
 }

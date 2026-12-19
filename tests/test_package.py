@@ -31,6 +31,32 @@ def read_json(path):
 
 
 class PackageTests(unittest.TestCase):
+    def test_legacy_registration_ownership_and_retry(self):
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, {"CODEX_HOME": temp}):
+            config = Path(temp) / "config.toml"
+            def legacy(source, installed=True):
+                text = f'[marketplaces.pnet-plex]\nsource_type = "local"\nsource = "{source}"\n'
+                if installed:
+                    text += '[plugins."pnet-plex@pnet-plex"]\nenabled = true\n'
+                config.write_text(text)
+                return INSTALLER.legacy_plugin_commands("codex", ROOT)
+
+            self.assertEqual(legacy(temp), [])
+            commands = legacy(ROOT)
+            self.assertEqual(commands[0], ["codex", "plugin", "remove", "pnet-plex@pnet-plex", "--json"])
+            self.assertEqual(legacy(ROOT, installed=False), commands[1:])
+            config.write_text("")
+            self.assertEqual(INSTALLER.legacy_plugin_commands("codex", ROOT), [])
+
+    def test_legacy_claude_project_registration_is_preserved(self):
+        market = [{"name": "pnet-plex", "installLocation": str(ROOT)}]
+        project = {"id": "pnet-plex@pnet-plex", "scope": "project"}
+        user = dict(project, scope="user")
+        with patch.object(INSTALLER, "run", side_effect=[json.dumps(market), json.dumps([user, project])]):
+            self.assertEqual(INSTALLER.legacy_plugin_commands("claude", ROOT), [
+                ["claude", "plugin", "uninstall", user["id"], "--scope", "user", "--keep-data"]
+            ])
+
     def test_build_exports_only_reviewed_files_and_refreshes_without_stale_files(self):
         with tempfile.TemporaryDirectory() as temp:
             checkout = Path(temp).resolve() / "checkout"
@@ -335,7 +361,7 @@ class PackageTests(unittest.TestCase):
             installed = [item for item in json.loads(run("plugin", "list", "--json"))
                          if not item["id"].endswith("@builtin")]
             self.assertEqual(len(installed), 1)
-            self.assertEqual(installed[0]["id"], "pnet-plex@pnet-plex")
+            self.assertEqual(installed[0]["id"], "plex@plex")
             self.assertTrue(installed[0]["enabled"])
             manifest = read_json(export / ".claude-plugin/plugin.json")
             self.assertEqual(installed[0]["version"], manifest["version"])
@@ -378,9 +404,9 @@ class PackageTests(unittest.TestCase):
             (plugin / ".claude-plugin").mkdir(parents=True)
             (market / ".claude-plugin/marketplace.json").write_text(json.dumps({
                 "name": "plex-upgrade-fixture", "owner": {"name": "Fixture"},
-                "plugins": [{"name": "pnet-plex", "source": "./plugin"}]}))
+                "plugins": [{"name": "plex", "source": "./plugin"}]}))
             manifest = plugin / ".claude-plugin/plugin.json"
-            manifest.write_text('{"name":"pnet-plex","version":"0.0.1"}')
+            manifest.write_text('{"name":"plex","version":"0.0.1"}')
             env = {**os.environ, "CLAUDE_CONFIG_DIR": str(root / "config"), "DISABLE_AUTOUPDATER": "1"}
             def run(*args):
                 result = subprocess.run(["claude", "plugin", *args], cwd=root, env=env,
@@ -388,12 +414,12 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
                 return result.stdout
             run("marketplace", "add", str(market))
-            identity = "pnet-plex@plex-upgrade-fixture"
+            identity = "plex@plex-upgrade-fixture"
             run("install", identity, "--scope", "user")
-            manifest.write_text('{"name":"pnet-plex","version":"0.0.2"}')
+            manifest.write_text('{"name":"plex","version":"0.0.2"}')
             run("marketplace", "add", str(market))
             for command in INSTALLER.plugin_commands("claude")[1:]:
-                run(*[identity if arg == "pnet-plex@pnet-plex" else arg for arg in command[2:]])
+                run(*[identity if arg == "plex@plex" else arg for arg in command[2:]])
             installed = json.loads(run("list", "--json"))[0]
             self.assertEqual(installed["version"], "0.0.2")
             self.assertTrue((Path(installed["installPath"]) / ".claude-plugin/plugin.json").is_file())
@@ -425,7 +451,7 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(list_res.returncode, 0, list_res.stderr)
             installed = json.loads(list_res.stdout)
             self.assertEqual(len(installed), 1)
-            self.assertEqual(installed[0]["name"], "pnet-plex")
+            self.assertEqual(installed[0]["name"], "plex")
             self.assertTrue(installed[0]["enabled"])
 
             project_dir = Path(temp).resolve() / "sample-project"

@@ -2,6 +2,14 @@
 
 [English](../../installation.md) · [Русский](installation.md) · [Deutsch](../de/installation.md) · [简体中文](../zh-CN/installation.md)
 
+## Автоматический переход на плагин plex
+
+Выполните `plex update` для каждого установленного клиента и откройте новую сессию. Установщик сначала устанавливает и проверяет общий плагин `plex`, затем удаляет прежнюю регистрацию `pnet-plex`. Настройки команды и переопределения сохраняются.
+
+В Codex действуют `$plex` и `$plex-setup`. В Claude Code используйте `/plex:plex` и `/plex:plex-setup`. В Antigravity плагин называется `plex`.
+
+Общий плагин обновляется для всех проектов профиля клиента. Роли обновите в каждом проекте отдельно. Codex в режиме `--dev` переносит управляемый локальный блок. Режимы `--dev` и `--roles-only` сохраняют общие плагины.
+
 ## Установка
 
 Запускайте из папки проекта. Нужны Git, curl, CLI клиента и uv или Python 3.11+.
@@ -128,9 +136,9 @@ plex uninstall --scope user --client codex
 
 | Клиент | Команда |
 |---|---|
-| Codex | `codex plugin remove pnet-plex@pnet-plex` |
-| Claude Code | `claude plugin uninstall pnet-plex@pnet-plex --scope user` |
-| Antigravity | `agy plugin uninstall pnet-plex` |
+| Codex | `codex plugin remove plex@plex` |
+| Claude Code | `claude plugin uninstall plex@plex --scope user` |
+| Antigravity | `agy plugin uninstall plex` |
 
 В Codex плагин также можно удалить через браузер `/plugins`. См. [руководство OpenAI](https://learn.chatgpt.com/docs/plugins#remove-a-plugin) и [справочник Claude Code](https://code.claude.com/docs/en/plugins/cli-reference#plugin-uninstall).
 

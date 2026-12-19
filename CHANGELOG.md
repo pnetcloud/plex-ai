@@ -4,6 +4,12 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.22.0] — 2026-12-19
+
+- Rename the shared plugin and marketplace to `plex`. Claude Code now uses `/plex:plex` and `/plex:plex-setup`.
+- Migrate previous shared registrations after verifying the replacement. Preserve project settings and migrate managed Codex development overrides.
+- Query the Plex marketplace directly during Codex verification to avoid waiting on unrelated catalogs.
+
 ## [0.21.1] — 2026-12-16
 
 - Reuse PM intake for in-scope fixes, tool changes and verification across both teams.

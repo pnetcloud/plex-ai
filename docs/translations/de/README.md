@@ -85,8 +85,8 @@ $plex-setup Konfiguriere dieses Projekt: Team <Team>, Profil <Profil>, Interakti
 **Aufgabe koordinieren · Claude-Code-Plugin**
 
 ```text
-/pnet-plex:plex Koordiniere <Aufgabe>. Anforderungen: <Anforderungen>. Prüfe <Abnahmekriterien>.
-/pnet-plex:plex-setup Prüfe die Plex-Konfiguration dieses Projekts.
+/plex:plex Koordiniere <Aufgabe>. Anforderungen: <Anforderungen>. Prüfe <Abnahmekriterien>.
+/plex:plex-setup Prüfe die Plex-Konfiguration dieses Projekts.
 ```
 
 In Codex gelten `$plex` und `$plex-setup` für Standard- und Dev-Installationen. In anderen Clients den installierten Skill auswählen oder ausdrücklich bitten: `Nutze Plex zur Koordination von <Aufgabe>.`
@@ -166,7 +166,7 @@ Fehlt der optionale Befehl `plex`, stattdessen `~/.local/share/plex-ai/setup.sh`
 Das gemeinsame **Codex-Plugin** ebenfalls entfernen, sobald andere Projekte es nicht mehr benötigen:
 
 ```sh
-codex plugin remove pnet-plex@pnet-plex
+codex plugin remove plex@plex
 ```
 
 Andere Clients und benutzerweite Teams: siehe [Deinstallation](installation.md#deinstallation).

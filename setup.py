@@ -398,16 +398,16 @@ def plugin_commands(host, scope="project"):
     if host == "codex":
         return [
             ["codex", "plugin", "marketplace", "add", str(ROOT), "--json"],
-            ["codex", "plugin", "add", "pnet-plex@pnet-plex", "--json"],
+            ["codex", "plugin", "add", "plex@plex", "--json"],
         ]
     if host == "antigravity":
         return [
             ["agy", "plugin", "install", str(package)],
         ]
     return [
-        ["claude", "plugin", "marketplace", "add", str(ROOT)],
-        ["claude", "plugin", "install", "pnet-plex@pnet-plex", "--scope", "user"],
-        ["claude", "plugin", "update", "pnet-plex@pnet-plex", "--scope", "user"],
+        ["claude", "plugin", "marketplace", "add", str(ROOT / ".claude-plugin/marketplace.json")],
+        ["claude", "plugin", "install", "plex@plex", "--scope", "user"],
+        ["claude", "plugin", "update", "plex@plex", "--scope", "user"],
     ]
 
 
@@ -747,18 +747,62 @@ def initialize_bmad(project, plan):
 
 
 def verify_plugin(host, project):
-    data = json.loads(run([host_cli(host), "plugin", "list", "--json"], project))
+    command = [host_cli(host), "plugin", "list", "--json"]
+    if host == "codex":
+        command.extend(["--marketplace", "plex"])
+    data = json.loads(run(command, project))
     entries = data.get("installed", []) if host == "codex" and isinstance(data, dict) else data
     if not isinstance(entries, list):
         raise ValueError("The host returned an unsupported plugin inventory format")
     for item in entries:
         if not isinstance(item, dict):
             continue
-        matches = (item.get("id") == "pnet-plex@pnet-plex" and item.get("scope") == "user"
-                   if host == "claude" else item.get("name") == "pnet-plex")
+        matches = (item.get("id") == "plex@plex" and item.get("scope") == "user"
+                   if host == "claude" else item.get("name") == "plex")
+        if host == "codex":
+            matches = item.get("pluginId") == DEV_PLUGIN
         if matches and item.get("enabled") is True and not item.get("errors"):
             return item
     raise ValueError("Plex plugin is not installed and enabled for this host/project; inspect the host's plugin settings")
+
+
+def legacy_plugin_commands(host, project):
+    """Only retire the old shared identity owned by this installation."""
+    old = "pnet-plex"
+    commands = []
+    if host == "codex":
+        home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser()
+        config = home / "config.toml"
+        if not config.is_file():
+            return []
+        data = tomllib.loads(config.read_text())
+        market = data.get("marketplaces", {}).get(old, {})
+        # After the manifest rename, plugin list can hide the old registration.
+        if market.get("source_type") != "local" or Path(market.get("source", "")).resolve() != ROOT:
+            return []
+        if LEGACY_DEV_PLUGIN in data.get("plugins", {}):
+            commands.append(["codex", "plugin", "remove", LEGACY_DEV_PLUGIN, "--json"])
+        commands.append(["codex", "plugin", "marketplace", "remove", old, "--json"])
+    elif host == "claude":
+        markets = json.loads(run(["claude", "plugin", "marketplace", "list", "--json"], project))
+        if not any(m.get("name") == old and m.get("installLocation")
+                   and Path(m["installLocation"]).resolve() == ROOT for m in markets):
+            return []
+        plugins = json.loads(run(["claude", "plugin", "list", "--json"], project))
+        previous = [p for p in plugins if p.get("id") == LEGACY_DEV_PLUGIN]
+        if any(p.get("scope") == "user" for p in previous):
+            commands.append(["claude", "plugin", "uninstall", LEGACY_DEV_PLUGIN, "--scope", "user", "--keep-data"])
+        if all(p.get("scope") == "user" for p in previous):
+            commands.append(["claude", "plugin", "marketplace", "remove", old])
+    else:
+        plugins = json.loads(run(["agy", "plugin", "list", "--json"], project))
+        for item in plugins:
+            if item.get("name") == old and item.get("path"):
+                path = Path(item["path"])
+                if all((path / "skills" / skill / "SKILL.md").is_file() for skill in DEV_SKILLS):
+                    commands.append(["agy", "plugin", "uninstall", old])
+                break
+    return commands
 
 
 def select_target(args, interactive):
@@ -844,8 +888,9 @@ def setup_clients(args, clients, interactive):
     return 0
 
 
-DEV_PLUGIN = "pnet-plex@pnet-plex"
-DEV_BLOCK = ('# plex-dev:start\n[plugins."pnet-plex@pnet-plex"]\nenabled = false\n# plex-dev:end\n')
+DEV_PLUGIN = "plex@plex"
+LEGACY_DEV_PLUGIN = "pnet-plex@pnet-plex"
+DEV_BLOCK = ('# plex-dev:start\n[plugins."plex@plex"]\nenabled = false\n# plex-dev:end\n')
 DEV_SKILLS = ("plex", "plex-setup")
 
 
@@ -893,15 +938,18 @@ def plan_skills(project, development=False, *, aliases=False, scope="project"):
         plugins = tomllib.loads(text).get("plugins", {})
         if not isinstance(plugins, dict) or (DEV_PLUGIN in plugins and not isinstance(plugins[DEV_PLUGIN], dict)):
             raise ValueError("Invalid project plugin settings; preserved")
-        if before is not None and record["config_block"] and text.count(DEV_BLOCK) != 1:
-            raise ValueError("Managed Plex dev plugin override changed; preserved")
+        if before is not None and record["config_block"]:
+            legacy = DEV_BLOCK.replace(DEV_PLUGIN, LEGACY_DEV_PLUGIN)
+            if text.count(legacy) + text.count(DEV_BLOCK) != 1:
+                raise ValueError("Managed Plex dev plugin override changed; preserved")
+            text = text.replace(legacy, "", 1)
+            owned_block = DEV_BLOCK in text
         if development:
-            owned_block = record["config_block"] if before is not None else False
-            if before is None and plugins.get(DEV_PLUGIN) is None:
+            if not owned_block and plugins.get(DEV_PLUGIN) is None:
                 text += ("" if not text or text.endswith("\n\n") else "\n" if text.endswith("\n") else "\n\n") + DEV_BLOCK
                 owned_block = True
             if tomllib.loads(text).get("plugins", {}).get(DEV_PLUGIN, {}).get("enabled") is not False:
-                raise ValueError('Set [plugins."pnet-plex@pnet-plex"] enabled = false in project .codex/config.toml before --dev; existing override preserved')
+                raise ValueError('Set [plugins."plex@plex"] enabled = false in project .codex/config.toml before --dev; existing override preserved')
         elif record["config_block"]:
             text = text.replace(DEV_BLOCK, "", 1)
         files[config] = (config_before, text.encode() if text else None)
@@ -1256,7 +1304,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
         if args.install_command:
             install_command()
             return 0
-        heading("pNet Plex  /  Setup")
+        heading("Plex  /  Setup")
         if args.dev:
             notice("Development setup: this checkout supplies project-local Plex skills. No model calls.")
         else:
@@ -1611,6 +1659,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
         if args.roles_only and not dev_enabled:
             notice("Roles only: shared plugin installation is skipped.")
         if commands:
+            notice("After verification, setup retires the previous pnet-plex plugin for this client.")
             notice("Shared plugin: installed for this user/client profile; skills are not copied into the project.")
             field("Plugin source", ROOT, "muted")
             print("\n  " + style("Native plugin commands", "bold"))
@@ -1681,7 +1730,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
                 raise ValueError("Claude plugin inventory lacks an absolute installPath; roles left unchanged")
             claude_package = Path(installed_path).resolve()
             manifest = json.loads((claude_package / ".claude-plugin/plugin.json").read_text())
-            if not isinstance(manifest, dict) or manifest.get("name") != "pnet-plex":
+            if not isinstance(manifest, dict) or manifest.get("name") != "plex":
                 raise ValueError("Claude installPath does not identify the Plex package; roles left unchanged")
             expected_version = json.loads((ROOT / "plugins/claude/.claude-plugin/plugin.json").read_text())["version"]
             if manifest.get("version") != expected_version:
@@ -1703,6 +1752,19 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
                 raise ValueError(f"Post-install check failed for client {client}")
         if commands and dev_plan and dev_plan["was_development"]:
             verify_plugin(args.host, project)
+        if commands:
+            cleanup = legacy_plugin_commands(args.host, project)
+            if cleanup:
+                current = verify_plugin(args.host, project)
+                manifest_path = ROOT / f"plugins/{args.host}/.{args.host}-plugin/plugin.json"
+                if current.get("version") != json.loads(manifest_path.read_text())["version"]:
+                    raise ValueError("Plex version mismatch. Previous plugin preserved.")
+                for command in cleanup:
+                    run(command, project)
+                if legacy_plugin_commands(args.host, project):
+                    raise ValueError("Legacy Plex registration remains. Retry setup after checking client settings.")
+                verify_plugin(args.host, project)
+                notice("Migrated the shared plugin from pnet-plex to plex.", "ok")
         notice(f"{len(result['installed_roles'])} roles; configuration in sync.", "ok")
         field("Config format", "TOML")
         if dev_plan and dev_plan.get("metadata_backup_dir"):

@@ -1,4 +1,4 @@
-# Developing pNet Plex
+# Developing Plex
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow.
 

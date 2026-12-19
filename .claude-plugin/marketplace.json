@@ -1,11 +1,11 @@
 {
-  "name": "pnet-plex",
+  "name": "plex",
   "owner": {
     "name": "pnetcloud"
   },
   "plugins": [
     {
-      "name": "pnet-plex",
+      "name": "plex",
       "source": "./.build/plugins/claude"
     }
   ]

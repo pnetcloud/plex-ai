@@ -2,6 +2,14 @@
 
 [English](../../installation.md) · [Русский](../ru/installation.md) · [Deutsch](installation.md) · [简体中文](../zh-CN/installation.md)
 
+## Automatische Plugin-Migration
+
+Führen Sie `plex update` für jeden installierten Client aus und öffnen Sie eine neue Sitzung. Das Setup installiert und prüft das gemeinsame Plugin `plex`, bevor es die alte Registrierung `pnet-plex` entfernt. Teameinstellungen und lokale Anpassungen bleiben erhalten.
+
+Codex verwendet weiterhin `$plex` und `$plex-setup`. In Claude Code gelten jetzt `/plex:plex` und `/plex:plex-setup`. Antigravity führt das Plugin als `plex`.
+
+Das gemeinsame Plugin gilt für alle Projekte des Clientprofils. Aktualisieren Sie die Rollen in jedem Projekt separat. Codex migriert mit `--dev` den verwalteten lokalen Block. Bei `--dev` und `--roles-only` bleiben gemeinsame Plugins unverändert.
+
 ## Installieren
 
 Im Projektverzeichnis ausführen. Benötigt: Git, curl, die Client-CLI und uv oder Python 3.11+.
@@ -128,9 +136,9 @@ plex uninstall --scope user --client codex
 
 | Client | Befehl |
 |---|---|
-| Codex | `codex plugin remove pnet-plex@pnet-plex` |
-| Claude Code | `claude plugin uninstall pnet-plex@pnet-plex --scope user` |
-| Antigravity | `agy plugin uninstall pnet-plex` |
+| Codex | `codex plugin remove plex@plex` |
+| Claude Code | `claude plugin uninstall plex@plex --scope user` |
+| Antigravity | `agy plugin uninstall plex` |
 
 In Codex ist die Entfernung auch über den Browser `/plugins` möglich. Siehe [OpenAI-Pluginanleitung](https://learn.chatgpt.com/docs/plugins#remove-a-plugin) und [Claude-Code-Befehlsreferenz](https://code.claude.com/docs/en/plugins/cli-reference#plugin-uninstall).
 

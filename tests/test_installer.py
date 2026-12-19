@@ -203,8 +203,8 @@ class InstallerTests(unittest.TestCase):
             project.mkdir()
             package = home / 'cache/old'
             (package / '.claude-plugin').mkdir(parents=True)
-            (package / '.claude-plugin/plugin.json').write_text('{"name":"pnet-plex","version":"0.0.1"}')
-            inventory = json.dumps([{'id': 'pnet-plex@pnet-plex', 'scope': 'user', 'enabled': True, 'installPath': str(package)}])
+            (package / '.claude-plugin/plugin.json').write_text('{"name":"plex","version":"0.0.1"}')
+            inventory = json.dumps([{'id': 'plex@plex', 'scope': 'user', 'enabled': True, 'installPath': str(package)}])
             with patch.dict(os.environ, {'HOME': str(home), 'CLAUDE_CONFIG_DIR': str(home / '.claude')}), patch.object(installer, 'build_plugin'), patch.object(installer.shutil, 'which', return_value='/bin/claude'), patch.object(installer, 'run', return_value=inventory):
                 self.assertEqual(installer.main(['--host', 'claude', '--project', str(project), '--team', 'pnet', '--yes', '--no-command']), 1)
             self.assertFalse((project / '.claude/agents/plex-pm.md').exists())
@@ -220,16 +220,16 @@ class InstallerTests(unittest.TestCase):
             project.mkdir()
             (project / "CLAUDE.md").write_text("Personal rules.\n")
             env = {"HOME": str(home), "CLAUDE_CONFIG_DIR": str(home / ".claude")}
-            package = home / 'cache/pnet-plex'
+            package = home / 'cache/plex'
             (package / '.claude-plugin').mkdir(parents=True)
-            (package / '.claude-plugin/plugin.json').write_text(json.dumps({'name': 'pnet-plex', 'version': json.loads((ROOT / 'plugins/claude/.claude-plugin/plugin.json').read_text())['version']}))
-            inventory = json.dumps([{"id": "pnet-plex@pnet-plex", "scope": "user", "enabled": True, "installPath": str(package)}])
+            (package / '.claude-plugin/plugin.json').write_text(json.dumps({'name': 'plex', 'version': json.loads((ROOT / 'plugins/claude/.claude-plugin/plugin.json').read_text())['version']}))
+            inventory = json.dumps([{"id": "plex@plex", "scope": "user", "enabled": True, "installPath": str(package)}])
             with patch.dict(os.environ, env), patch.object(installer, "build_plugin"), \
                     patch.object(installer.shutil, "which", return_value="/bin/claude"), \
                     patch.object(installer, "run", return_value=inventory) as run:
                 args = ["--host", "claude", "--project", str(project), "--yes"]
                 self.assertEqual(installer.main(args), 0)
-                self.assertIn(["claude", "plugin", "install", "pnet-plex@pnet-plex", "--scope", "user"],
+                self.assertIn(["claude", "plugin", "install", "plex@plex", "--scope", "user"],
                               [call.args[0] for call in run.call_args_list])
                 self.assertEqual((home / ".local/bin/plex").resolve(), ROOT / "setup.sh")
                 self.assertEqual(len(list((project / ".claude/agents").glob("plex-*.md"))), 7)
@@ -276,10 +276,10 @@ class InstallerTests(unittest.TestCase):
                         target.write_text("existing Plex checkout")
                     command.symlink_to(target)
                 before = os.readlink(command) if command.is_symlink() else command.read_text()
-                package = home / 'cache/pnet-plex'
+                package = home / 'cache/plex'
                 (package / '.claude-plugin').mkdir(parents=True)
-                (package / '.claude-plugin/plugin.json').write_text(json.dumps({'name': 'pnet-plex', 'version': json.loads((ROOT / 'plugins/claude/.claude-plugin/plugin.json').read_text())['version']}))
-                inventory = json.dumps([{"id": "pnet-plex@pnet-plex", "scope": "user", "enabled": True, "installPath": str(package)}])
+                (package / '.claude-plugin/plugin.json').write_text(json.dumps({'name': 'plex', 'version': json.loads((ROOT / 'plugins/claude/.claude-plugin/plugin.json').read_text())['version']}))
+                inventory = json.dumps([{"id": "plex@plex", "scope": "user", "enabled": True, "installPath": str(package)}])
                 with patch.dict(os.environ, {"HOME": str(home)}), \
                         patch.object(installer, "build_plugin"), \
                         patch.object(installer.shutil, "which", return_value="/bin/claude"), \
@@ -790,7 +790,7 @@ class InstallerTests(unittest.TestCase):
                                        capture_output=True, text=True, timeout=30)
             self.assertEqual(inventory.returncode, 0, inventory.stderr)
             installed = json.loads(inventory.stdout)["installed"]
-            self.assertTrue(any(p["name"] == "pnet-plex" and p["enabled"] for p in installed))
+            self.assertTrue(any(p["name"] == "plex" and p["enabled"] for p in installed))
             self.assertTrue((project / ".plex/applied.toml").is_file())
             self.assertEqual(
                 {path.stem for path in (project / ".codex/agents").glob("*.toml")},
@@ -834,7 +834,7 @@ class InstallerTests(unittest.TestCase):
                                        capture_output=True, text=True, timeout=30)
             self.assertEqual(inventory.returncode, 0, inventory.stderr)
             installed = json.loads(inventory.stdout)
-            self.assertTrue(any(p["name"] == "pnet-plex" and p["enabled"] for p in installed))
+            self.assertTrue(any(p["name"] == "plex" and p["enabled"] for p in installed))
             self.assertTrue((project / ".plex/applied.toml").is_file())
             self.assertEqual(
                 {path.stem for path in (project / ".agents/agents").glob("*.md")},

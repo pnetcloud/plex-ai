@@ -82,8 +82,8 @@ $plex-setup 配置当前项目：团队<团队>、模型配置档<配置档>、�
 **协调任务 · Claude Code 插件**
 
 ```text
-/pnet-plex:plex 协调<任务>。要求：<要求>。验证<验收标准>。
-/pnet-plex:plex-setup 检查此项目的 Plex 配置。
+/plex:plex 协调<任务>。要求：<要求>。验证<验收标准>。
+/plex:plex-setup 检查此项目的 Plex 配置。
 ```
 
 Codex 的标准安装和开发安装均使用 `$plex` 和 `$plex-setup`。其他客户端可选择已安装技能，或明确请求：`使用 Plex 协调<任务>。`
@@ -163,7 +163,7 @@ Antigravity 的 Anthropic 配置使用 `claude-sonnet-5-5-{low,medium,high}` 和
 其他项目不再需要共享 **Codex 插件**时，可一并移除：
 
 ```sh
-codex plugin remove pnet-plex@pnet-plex
+codex plugin remove plex@plex
 ```
 
 其他客户端及用户级团队移除方式参见[卸载说明](installation.md#卸载)。

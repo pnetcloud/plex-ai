@@ -1,8 +1,8 @@
 {
-  "name": "pnet-plex",
+  "name": "plex",
   "plugins": [
     {
-      "name": "pnet-plex",
+      "name": "plex",
       "source": {
         "source": "local",
         "path": "./.build/plugins/codex"

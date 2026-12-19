@@ -2,6 +2,14 @@
 
 [English](../../installation.md) · [Русский](../ru/installation.md) · [Deutsch](../de/installation.md) · [简体中文](installation.md)
 
+## 自动迁移插件
+
+为每个已安装的客户端运行 `plex update`，然后开启新会话。安装程序会先安装并验证共享插件 `plex`，再移除旧的 `pnet-plex` 注册。团队设置和自定义配置均会保留。
+
+Codex 继续使用 `$plex` 和 `$plex-setup`。Claude Code 改用 `/plex:plex` 和 `/plex:plex-setup`。Antigravity 中的插件名称为 `plex`。
+
+共享插件更新适用于该客户端配置下的所有项目。请分别更新每个项目的角色。Codex 的 `--dev` 模式会迁移受管理的本地配置块。`--dev` 和 `--roles-only` 模式会保留共享插件。
+
 ## 安装
 
 在项目目录运行。需要 Git、curl、客户端 CLI，以及 uv 或 Python 3.11+。
@@ -126,9 +134,9 @@ plex uninstall --scope user --client codex
 
 | 客户端 | 命令 |
 |---|---|
-| Codex | `codex plugin remove pnet-plex@pnet-plex` |
-| Claude Code | `claude plugin uninstall pnet-plex@pnet-plex --scope user` |
-| Antigravity | `agy plugin uninstall pnet-plex` |
+| Codex | `codex plugin remove plex@plex` |
+| Claude Code | `claude plugin uninstall plex@plex --scope user` |
+| Antigravity | `agy plugin uninstall plex` |
 
 Codex 也可通过 `/plugins` 浏览器卸载插件。参见 [OpenAI 插件指南](https://learn.chatgpt.com/docs/plugins#remove-a-plugin)和 [Claude Code 命令参考](https://code.claude.com/docs/en/plugins/cli-reference#plugin-uninstall)。
 

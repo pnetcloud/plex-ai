@@ -165,8 +165,8 @@ $plex-setup Check this project's Plex configuration.
 **Claude Code:**
 
 ```text
-/pnet-plex:plex Coordinate <task>. Requirements: <requirements>. Verify <acceptance criteria>.
-/pnet-plex:plex-setup Check this project's Plex configuration.
+/plex:plex Coordinate <task>. Requirements: <requirements>. Verify <acceptance criteria>.
+/plex:plex-setup Check this project's Plex configuration.
 ```
 
 In other clients, select the installed skill or ask: `Use Plex to coordinate <task>.`
@@ -199,7 +199,7 @@ Plex has no separate daemon or web UI. Interfaces may change as the project deve
 
 **[Documentation](docs/README.md)** · **[Architecture](docs/architecture.md)** · **[Contributing](CONTRIBUTING.md)** · **[Changelog](CHANGELOG.md)** · **[Issues](https://github.com/pnetcloud/plex-ai/issues)**
 
-Plex AI by pNet (previously presented as pNet Plex). CLI and skill names remain `plex`.
+Plex AI by pNet. CLI and skill names remain `plex`.
 [MIT license](LICENSE). Adapted role instructions credit
 [Awesome Codex Subagents](https://github.com/VoltAgent/awesome-codex-subagents);
 see [third-party notices](THIRD_PARTY_NOTICES.md).

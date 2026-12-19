@@ -2,6 +2,14 @@
 
 [English](installation.md) · [Русский](translations/ru/installation.md) · [Deutsch](translations/de/installation.md) · [简体中文](translations/zh-CN/installation.md)
 
+## Automatic plugin migration
+
+Run `plex update` for each installed client and start a fresh session. Shared setup installs and verifies `plex` before removing the previous `pnet-plex` registration. Existing team settings and overrides carry over.
+
+Codex keeps `$plex` and `$plex-setup`. Claude Code now uses `/plex:plex` and `/plex:plex-setup`. Antigravity lists the plugin as `plex`.
+
+Shared plugin changes affect all projects using that client profile. Refresh each project's roles separately. Codex `--dev` migrates its managed local override. Development and `--roles-only` runs leave shared plugins alone.
+
 ## Install
 
 Run from your project directory. Requires Git, curl, your client CLI, and uv or Python 3.11+.
@@ -126,9 +134,9 @@ plex uninstall --scope user --client codex
 
 | Client | Command |
 |---|---|
-| Codex | `codex plugin remove pnet-plex@pnet-plex` |
-| Claude Code | `claude plugin uninstall pnet-plex@pnet-plex --scope user` |
-| Antigravity | `agy plugin uninstall pnet-plex` |
+| Codex | `codex plugin remove plex@plex` |
+| Claude Code | `claude plugin uninstall plex@plex --scope user` |
+| Antigravity | `agy plugin uninstall plex` |
 
 Codex can also remove the plugin through its `/plugins` browser. See the [OpenAI plugin guide](https://learn.chatgpt.com/docs/plugins#remove-a-plugin) and [Claude Code command reference](https://code.claude.com/docs/en/plugins/cli-reference#plugin-uninstall).
 

@@ -34,6 +34,7 @@ Englisch ist die gepflegte Quelle; Übersetzungen spiegeln die Dateinamen.
 
 | Version | Änderungen |
 |---|---|
+| [v0.22.0](releases/v0.22.0.md) | Automatische Plugin-Migration |
 | [v0.21.1](releases/v0.21.1.md) | PM-Einschätzung und Prüfung wiederverwenden |
 | [v0.21.0](releases/v0.21.0.md) | BMad 7.2 · Laufzeitprüfung |
 | [v0.20.0](releases/v0.20.0.md) | Gemini 4 · Claude 5.5 |
