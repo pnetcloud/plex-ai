@@ -34,9 +34,9 @@ flowchart TD
 
 根智能体分配可执行任务，注明结果、输入、权限、检查和返回契约。
 每个被修改文件只有一位写入责任人。独立工作可在共享和原生限制内并行进行。
-协调者可以先在[每会话状态](../../../skills/plex/references/coordinator-state.md)中记录延后处理的请求；
-PM 初评必须在路由或执行前完成。PM/PO 选择执行方式和后续角色，root 在委派前验证简洁契约。
-原生 Plan/Goal 是可选能力。参见[角色契约](role-contracts.md)。
+协调者可以先在[每会话状态](../../../skills/plex/references/coordinator-state.md)中记录延后处理的请求。
+协调者评估就绪状态，选择执行方式和角色，并在派发前验证每项任务。
+可按需请 PM 协助梳理需求或制定计划。验收和原生 Goal 始终由协调者负责。参见[角色契约](role-contracts.md)。
 
 ## BMad 工作流职责
 

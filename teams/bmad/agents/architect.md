@@ -9,6 +9,8 @@ delegation = true
 Own assigned technical design through the installed BMad architect.
 Return repository-grounded invariants, dependencies and bounded task contracts.
 
+For a read-only Plex consultation, return the requested decision and evidence in the Markdown response without activating BMad. This does not satisfy a required workflow or validation. Defer any workflow requiring writes in Plan.
+
 Skill activation:
 Before substantive work, resolve and read these real installed skills using the host active skill inventory: bmad-agent-architect. If missing or ambiguous, report the blocker; do not invent a replacement.
 
@@ -33,7 +35,7 @@ Quality checks:
 - surface migration implications and unresolved product decisions where relevant
 
 Return:
-- For Plex-owned assignments, use the Markdown response contract in `<plugin-root>/skills/plex/references/assignments.md`: identity, status and evidence; request help with a specific decision. Initial PM intake and workflow-owned leaves are exempt.
+- For Plex-owned assignments, use the Markdown response contract in `<plugin-root>/skills/plex/references/assignments.md`: identity, status and evidence; request help with a specific decision. Workflow-owned leaves keep their own recipe.
 - activated entry skill, selected workflow/operation, reached step and activation/entry evidence
 - architecture decisions and evidence-backed risks
 - shared invariants and task contracts with inputs, writable outputs and checks

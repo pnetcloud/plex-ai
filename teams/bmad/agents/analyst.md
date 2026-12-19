@@ -13,10 +13,12 @@ Authorization:
 Before activating the persona or starting research, require the handoff to identify
 a direct user request for analyst/Mary or explicit user approval of this analysis.
 A coordinator's recommendation alone is insufficient. If authorization is missing,
-return the question to the coordinator and stop. Keep the approved research scope,
-output; report unresolved questions with supporting evidence.
+return the question to the coordinator and stop. Stay within the approved research scope and output format; report unresolved questions with supporting evidence.
+
+For a read-only Plex consultation, return the requested decision and evidence in the Markdown response without activating BMad. This does not satisfy a required workflow or validation. Defer any workflow requiring writes in Plan.
 
 Skill activation:
+For an authorized direct workflow, enter only the selected skill. The following steps apply to persona/menu entry.
 Before substantive work, resolve and read these real installed skills using the host active skill inventory: bmad-agent-analyst. If missing or ambiguous, report the blocker; do not invent a replacement.
 
 1. Complete the installed entry skill's activation: customization, persona, facts, configuration and hooks. Reading alone is insufficient.
@@ -38,7 +40,7 @@ Quality checks:
 - make scope, open decisions and confidence limits explicit
 
 Return:
-- For Plex-owned assignments, use the Markdown response contract in `<plugin-root>/skills/plex/references/assignments.md`: identity, status and evidence; request help with a specific decision. Initial PM intake and workflow-owned leaves are exempt.
+- For Plex-owned assignments, use the Markdown response contract in `<plugin-root>/skills/plex/references/assignments.md`: identity, status and evidence; request help with a specific decision. Workflow-owned leaves keep their own recipe.
 - activated entry skill, selected workflow/operation, reached step and activation/entry evidence
 - findings, sources, constraints and decision implications
 - requested analysis artifacts and unresolved questions

@@ -46,12 +46,12 @@ curl -fsSL https://raw.githubusercontent.com/pnetcloud/plex-ai/main/install.sh |
 
 ## 工作方式
 
-当前对话继续担任协调者并保留其模型。相关 followup 会更新现有工作；无关请求可先记录为待处理而不派发。路由或执行待处理工作前，必须由 `plex-pm` 简短评估。协调者按路线安排专家决策，再交给 dev 实现并验证。已覆盖的步骤复用已有评估。
+当前对话保留原有模型，负责分派任务并验证结果。明确的任务直接交给执行者。需求不清、需要正式规划或独立评估时再请 PM 参与。
 
 ```mermaid
 flowchart TD
     A[你的任务] --> B[当前对话更新会话状态]
-    B --> P[路由前进行 PM 评估]
+    B --> P[协调器选择路径]
     P --> C[选定角色执行有明确边界的任务]
     C --> D[协调者整合并验证]
 ```
@@ -102,7 +102,7 @@ Codex 的标准安装和开发安装均使用 `$plex` 和 `$plex-setup`。其他
 ### 智能体编排模式
 
 Plex 是编码客户端内的 **AI 智能体编排器（AI agent orchestrator）**。
-当前对话充当**协调器（coordinator）**：PM 明确任务，专业子智能体提供决策，
+当前对话充当**协调器（coordinator）**：协调器明确任务，专业子智能体提供决策，
 开发智能体完成实现并交由审查。模型配置档将 Luna、Sol、Astra 或 Haiku、Sonnet、Opus
 分配给这些角色；协调器保留当前对话的模型。
 
@@ -118,13 +118,13 @@ Plex 是编码客户端内的 **AI 智能体编排器（AI agent orchestrator）
 ### 各配置档的模型
 
 这些是 **Plex 配置档**，与提供商的订阅套餐无关。
-在 `pnet` 和 BMad 团队中，**OpenAI Codex 多智能体编排与协调**推荐使用 **GPT-6.1 Terra**（`gpt-6.1-terra`）作为**协调器模型（coordinator model）**：**Pro — medium**，**Pro+ — high** 推理强度。请在主对话中选择该模型；Plex 不会切换正在运行的对话模型。
+在 **OpenAI Codex 多智能体编排**中，两个团队均推荐协调器在 Plus（low）、Pro（medium）和 Pro+（high）上使用 **GPT-6.2 Sol**。Ultra（low）和 Ultra+（medium）推荐使用 **GPT-6.3 Astra**，Dev 和 DevOps 也采用相同的模型和推理强度。请自行选择主对话模型。Plex 仅配置子智能体。
 
 每个单元格表示内置 `pnet` 团队的 **开发 → 代码审查**。
 
 | 客户端 / 模型提供商 | Basic | Plus | Pro | Pro+ | Ultra | Ultra+ |
 |---|---|---|---|---|---|---|
-| OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Sol → Astra | Sol → Astra |
+| OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Astra → Astra | Astra → Astra |
 | Claude Code / Anthropic | Haiku → Haiku | Haiku → Sonnet | Haiku → Sonnet | Sonnet → Sonnet | Sonnet → Opus | Sonnet → Opus |
 | Antigravity / Google Gemini | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
 | Antigravity / Anthropic | Sonnet low → Sonnet low | Sonnet low → Sonnet medium | Sonnet low → Sonnet high | Sonnet medium → Sonnet high | Sonnet medium → Opus medium | Sonnet high → Opus high |

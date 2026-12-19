@@ -116,7 +116,7 @@ class PackageTests(unittest.TestCase):
         skill_sets = []
         for package, manifest, host in zip(packages, manifests, hosts):
             skill = (package / "skills/plex/SKILL.md").read_text(encoding="utf-8")
-            for marker in ("**Plex Pro**", "**→ PM**", "hosts.<host>.<role>",
+            for marker in ("**Plex Pro**", "**→ Dev**", "hosts.<host>.<role>",
                            "**↻ Dev**", "**✓ Done**", "[plex:<role>:<short_task>]"):
                 self.assertIn(marker, skill, host)
             for team in ("pnet", "bmad"):
@@ -165,14 +165,20 @@ class PackageTests(unittest.TestCase):
             self.assertIn("structural assignment checks", task_flow_text)
             self.assertIn("not semantic validation", task_flow_text)
             self.assertIn("actual operation and adapter used", task_flow_text)
-            self.assertIn("without another pm intake", task_flow_text)
+            self.assertIn("without restarting intake", task_flow_text)
             self.assertIn("same dev at a safe boundary", task_flow_text)
             assignment_text = (package / "skills/plex/references/assignments.md").read_text().lower()
+            for rule in ("never create a temporary file in plan", "never clone the goal",
+                         "only on explicit request", "including pm", "empty writable paths"):
+                self.assertIn(rule, " ".join(assignment_text.split()))
+            for rule in ("dispatch ready work directly", "do not submit built/done",
+                         "request `no-code` review", "read-only diagnosis"):
+                self.assertIn(rule, task_flow_text)
             for rule in ("exact candidate and requirements to the standalone `reviewer`",
                          "both candidate and requirements are unchanged", "review material changes",
                          "later explicit human override remains authoritative", "count completed independent build review once"):
                 self.assertIn(rule, assignment_text)
-            self.assertIn("including `auto`, repeat intake only for a changed outcome", task_flow_text)
+            self.assertIn("including `auto`, reassess only changed scope", task_flow_text)
             self.assertIn("keep diagnosis, tool changes, fixes and verification with the current executor", task_flow_text)
             interaction = (package / "skills/plex/references/interaction.md").read_text().lower()
             self.assertIn("actual answer or an authorized headless transition", interaction)

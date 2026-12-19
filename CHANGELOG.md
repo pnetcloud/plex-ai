@@ -4,6 +4,12 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.23.0] — 2026-12-19
+
+- Let the coordinator route ready work directly and request PM input only where needed.
+- Put outcomes and acceptance checks first in Markdown assignments. Match BMad handoffs to the selected workflow and keep Codex Plan read-only and Goal ownership in the original thread.
+- Update Codex coordinator recommendations and use GPT-6.3 Astra for Dev and DevOps on Ultra (low) and Ultra+ (medium).
+
 ## [0.22.0] — 2026-12-19
 
 - Rename the shared plugin and marketplace to `plex`. Claude Code now uses `/plex:plex` and `/plex:plex-setup`.

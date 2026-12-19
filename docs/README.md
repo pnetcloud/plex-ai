@@ -36,6 +36,7 @@ English is the maintained source; translations mirror these filenames.
 
 | Version | Changes |
 |---|---|
+| [v0.23.0](releases/v0.23.0.md) | Coordinator-led routing |
 | [v0.22.0](releases/v0.22.0.md) | Automatic plugin migration |
 | [v0.21.1](releases/v0.21.1.md) | PM intake and review reuse |
 | [v0.21.0](releases/v0.21.0.md) | BMad 7.2 · Runtime checks |

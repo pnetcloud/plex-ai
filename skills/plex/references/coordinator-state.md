@@ -1,6 +1,6 @@
 # Coordinator session state
 
-The coordinator owns one small state file per Plex session:
+In read-only mode keep state in context and defer writes. Otherwise the coordinator owns one small state file per Plex session:
 `.plex/work/<session-id>.md`. Use the host's stable session ID when available.
 Otherwise choose a unique local ID and carry the file path in continuation context.
 Never merge different sessions. This state is private runtime context, not a ticket
@@ -63,11 +63,11 @@ current override; without one, the limit is two.
   parent's `next_action`. An unfinished parent or blocked successor never reopens
   a delivered step. Do not create a duplicate outcome or ask routine scheduling
   questions.
-- Record an unrelated request in `queued` without launching PM intake or workers.
-  Before choosing its route or executing it, obtain PM intake under the
+- Record an unrelated request in `queued` without dispatch.
+  When it becomes active, root chooses the route under the
   [shared routing rule](task-flows.md#intake-before-routing).
   Check `recently_completed` and resume at `next_action`. A continuation,
-  compaction or unchanged blocker preserves prior intake and completed steps.
+  compaction or unchanged blocker preserves prior decisions and completed steps.
 - Follow explicit user priorities and supersession decisions. Otherwise finish the
   primary before opening another direction. If an explicit urgent request
   preempts it, save a concrete resume point and account for its real executors and
@@ -134,7 +134,7 @@ prompt, manual conversion or second state file is needed. Newer concurrent write
 are preserved rather than overwritten.
 
 If a byte or item-count limit is reached, first deduplicate, batch requests only
-when one PM intake can cover them, and semantically compress using exact retrievable
+when they share one outcome, and semantically compress using exact retrievable
 references. Preserve current user decisions, authorization and unfinished or paused
 commitments. Do not overwrite an item or silently drop a request or decision. If a
 lossless compact state still cannot fit, keep the last valid state and report the
@@ -142,8 +142,7 @@ storage condition while the unrecorded request remains visible for resolution.
 
 A failed candidate blocks saving that checkpoint only. Preserve pending updates
 in continuation context and the last valid file; continue already accepted work
-from its exact assignment. Repair the checkpoint locally without a fresh PM
-intake or treating formatting/storage alone as a product-task blocker.
+from its exact assignment. Repair the checkpoint locally without restarting intake or treating formatting/storage alone as a product-task blocker.
 
 When replacing a valid state, write a candidate beside it, run this checker on the
 candidate, and replace the saved file with a same-filesystem atomic rename only after

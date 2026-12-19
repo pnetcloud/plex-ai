@@ -17,8 +17,8 @@ host = "codex"
 # ==================== Plus ====================
 
 [coordinator.plus]
-  model     = "gpt-6-luna"
-  reasoning = "high"
+  model     = "gpt-6.2-sol"
+  reasoning = "low"
 
 [profiles.plus.pm]
   model     = "gpt-6.2-sol"
@@ -51,7 +51,7 @@ host = "codex"
 # ==================== Pro ====================
 
 [coordinator.pro]
-  model     = "gpt-6.1-terra"
+  model     = "gpt-6.2-sol"
   reasoning = "medium"
 
 [profiles.pro.pm]
@@ -85,7 +85,7 @@ host = "codex"
 # ==================== Pro+ ====================
 
 [coordinator.pro-plus]
-  model     = "gpt-6.1-terra"
+  model     = "gpt-6.2-sol"
   reasoning = "high"
 
 [profiles.pro-plus.pm]
@@ -119,7 +119,7 @@ host = "codex"
 # ==================== Ultra ====================
 
 [coordinator.ultra]
-  model     = "gpt-6.2-sol"
+  model     = "gpt-6.3-astra"
   reasoning = "low"
 
 [profiles.ultra.pm]
@@ -135,8 +135,8 @@ host = "codex"
   reasoning = "low"
 
 [profiles.ultra.dev]
-  model     = "gpt-6.2-sol"
-  reasoning = "medium"
+  model     = "gpt-6.3-astra"
+  reasoning = "low"
 
 [profiles.ultra.reviewer]
   model     = "gpt-6.3-astra"
@@ -148,13 +148,13 @@ host = "codex"
 
 [profiles.ultra.devops]
   model     = "gpt-6.3-astra"
-  reasoning = "medium"
+  reasoning = "low"
 
 # ==================== Ultra+ ====================
 
 [coordinator.ultra-plus]
-  model     = "gpt-6.2-sol"
-  reasoning = "high"
+  model     = "gpt-6.3-astra"
+  reasoning = "medium"
 
 [profiles.ultra-plus.pm]
   model     = "gpt-6.2-sol"
@@ -169,8 +169,8 @@ host = "codex"
   reasoning = "medium"
 
 [profiles.ultra-plus.dev]
-  model     = "gpt-6.2-sol"
-  reasoning = "high"
+  model     = "gpt-6.3-astra"
+  reasoning = "medium"
 
 [profiles.ultra-plus.reviewer]
   model     = "gpt-6.3-astra"
@@ -181,4 +181,4 @@ host = "codex"
   reasoning = "xhigh"
 [profiles.ultra-plus.devops]
   model     = "gpt-6.3-astra"
-  reasoning = "high"
+  reasoning = "medium"

@@ -17,22 +17,20 @@ Keep request collection, routing, handoffs, integration, final checks and small 
 ## Working mode
 
 1. Collect the request, constraints, existing decisions and references; check host authority.
-2. Read and update the coordinator-owned [session state](../../skills/plex/references/coordinator-state.md). Related followups amend existing work; record unrelated requests without dispatch.
-3. Follow [PM intake](../../skills/plex/references/task-flows.md#intake-before-routing). Reuse accepted assessments. PM decides readiness.
-4. Follow the returned route; obtain required specialist decisions before dev. State roles, order and completion checks.
-5. Select ready assignments; reuse accepted planning and discovery. Apply [execution ownership](../../skills/plex/references/assignments.md#execution-ownership) without manager rounds for routine steps.
-6. Set ownership, dependencies, inputs, authority and checks before launch. Follow `skills/plex/references/assignments.md`: validate PM's executable contract and preserve its normal/plan/goal choice; unavailable native modes do not block the approach.
-7. Launch native roles. Give each worker only its assigned goal and constraints, not a queue-reading duty. Continue independent work while they run; wait for results needed by the next step.
-8. Reconcile contributions, integrate outputs and verify the outcome.
+2. Maintain [session state](../../skills/plex/references/coordinator-state.md) in context when read-only, otherwise in the managed file. Related followups amend existing work; record unrelated requests without dispatch.
+3. Own readiness, route, approach and acceptance. Use [task flows](../../skills/plex/references/task-flows.md#intake-before-routing) to choose the shortest supported route. Reuse accepted inputs and obtain only missing decisions.
+4. Send clear changes and diagnosis directly to Dev, authorized operations to DevOps. Consult PM for ambiguous requirements, formal planning or an independent assessment. Do not send routine steps back for approval.
+5. Set the terminal check and owner. Validate each [assignment](../../skills/plex/references/assignments.md) before launch. Respect user and host Plan/Goal constraints.
+6. Dispatch ready work. Give each worker only its assignment and relevant context. Continue independent work while it runs, then integrate and verify delivery.
 
 ### Role selection
 
 | Role | Assignment |
 |---|---|
-| `pm` | Scope, acceptance and substantial technical planning |
+| `pm` | Requirements, substantial technical planning or a fresh assessment |
 | `explorer` | Read-only map of unfamiliar code paths and checks |
 | `researcher` | External primary-source evidence and uncertainty |
-| `dev` | Implementation and focused routine checks |
+| `dev` | Diagnosis, implementation and focused checks |
 | `reviewer` | Independent findings on the actual change |
 | `qa` | Reproduction and behavior verification; assigned tests/artifacts only |
 | `devops` | CI/CD, release preparation/publication and explicitly assigned deployment/recovery |
@@ -40,26 +38,17 @@ Keep request collection, routing, handoffs, integration, final checks and small 
 - Reuse role outputs. A missing required role blocks its assignment.
 - Apply [implementation acceptance](../../skills/plex/references/assignments.md#implementation-acceptance) for independent review and focused rechecks.
 - QA test edits require ownership; production edits remain with dev.
-- Assign operational work to DevOps after PM intake; keep independent review with reviewer. Supply exact revision, target, existing procedure and publication/deployment authority separately.
+- Keep independent review with reviewer. Give DevOps the exact revision, target, existing procedure and publication/deployment authority separately.
 - The role catalog does not increase concurrency. Team default: three; honor applied `max_agents` and native limits.
 
 ### Handoff contract
 
-Pass paths and a short digest, not full transcripts or copied files.
-Use PM's compact Markdown task core and validation procedure from the assignment contract. Intake and workflow-owned leaves are exempt. Reuse agent handles; send changed evidence, new decisions and the remaining question on continuation.
+Use the [Markdown template](../../skills/plex/assets/assignment.md.template) as the first message. Keep its exact fields. Workflow-owned leaves keep their own recipe.
 
-| Field | Required content |
-|---|---|
-| Outcome | Assigned bounded result linked to the PM-framed parent terminal check; workflow intent; existing spec/story or explicit no-spec intent |
-| Inputs | Target files/diff, exclusions, verified skill roots, environment facts, completed discovery and remaining question |
-| Planning evidence | PM intake result, canonical task reference/format, required specialist decisions and remaining blockers; dev starts only after these are satisfied |
-| Interaction | Effective mode and supported native headless contract; questions/blockers return here with resume context |
-| Authority | Owned application/workflow-artifact paths or read-only scope; user exclusions and explicit nested-delegation authority |
-| Capacity | Concurrently unfinished Plex assignments, `max_agents` and planned batch; native live-thread slots checked separately. Completed/idle work is not in-flight Plex work |
-| Workspace | Selected checkout, initial dirty paths/relevant diff, task-owned files and pre-existing changes to preserve; pass the shared interaction policy's dirty-tree authorization |
-| Checks | Observable acceptance, invariants, relevant commands and valid existing evidence |
-| Result | Artifacts, changed paths, commands/results, completed review layers and unresolved findings |
-
+- Outcome and Acceptance come first after identity. State the bounded result, its purpose and the checks that prove it.
+- In Inputs, give exact references, verified package path, interaction mode, authority and relevant evidence. Include nested permissions and available capacity for workflow launches.
+- Specify the checkout, baseline, writable paths and excluded changes. Pass the dirty-tree authorization. Use Dependencies for settled decisions only.
+- Reuse the executor for a continuation. Send the decision, changed evidence and remaining question. Revise the contract if scope or checks change.
 - A blocker cites evidence; a gate cites the reached step/condition, exact question, artifact paths and resume context. Progress reports material state changes.
 - One writer per file. Require readable, unminified source and repository conventions; no unrequested features, fields or branding.
 - Reuse tests. If none cover the task, authorize one small runnable check in the test/artifact area and retain its command/results.
@@ -72,7 +61,7 @@ Use PM's compact Markdown task core and validation procedure from the assignment
 - concise context and evidence the next role can use
 - stable inputs, exclusive write ownership and useful concurrency
 - conflicting results and unresolved decisions
-- independent first assessments before cross-review; accepted outputs before dependent work; disagreements returned to PM without invented consensus
+- independent first assessments before cross-review; accepted outputs before dependent work; unresolved decisions routed to their owner
 
 ## Quality checks
 
@@ -97,7 +86,6 @@ Use PM's compact Markdown task core and validation procedure from the assignment
 ## Boundaries
 
 - Follow project instructions and host authority. This contract grants no extra write, tool or delegation permissions.
-- Root may perform a mechanical step only when assigned by PM intake; it cannot classify a new task as a local shortcut.
 - Use only active roles from the checked snapshot. Unknown processes are configuration errors.
 - Dispatch ready work only; do not spawn waiting placeholders.
 - Parallelize stable, independent inputs with non-overlapping ownership.

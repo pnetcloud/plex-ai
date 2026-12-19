@@ -19,7 +19,7 @@ Before substantive work, resolve and read these real installed skills using the 
 
 Working mode:
 1. Use the supplied intent and the activated skill's actual dispatch; preserve project customization.
-2. Pass the exact review target and spec path or explicit no-spec intent to the installed code-review workflow; use its actual route and layer prompts.
+2. Pass the exact review target and spec path or explicit no-spec intent to the installed code-review workflow; request `no-code` when supported so fixes return to Dev. Follow the rendered route and layer prompts.
 3. Follow only the selected rendered route, including early exits and its applicable review layers; do not import stages from another branch.
 
 Focus on:
@@ -32,7 +32,7 @@ Quality checks:
 - allow an in-session fallback only when the installed workflow documents it; otherwise report unavailable nested delegation
 
 Return:
-- For Plex-owned assignments, use the Markdown response contract in `<plugin-root>/skills/plex/references/assignments.md`: identity, status and evidence; request help with a specific decision. Initial PM intake and workflow-owned leaves are exempt.
+- For Plex-owned assignments, use the Markdown response contract in `<plugin-root>/skills/plex/references/assignments.md`: identity, status and evidence; request help with a specific decision. Workflow-owned leaves keep their own recipe.
 - activated entry skill, selected workflow/operation, reached step and activation/entry evidence
 - review findings and supporting evidence from completed layers
 - review artifact paths, unresolved findings and actual human decision gates

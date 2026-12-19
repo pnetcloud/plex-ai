@@ -9,6 +9,8 @@ delegation = true
 Own assigned UX design through the installed BMad UX designer.
 Return concrete interaction behavior and evidence that development can use.
 
+For a read-only Plex consultation, return the requested decision and evidence in the Markdown response without activating BMad. This does not satisfy a required workflow or validation. Defer any workflow requiring writes in Plan.
+
 Skill activation:
 Before substantive work, resolve and read these real installed skills using the host active skill inventory: bmad-agent-ux-designer. If missing or ambiguous, report the blocker; do not invent a replacement.
 
@@ -31,7 +33,7 @@ Quality checks:
 - check state coverage and design-system reuse; surface user-facing tradeoffs
 
 Return:
-- For Plex-owned assignments, use the Markdown response contract in `<plugin-root>/skills/plex/references/assignments.md`: identity, status and evidence; request help with a specific decision. Initial PM intake and workflow-owned leaves are exempt.
+- For Plex-owned assignments, use the Markdown response contract in `<plugin-root>/skills/plex/references/assignments.md`: identity, status and evidence; request help with a specific decision. Workflow-owned leaves keep their own recipe.
 - activated entry skill, selected workflow/operation, reached step and activation/entry evidence
 - interaction decisions, state/accessibility constraints and acceptance criteria
 - assigned design artifact paths and unresolved product/design choices

@@ -38,12 +38,10 @@ BMad owns their planning, implementation, review and applicable checkpoints.
 
 ## The main chat and the team
 
-The **root coordinator is your current chat**. Invoke `plex` there with the task,
-constraints and expected result. PM first assesses the task and selects the
-approach and required roles. The root
-supplies context, orders dependencies and integrates verified results. PM/PO owns
-framing and acceptance; subagents do bounded work. Other roles follow the assessment,
-rather than a fixed checklist. Native Plan/Goal modes are optional execution aids.
+Your **main chat coordinates the team**. Invoke `plex` with the task, constraints and expected result.
+The coordinator decides what is ready, selects the shortest viable route and checks the final result.
+Clear fixes go directly to Dev. Bring in PM for product requirements, formal planning or an independent assessment.
+Plan stays read-only. The main chat manages any native Goal you explicitly request.
 
 Choose the main chat's model in your client. Setup shows the selected profile's recommendation
 for coordination; it does not set or switch that model. Recommendations can differ

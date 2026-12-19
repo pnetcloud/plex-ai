@@ -238,6 +238,12 @@ class MarkdownTests(unittest.TestCase):
         self.snapshot = {"roles": ["pm", "dev", "reviewer"]}
         self.assignment = MODULE.read_contract(self.assignment_text)
 
+    def test_worker_sees_outcome_and_acceptance_before_context(self):
+        import re
+        sections = re.findall(r"^## (.+)$", self.assignment_text, re.MULTILINE)
+        self.assertEqual(sections[:2], ["Outcome", "Acceptance"])
+        self.assertIn("Inputs", sections[2:])
+
     def test_markdown_templates_and_legacy_json_have_identical_checks(self):
         response = MODULE.read_contract(self.response_text)
         self.assertEqual(MODULE.validate(self.assignment, self.snapshot), [])
@@ -273,7 +279,7 @@ class MarkdownTests(unittest.TestCase):
                     MODULE.read_contract(text)
 
     def test_multiline_markdown_unicode_and_empty_lists_preserve_content(self):
-        text = self.assignment_text.replace("One bounded result agreed by PM/PO",
+        text = self.assignment_text.replace("One concrete deliverable and its purpose",
                     "Исправить результат.\n\n```text\n## Literal heading\n```\n\nKeep **details**.")
         text = text.replace("- **check:** Command or observation proving it",
                             "- **check:** Run check\n  and inspect its output")
@@ -306,10 +312,10 @@ class MarkdownTests(unittest.TestCase):
         self.assertTrue(MODULE.validate_response(response, self.assignment, self.snapshot))
 
     def test_markdown_criteria_counts_and_complete_evidence(self):
-        entry = self.assignment_text.split("### 1", 1)[1].split("## Execution", 1)[0]
+        entry = self.assignment_text.split("### 1", 1)[1].split("## Reference", 1)[0]
         for count in (1, 3, 5, 6):
             start, end = self.assignment_text.split("## Acceptance", 1)
-            execution = "## Execution" + end.split("## Execution", 1)[1]
+            execution = "## Reference" + end.split("## Reference", 1)[1]
             text = start + "## Acceptance\n" + "".join(f"\n### {i}\n{entry}" for i in range(1, count + 1)) + execution
             self.assertEqual(not MODULE.validate(MODULE.read_contract(text), self.snapshot), count <= 5)
         for replacement in ("- **state:** pending", "- **state:** failed"):

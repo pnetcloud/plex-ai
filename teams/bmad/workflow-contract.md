@@ -1,34 +1,31 @@
 # BMad workflow execution contract
 
 Plex coordinates bounded assignments using actual installed BMad skills.
-Before routing or executing a new task, unrelated request or decision outside an
-accepted plan, obtain a short `plex-pm` intake assessment. The coordinator may
-first record deferred work in its per-session state and batch related requests for
-one intake. This role-local consultation does not activate BMad or create a PRD;
-activation below applies to actual BMad assignments after intake. Resolve
-skills through the host's active inventory; missing or tied copies are blockers.
+Root owns readiness, routing, execution approach and acceptance. Use the checked
+snapshot's `workflows` map to select the shortest route. Hand off only the selected
+entry, purpose, exact inputs and expected output. Resolve that entry through the
+host's active inventory. Missing or tied copies block only the affected assignment.
 
-`devops` is a native Plex operational specialist, not a BMad persona. PM intake
-still applies, but BMad activation/entry evidence below does not apply to its
-CI/release/deployment assignments. Use the project's actual operational procedure
-and installed skills; report exact revision, authority and observed results.
+## Select the entry
 
-PM remains first intake and route selector. From the exact snapshot supplied by root,
-PM reads the full `workflows` map once and selects the minimal sufficient sequence.
-Return each step's purpose, role key (eligible executor), entry skill and optional
-operation, plus its expected canonical output/input. Root alone dispatches and integrates.
+| Assignment | What the executor receives |
+|---|---|
+| Product, design or architecture document | Owning persona, artifact, create/update/validate intent, sources and decisions |
+| PO task | Persona, exact operation, ticket/spec IDs, revision, tracker and allowed writes |
+| Build or Build Auto | Direct skill, one ticket/link, exact plan path or concrete change, behavior, checks and any explicit route/review selection |
+| Standalone review | Direct skill, exact diff/PR and spec path or explicit no-spec intent |
+| DevOps | Project procedure, revision, target, checks and authority for each operation |
+| Read-only consultation or diagnosis | Read-only Plex question, evidence, decision needed and stopping point |
 
-The existing outcome/input selects invocation mode and may identify a persona/menu
-entry together with a workflow, or a direct workflow entry. Do not infer the mode from
-whether a catalog row has `operation`. In persona/menu mode, use the declared persona
-skill and dispatch a selected cataloged `operation` within it. In direct-workflow mode,
-follow the selected installed skill's actual entry, activation and return contract
-without an unrelated persona or menu prerequisite. The absence of optional `operation`
-only means no persona-local menu code is specified; it neither selects direct mode nor
-proves standalone eligibility. Preserve both modes, existing persona bindings and
-operation behavior. Identify the chosen entry in existing outcome/input. Do not add a
-required assignment field or copy personas, menus or version-specific workflow steps
-into handoffs.
+DevOps and read-only Plex consultations do not activate BMad. A diagnosis-only
+assignment returns the cause, evidence and next step without starting implementation.
+For an explicit BMad request follow the requested skill's real entry and permissions.
+
+For a direct workflow, enter that skill without a persona prerequisite. For a
+persona/menu request, activate the declared persona and dispatch the supplied
+operation. An optional `operation` is a persona-local menu code. Its absence
+does not prove standalone eligibility. State the mode in the existing outcome/inputs.
+Keep the installed entry, activation and return contract. Do not copy its menu.
 
 For document requests, dispatch the owning persona with the artifact and intent.
 Let it invoke its installed document engine (bmad-facilitate in 7.2). Keep the same requirement IDs from
@@ -48,14 +45,15 @@ rather than before every implementation.
 Build reuses concrete accepted requirements. If absent, the selected spec workflow
 or a Build route whose installed contract supports minimal-spec work produces them
 before code; otherwise resolve missing requirements before implementation. Do not
-automatically create a PRD, epic, story or duplicate specification. Respect the
+automatically create a PRD, epic, story or duplicate specification. A technical plan
+for unchanged requirements does not trigger a new requirements validation. Respect the
 selected workflow's planning, review and human gates; do not create a competing team
 or skip its stages. Route questions
 follow the shared interaction policy, reuse settled choices and never bypass a
 genuine checkpoint. QA is a test-generation assignment, not a mandatory stage for
 routine checks.
 
-Only the coordinator assigns work and integrates results. Dependencies between
+Only the coordinator assigns Plex work and integrates results. Dependencies between
 artifacts do not authorize children to spawn other roles. Nested delegation requires
 explicit host and handoff authority. Use a sequential fallback only when the installed
 workflow documents one; otherwise report the blocker. Record actual model routing
@@ -74,6 +72,8 @@ to the coordinator; a recommendation or elapsed time is not approval.
 - Do not modify installed BMad steps or invent customization keys. If a different enforced condition remains unsatisfied, report that specific blocker under the effective interaction mode.
 
 ## Activation and entry evidence
+
+Apply only to BMad assignments.
 
 | Executor | Required startup |
 |---|---|
@@ -119,10 +119,11 @@ same implementation worker, resume that worker rather than launching a new workf
 
 ## Workflow ownership and bounded returns
 
-PM/PO chooses the assignment's normal/plan/goal approach; use the shared
+Root chooses the assignment’s normal/plan/goal approach under the shared
 `skills/plex/references/assignments.md` contract. Native client modes are optional:
 retain ordinary planning or criteria-driven execution when unavailable. They do
-not grant workflow, write or delegation authority. Reuse accepted spec/plan inputs;
+not grant workflow, write or delegation authority. In a plan-only turn, stop at the plan.
+Keep an active host goal with its owner. Reuse accepted spec/plan inputs;
 do not add a competing plan or review cycle around the selected build workflow.
 
 For suitable unattended implementation in interaction `auto`, select installed
@@ -135,7 +136,7 @@ real checkpoints. Native Goal absence is not a workflow blocker.
 
 Nested handoffs include active-assignment counts and native capacity separately.
 `max_agents` caps concurrently unfinished Plex work, not every prior launch.
-Completed PM/implementation assignments do not consume that cap; idle handles can
+Completed assignments do not consume that cap; idle handles can
 still consume native thread slots. Inspect both before reporting a capacity gate,
 and preserve handles required for fix resumption.
 

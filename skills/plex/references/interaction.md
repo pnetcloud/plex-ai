@@ -15,8 +15,8 @@
 
 ## Route choice
 
-- In `interactive`, PM may return materially different task-appropriate routes with a recommendation; the root presents the choice to the user.
-- In `auto`, PM selects independently without optional route questions. `balanced` keeps the policy above.
+- In `interactive`, root presents materially different routes with a recommendation.
+- In `auto`, root selects independently without optional route questions. `balanced` keeps the policy above.
 - Reuse settled routes. Route selection grants no workflow approval.
 
 ## Workspace ownership

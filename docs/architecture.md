@@ -43,10 +43,10 @@ must be recovered before delegation.
 The root assigns ready work with outcome, inputs, authority, checks and return
 expectations. Writers have exclusive file ownership. Independent work may run in
 parallel within the shared assignment limit and native host limits. The coordinator
-can record deferred requests in [per-session state](../skills/plex/references/coordinator-state.md);
-PM intake is required before routing or executing them. PM/PO selects the approach
-and further roles; root validates the compact assignment core before dispatch. Native Plan/Goal
-is optional. See [role contracts](role-contracts.md#assignments-planning-and-goals).
+can record deferred requests in [per-session state](../skills/plex/references/coordinator-state.md).
+It assesses readiness, chooses the approach and roles, and validates each handoff before dispatch.
+PM can advise on requirements or planning. The coordinator retains acceptance and any native Goal.
+See [role contracts](role-contracts.md#assignments-planning-and-goals).
 
 ## BMad workflow ownership
 

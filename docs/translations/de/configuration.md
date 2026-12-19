@@ -36,8 +36,7 @@ Beide Teams bieten sechs benannte Stufen sowie `inherit`. In den Anbieterdateien
 Die Claude-Code-Profile verwenden fest Haiku 5.5, Sonnet 5.5 und Opus 5.5. Verwenden Sie Claude Code ab 2.1.293 mit Zugriff auf diese Anthropic-Modelle. Bei anderen Modell-IDs können Sie das Modell im Projekt überschreiben oder inherit wählen.
 
 Die Rollenrezepte sind je Team und Anbieter ausdrücklich festgelegt; die Profilübersicht in der README
-gilt nur für `pnet`. Beide Teams empfehlen Terra/medium für den Codex-Hauptchat auf Pro
-und Terra/high auf Pro+. Auf Ultra empfiehlt BMad Sol/medium, `pnet` Sol/low. BMad OpenAI Ultra+ UX bleibt bei Astra/medium.
+gilt nur für `pnet`. Für den Codex-Hauptchat empfehlen beide Teams Luna/high auf Basic und Sol auf Plus (low), Pro (medium) und Pro+ (high). Auf Ultra und Ultra+ empfehlen beide Teams Astra für den Koordinator und konfigurieren Astra für Dev und DevOps. Für alle drei gilt low auf Ultra und medium auf Ultra+.
 DevOps hat in jedem Team-/Anbieterprofil einen eigenen Eintrag und übernimmt keine Einstellungen
 einer anderen Rolle. Die [pnet](../../../teams/pnet/profiles/) und
 [BMad](../../../teams/bmad/profiles/) TOML-Profile enthalten die genauen Rezepte; Setup zeigt
@@ -81,7 +80,7 @@ Executor. Beispiel: Analyst verwendet
 `operation = "SPEC"`. Jeder Eintrag benötigt eine Ergebnisbeschreibung.
 
 Der Resolver validiert den Katalog und speichert ihn in `.plex/resolved.toml`.
-PM wählt die minimal ausreichende Route aus der vollständigen Karte im exakten
+Der Koordinator wählt die minimal ausreichende Route aus der vollständigen Karte im exakten
 Snapshot; Root delegiert die gewählte Route mit Absicht und Parametern. Der Subagent
 prüft den installierten Dispatch und lädt nur den gewählten Workflow.
 Der Katalog aktiviert nicht alle Skills, installiert kein BMad und ersetzt keine
@@ -119,9 +118,9 @@ Der Koordinator übergibt ihn an alle Ausführenden. Subagenten melden Fragen an
 er nutzt bekannte Antworten, bündelt nötige Fragen in balanced und setzt unabhängige
 Arbeit fort. In auto blockiert ein offener Punkt nur abhängige Arbeit.
 
-Die Routenwahl folgt dem effektiven Modus: In `interactive` kann PM wesentlich
-unterschiedliche passende Routen mit Empfehlung vorschlagen; Root fragt den Nutzer.
-In `auto` wählt PM selbstständig und stellt keine optionalen Routenfragen.
+Die Routenwahl folgt dem effektiven Modus: In `interactive` kann der Koordinator wesentlich
+unterschiedliche passende Routen mit Empfehlung vorschlagen.
+In `auto` wählt der Koordinator selbstständig und stellt keine optionalen Routenfragen.
 `balanced` behält die oben beschriebene Regel. Eine festgelegte Route wird nicht
 erneut abgefragt. Die Routenwahl genehmigt weder den Plan des Workflows noch ersetzt
 sie echte Prüfpunkte; in `auto` bleibt ein fehlender autorisierter Headless-Weg ein Blocker.

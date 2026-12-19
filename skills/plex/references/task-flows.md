@@ -6,24 +6,21 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
 ## Intake before routing
 
-1. Root locates the request, project instructions, existing task references and authority. Do not classify complexity, design the solution or declare the task ready.
-2. Keep one coordinator-owned [session state](coordinator-state.md). Related followups amend their current outcome; record unrelated requests there without dispatch or intake.
-3. Get one short `plex-pm` assessment before routing new work. Batch queued requests when one assessment covers them. Reuse the PM handle.
-   - In all modes, including `auto`, repeat intake only for a changed outcome, acceptance criteria or assignment boundaries. Send only the change.
-   - Keep diagnosis, tool changes, fixes and verification with the current executor. Route outstanding specialist decisions and permission requests directly to their owners. Resume the same assignment.
-4. Supply intent, constraints, existing artifacts, interaction mode and write authority. Do not activate a PRD or planning workflow by default.
-5. PM returns: task class; outcome/non-goals; accepted inputs and missing decisions; required roles/order; task format and canonical reference; dev contract and observable checks; `ready`, `needs-specialist` or `blocked` with evidence. PM/PO selects the execution approach through [assignment contracts](assignments.md); root does not choose it from apparent task size.
-6. Follow PM's route and collect required outputs before implementation. Give each worker only its assigned goal, inputs and constraints; workers do not read the global queue. Root checks team/permission consistency and schedules work; it does not replace specialist judgment.
+1. Root owns the outcome, readiness, route and verification. Check authority, accepted inputs, missing decisions and terminal evidence. Pick the shortest route that covers them.
+2. Keep one [session state](coordinator-state.md). In every mode, including `auto`, reassess only changed scope, acceptance or boundaries. Keep diagnosis, tool changes, fixes and verification with the current executor.
+3. Dispatch ready work directly. Use `plex-pm` for ambiguous product goals, formal planning or a requested independent assessment. Ask for the missing decision and its effect on acceptance. Do not start a PRD by default.
+4. Send one [assignment](assignments.md) per owner. Resolve dependencies in order and parallelize independent decisions. Block only work missing authority, inputs or a required specialist.
 
 ### Readiness and task format
 
-- PM owns intake in both teams. In BMad this short role-local assessment does not activate PRD, PO or Build automatically. Domain work uses the installed BMad skill when actually assigned.
 - Use the project's existing task format and store: issue/tracker, local spec, story or an explicit short handoff. Reference and refine existing records; do not introduce a parallel tracker or force a new document for a small task.
 - If BMad owns the spec/ticket format, dispatch the installed PO operation or spec skill supported by that version. `bmad-spec` is an option when installed, not a universal prerequisite. External record mutation still needs the project's authority.
-- In BMad, PM reads the full `workflows` map once from the exact snapshot passed by root and selects the minimal sufficient route. Return each step's purpose, eligible role, exact entry, sequence and expected canonical output/input; root alone dispatches and integrates.
+- For BMad, root selects an installed entry from the checked `workflows` map. In Inputs name the skill, direct or persona entry, operation, canonical input and expected output. Preserve ticket IDs and requirement links. Use the installed adapter's syntax.
+- Build takes one goal. Identify a ticket explicitly, give a bounded free-text request or supply the exact existing plan path. Separate independent goals. Leave unspecified route/review choices to the workflow.
+- On Build Auto continuation check plan status and `## Auto Run Result`. Do not submit built/done work again unless another review was requested. Respect blocked/dropped states.
 - Reuse concrete accepted requirements for a ready bug or executable contract and send it to Dev Build. For a small new capability, use an assigned standalone spec workflow or Build's supported minimal-spec route before code. For larger unresolved requirements, select only the workflows needed to settle them; do not require a PRD, epic or story by default.
 - Before coding against new or materially revised BMad executable requirements, verify semantic validation of the exact input bundle. Reuse valid evidence for unchanged inputs. Structural assignment checks and persona activation are not semantic validation.
-- Build can investigate, plan and draft first. Send its new spec to PO `VALIDATE` or the installed equivalent without another PM intake. Check the actual operation and adapter used, scenarios, dependencies, terminal acceptance and [input revisions](assignments.md#response-contract). Route material gaps to their owners. Block only affected implementation if validation is unavailable. Resume the same Dev at a safe boundary.
+- A technical plan alone needs no PO gate. Send new executable requirements to PO `VALIDATE` or the installed equivalent without restarting intake. Check the actual operation and adapter used, scenarios, dependencies, terminal acceptance and [input revisions](assignments.md#response-contract). Route material gaps to their owners. Block only affected implementation if validation is unavailable. Resume the same Dev at a safe boundary.
 - Classify by the planned change and unresolved decision, not labels like bug or feature:
 
   | Class | Route |
@@ -33,25 +30,25 @@ These routes assign work; BMad retains its procedures and checkpoints.
   | `architecture` — a new/changed capability spans subsystem/service/data-store boundaries, changes a shared interface, data owner or invariant, or affected architecture is missing/contradictory | Architect before dev in BMad; PM owns the technical plan in pnet |
   | `diagnosis` — failure cause is unknown | Dev investigates; pnet explorer maps unfamiliar code. Route a design decision only if diagnosis shows one is needed |
 
-- PM includes the class and required role order in the intake. Reuse accepted decisions and the selected team's installed workflow catalog.
+- Root selects the class and required role order. Reuse accepted decisions and the selected team's installed workflow catalog.
 - Only a specialist-produced or explicitly user-approved decision covering the current scope can satisfy a missing planning result. Root's previous analysis, a small diff or the label "bugfix" cannot.
 - Missing/rejected required roles block their assignments. Root may gather bounded context and report status, but must not do the blocked planning/design/implementation locally or substitute generic agents.
 - This is a specialist-result prerequisite, not another user approval prompt. Apply `auto` and preserve actual project/workflow gates.
 
 ## 1. Bounded change
 
-**Use:** PM intake returned ready, or the assigned specialists supplied its missing decisions; scope and acceptance are explicit.
+**Use:** The task is ready or specialists resolved its missing decisions; scope and acceptance are explicit.
 
-`coordinator → PM intake → dev → required checks/review → coordinator`
+`coordinator → dev → required checks/review → coordinator`
 
 - Give dev accepted inputs, write ownership and checks. Build may create the implementation plan.
-- Reuse the intake assessment and accepted specialist outputs; do not repeat planning for covered steps.
+- Reuse the route and accepted specialist outputs; do not repeat planning for covered steps.
 - Before code, reuse concrete accepted requirements or have the selected spec/Build route produce them. Do not create a PRD, epic, story or duplicate specification automatically.
 - BMad: use the applicable project build route. Its owner handles investigation, planning, implementation, review and fixes. Do not skip its steps or add a duplicate planning/review pipeline.
-- In `auto`, PM/PO selects installed `bmad-build-auto` for suitable unattended implementation: one workflow iteration, not an endless loop. Verify its actual dispatch, mandatory subagents and capacity. If unavailable, use `bmad-build` only through an authorized supported route; never skip its checkpoints. Native Goal availability does not decide workflow readiness.
+- In `auto`, root selects installed `bmad-build-auto` for suitable unattended implementation: one workflow iteration, not an endless loop. Verify its actual dispatch, mandatory subagents and capacity. If unavailable, use `bmad-build` only through an authorized supported route; never skip its checkpoints. Native Goal availability does not decide workflow readiness.
 - Apply [implementation acceptance](assignments.md#implementation-acceptance).
 - QA remains a separate behavior check; use only roles in the selected team.
-- Root may perform a mechanical step only when the PM assessment explicitly assigns it; this never bypasses intake.
+- Root may handle small authorized mechanical steps.
 - Apply [execution ownership](assignments.md#execution-ownership): the assigned
   executor handles routine technical steps without another PM round. Freeze only
   the inputs under comparison; continue independent authorized implementation
@@ -59,9 +56,9 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
 ## 2. Resolve a product, UX or architecture decision
 
-**Use:** PM classified an unresolved product, UX or architectural decision that needs its owner before implementation.
+**Use:** Root identified an unresolved product, UX or architectural decision that needs its owner before implementation.
 
-`coordinator → PM intake → required specialists → dev → required checks/review → coordinator`
+`coordinator → required specialists → dev → required checks/review → coordinator`
 
 | Missing decision | BMad | pnet |
 |---|---|---|
@@ -70,7 +67,7 @@ These routes assign work; BMad retains its procedures and checkpoints.
 | User journeys, interaction states, design | `ux` | `pm` plan; no separate UX role |
 | Component boundaries, interfaces, data ownership, architectural tradeoffs | `architect` | `pm` technical plan; no separate architect role |
 
-- PM selects unresolved rows; required specialists return their decisions before flow 1 can start.
+- Root selects unresolved rows; required specialists return their decisions before flow 1 can start.
 - PM owns product requirements; PO turns agreed requirements into executable specifications/tasks.
 - Resolve architectural questions with architect before dev; do not leave them to a cheaper implementation worker.
 - Pass outputs by reference. Start dev when scope, acceptance and necessary technical decisions are ready.
@@ -81,10 +78,10 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
 **Use:** failure, code path or cause is unknown.
 
-`coordinator → PM intake → assigned investigation/design → dev fix → required verification → coordinator`
+`coordinator → assigned investigation/design → dev fix → required verification → coordinator`
 
 - pnet: `explorer` maps unfamiliar code; `dev` owns reproduction and technical diagnosis.
-- BMad: Dev Build owns code-path investigation. Return only a product or architectural decision found during diagnosis to PM/PO/Architect; do not invent an explorer role.
+- BMad: assign read-only diagnosis to Dev. Start Build only for an authorized change. Return only a product or architectural decision found during diagnosis to PM/PO/Architect; do not invent an explorer role.
 - Establish evidence and a failing check before selecting the fix.
 - End diagnosis when the failing path and cause support a safe repair. Record
   unresolved facts as fail-closed behavior or acceptance checks; investigate further
@@ -105,10 +102,10 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
 **Use:** independent assessment of an exact change is requested.
 
-`coordinator → PM intake → reviewer → coordinator`
+`coordinator → reviewer → coordinator`
 
 - Supply exact diff/revision, requirements and review scope.
-- BMad: use the applicable project review workflow and retain its required stages.
+- BMad: request `no-code` review with a spec path or explicit no-spec intent. Preserve required stages.
 - Return actionable findings and verification gaps.
 - Review alone authorizes neither fixes nor unrelated audits.
 - If fixes are authorized: assign dev, then verify affected findings.
@@ -118,7 +115,7 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
 **Use:** CI/CD changes, release preparation/publication, or explicitly assigned deployment/recovery.
 
-`coordinator → PM intake → required decisions → devops → required checks/review → coordinator`
+`coordinator → required decisions → devops → required checks/review → coordinator`
 
 - DevOps owns the assigned pipeline/release/deployment paths; application fixes remain with dev. Use reviewer for required independent review.
 - Pass the exact source SHA/artifact, target, project procedure, checks and existing authorization. Publication and deployment are separate operations.
@@ -132,7 +129,7 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
 | Change | Consult |
 |---|---|
-| Scope or acceptance | PM / PO, as supported by the team |
+| Scope or acceptance | Root checks the request, then involves PM/PO for unresolved requirements |
 | Material technical assumptions outside the accepted assignment | Architect where available; pnet PM for technical planning |
 
 - Ask a bounded question; reuse accepted work.

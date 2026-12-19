@@ -522,8 +522,8 @@ class ConfigTests(unittest.TestCase):
             "openai-plus": ("gpt-6.2-sol", "gpt-6-luna"),
             "openai-pro": ("gpt-6.2-sol", "gpt-6.1-terra"),
             "openai-pro-plus": ("gpt-6.2-sol", "gpt-6.2-sol"),
-            "openai-ultra": ("gpt-6.3-astra", "gpt-6.2-sol"),
-            "openai-ultra-plus": ("gpt-6.3-astra", "gpt-6.2-sol"),
+            "openai-ultra": ("gpt-6.3-astra", "gpt-6.3-astra"),
+            "openai-ultra-plus": ("gpt-6.3-astra", "gpt-6.3-astra"),
             "anthropic-basic": ("claude-haiku-5-5", "claude-haiku-5-5"),
             "anthropic-plus": ("claude-sonnet-5-5", "claude-haiku-5-5"),
             "anthropic-pro": ("claude-sonnet-5-5", "claude-haiku-5-5"),
@@ -581,7 +581,16 @@ class ConfigTests(unittest.TestCase):
                                 | team_profile.get(role, {})) if tier == "basic" else team_profile[role]
                     self.assertEqual(values, expected)
 
-    def test_anthropic_role_balance_has_explicit_bmad_exceptions(self):
+    def test_codex_ultra_execution_roles(self):
+        for team in ("pnet", "bmad"):
+            for tier, effort in (("ultra", "low"), ("ultra-plus", "medium")):
+                for profile in (tier, f"openai-{tier}"):
+                    roles = resolve({"team": team, "model_profile": profile})["hosts"]["codex"]
+                    for role in ("dev", "devops"):
+                        with self.subTest(team=team, profile=profile, role=role):
+                            self.assertEqual(roles[role], {"model": "gpt-6.3-astra", "reasoning": effort})
+
+    def test_anthropic_role_balance_has_explicit_exceptions(self):
         # Provider recipes remain independent; Terra does not change the existing Haiku role.
         models = {"gpt-6-luna": "claude-haiku-5-5", "gpt-6.1-terra": "claude-haiku-5-5", "gpt-6.2-sol": "claude-sonnet-5-5", "gpt-6.3-astra": "claude-opus-5-5"}
         bmad_anthropic_exceptions = {
@@ -597,11 +606,7 @@ class ConfigTests(unittest.TestCase):
                 "reviewer": {"model": "claude-sonnet-5-5", "reasoning": "high"},
                 "devops": {"model": "claude-sonnet-5-5", "reasoning": "high"},
             },
-            "ultra": {
-                "ux": {"model": "claude-opus-5-5", "reasoning": "low"},
-                "devops": {"model": "claude-opus-5-5", "reasoning": "medium"},
-            },
-            "ultra-plus": {"devops": {"model": "claude-opus-5-5", "reasoning": "high"}},
+            "ultra": {"ux": {"model": "claude-opus-5-5", "reasoning": "low"}},
         }
         for tier in MODULE.PROFILE_TIERS:
             for team in ("pnet", "bmad"):
@@ -614,6 +619,11 @@ class ConfigTests(unittest.TestCase):
                     expected = {
                         "model": models[values["model"]], "reasoning": values["reasoning"],
                     }
+                    if tier in ("ultra", "ultra-plus") and role in ("dev", "devops"):
+                        expected = {
+                            "model": "claude-sonnet-5-5" if role == "dev" else "claude-opus-5-5",
+                            "reasoning": "medium" if tier == "ultra" else "high",
+                        }
                     if team == "bmad":
                         expected.update(bmad_anthropic_exceptions.get(tier, {}).get(role, {}))
                     self.assertEqual(anthropic[role], expected,
@@ -757,9 +767,9 @@ class ConfigTests(unittest.TestCase):
     def test_coordinator_ladder_matches_across_teams_and_providers(self):
         providers = {
             "openai": ("codex", [
-                ("gpt-6-luna", "high"), ("gpt-6-luna", "high"),
-                ("gpt-6.1-terra", "medium"), ("gpt-6.1-terra", "high"),
-                ("gpt-6.2-sol", "low"), ("gpt-6.2-sol", "high"),
+                ("gpt-6-luna", "high"), ("gpt-6.2-sol", "low"),
+                ("gpt-6.2-sol", "medium"), ("gpt-6.2-sol", "high"),
+                ("gpt-6.3-astra", "low"), ("gpt-6.3-astra", "medium"),
             ]),
             "anthropic": ("claude", [
                 ("claude-haiku-5-5", "high"), ("claude-haiku-5-5", "high"), ("claude-haiku-5-5", "xhigh"),
@@ -779,17 +789,12 @@ class ConfigTests(unittest.TestCase):
                 ("claude-sonnet-5-5-high", "high"),
             ]),
         }
-        bmad_exceptions = {
-            ("openai", "ultra"): ("gpt-6.2-sol", "medium"),
-        }
         for team in ("pnet", "bmad"):
             for vendor, (host, recommendations) in providers.items():
                 for tier, recommendation in zip(MODULE.PROFILE_TIERS, recommendations, strict=True):
                     with self.subTest(team=team, vendor=vendor, tier=tier):
                         resolved = resolve({"team": team, "model_profile": f"{vendor}-{tier}"})
-                        expected = bmad_exceptions.get((vendor, tier), recommendation) \
-                            if team == "bmad" else recommendation
-                        model, effort = expected
+                        model, effort = recommendation
                         self.assertEqual(resolved["coordinator"][host], {"model": model, "reasoning": effort})
                         self.assertNotIn("coordinator", resolved["roles"])
 

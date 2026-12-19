@@ -53,7 +53,7 @@ class OutputTests(unittest.TestCase):
             self.assertIn("REASONING", text)
             self.assertIn("plex-dev", text)
             self.assertIn("Root coordinator · your main chat", text)
-            self.assertIn("gpt-6-luna / high", text)
+            self.assertIn("gpt-6.2-sol / low", text)
             self.assertLess(text.index("Root coordinator"), text.index("SUBAGENT"))
             self.assertIn("$ codex plugin marketplace add", text)
             self.assertNotIn("<!-- plex:managed:start -->", text)
@@ -65,19 +65,12 @@ class OutputTests(unittest.TestCase):
 
     def test_coordinator_guidance_follows_profile_without_becoming_a_role(self):
         expected = {
-            "pnet": {
-                "basic": "gpt-6-luna / high", "plus": "gpt-6-luna / high",
-                "pro": "gpt-6.1-terra / medium", "pro-plus": "gpt-6.1-terra / high",
-                "ultra": "gpt-6.2-sol / low", "ultra-plus": "gpt-6.2-sol / high",
-            },
-            "bmad": {
-                "basic": "gpt-6-luna / high", "plus": "gpt-6-luna / high",
-                "pro": "gpt-6.1-terra / medium", "pro-plus": "gpt-6.1-terra / high",
-                "ultra": "gpt-6.2-sol / medium", "ultra-plus": "gpt-6.2-sol / high",
-            },
+            "basic": "gpt-6-luna / high", "plus": "gpt-6.2-sol / low",
+            "pro": "gpt-6.2-sol / medium", "pro-plus": "gpt-6.2-sol / high",
+            "ultra": "gpt-6.3-astra / low", "ultra-plus": "gpt-6.3-astra / medium",
         }
         for team in ("pnet", "bmad"):
-            for tier, text in expected[team].items():
+            for tier, text in expected.items():
                 for profile in (tier, f"openai-{tier}"):
                     with self.subTest(team=team, profile=profile), redirect_stdout(io.StringIO()) as output:
                         resolved = S.CONFIG.resolve({"team": team, "model_profile": profile})

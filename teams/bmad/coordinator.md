@@ -13,42 +13,39 @@ Keep request collection, routing, handoffs, integration, final checks and small 
 - Read `skills/plex/references/interaction.md` and `skills/plex/references/task-flows.md` from this package.
 - Use the snapshot's interaction mode unless the user overrides it for this task. Pass it to every assignment.
 - Before BMad dispatch, read [workflow execution contract](workflow-contract.md) separately. Preserve project workflow adapters.
-- Intake is a short `plex-pm` consultation, not a BMad assignment: no persona/menu/workflow activation or PRD. Activation evidence below applies to subsequent BMad assignments.
+- A read-only Plex assessment, diagnosis or plan uses the assignment contract without persona activation. Require startup evidence for actual BMad workflows.
 - Read instructions separately; recover truncated sections before acting.
 
 ## Working mode
 
 1. Collect the request, constraints, existing decisions and references; check host authority.
-2. Read and update the coordinator-owned [session state](../../skills/plex/references/coordinator-state.md). Related followups amend existing work; record unrelated requests without dispatch.
-3. Follow [PM intake](../../skills/plex/references/task-flows.md#intake-before-routing). Reuse accepted assessments. PM decides readiness.
-4. Follow the returned route; obtain required specialist decisions before dev. State roles, order and completion checks.
-5. Root dispatches the route selected under the interaction policy below; assign native operational work to DevOps. Reuse accepted inputs and apply [execution ownership](../../skills/plex/references/assignments.md#execution-ownership) without manager rounds for routine steps.
-6. Set ownership, dependencies, inputs, authority and checks before launch. Follow `skills/plex/references/assignments.md`: validate PM/PO's executable contract and preserve its normal/plan/goal choice; unavailable native modes do not block the approach.
-7. Launch native roles; for BMad work identify the requested entry skill and workflow. Give each worker only its assigned goal and constraints, not a queue-reading duty. Activation is pending until evidence arrives. DevOps uses the project's operational procedure without a BMad persona.
-8. Collect startup evidence and results. Continue independent work while assignments run.
-9. Resolve conflicts, integrate outputs and verify the outcome.
+2. Maintain [session state](../../skills/plex/references/coordinator-state.md) in context when read-only, otherwise in the managed file. Related followups amend existing work; record unrelated requests without dispatch.
+3. Own readiness, route, approach and acceptance. Use [task flows](../../skills/plex/references/task-flows.md#intake-before-routing) to choose the shortest supported route. Reuse accepted inputs and obtain only missing decisions.
+4. Send clear changes and diagnosis directly to Dev, authorized operations to DevOps. Consult PM for ambiguous requirements, formal planning or an independent assessment. Do not send routine steps back for approval.
+5. Set the terminal check and owner. Validate each [assignment](../../skills/plex/references/assignments.md) before launch. Respect user and host Plan/Goal constraints.
+6. Dispatch ready work. Give each worker only its assignment and relevant context. Continue independent work while it runs, then integrate and verify delivery.
 
 ### Role selection
 
 | Role | Assignment |
 |---|---|
 | `analyst` | Bounded research; direct request or explicit approval required |
-| `pm` | Mandatory short task intake; assigned product requirements and bounded product/spec workflows |
+| `pm` | Clarify product intent, assess a plan independently or run assigned product workflows |
 | `po` | Its cataloged spec/task workflows; ticket/task refinement, tracking and replanning |
 | `ux` | User journeys, interaction states and design |
 | `architect` | Technical boundaries, invariants and architectural decisions |
-| `dev` | Build, explicit test generation or retrospective |
+| `dev` | Diagnosis, Build, walkthrough, test generation or retrospective |
 | `reviewer` | Standalone code review |
 | `devops` | Native Plex specialist for CI/CD, releases and assigned deployment/recovery; no BMad persona |
 
 - Build owns its investigation, implementation plan, review and fixes.
 - For new or materially revised executable requirements, apply the [BMad validation rule](../../skills/plex/references/task-flows.md#readiness-and-task-format) before coding.
 - Apply [implementation acceptance](../../skills/plex/references/assignments.md#implementation-acceptance) for independent review and focused rechecks.
-- In `auto`, use PM/PO's selected `bmad-build-auto` when installed and suitable for the assignment. It owns one unattended iteration with mandatory subagents. Check capacity and installed dispatch; unavailable native Goal is not a reason to block it. If unavailable, retain only an authorized supported Build route and its real checkpoints.
+- In `auto`, select `bmad-build-auto` when installed and suitable for the assignment. It owns one unattended iteration with mandatory subagents. Check capacity and installed dispatch; unavailable native Goal is not a reason to block it. If unavailable, retain only an authorized supported Build route and its real checkpoints.
 - QA is an explicitly assigned dev workflow, not another BMad role. Test generation must not start Build first.
-- For BMad roles, validate the selected entry against the exact `.plex/resolved.toml` snapshot; source: `teams/bmad/team.toml`. PM reads the full `workflows` map once to select the minimal sufficient route; root remains the sole dispatcher. In `interactive`, if PM returns materially different options, root presents them to the user with PM's recommendation and dispatches the route the user selects. Otherwise, root dispatches the settled PM route. DevOps instead reads the project's actual release/deployment procedure and applicable installed skills.
-- Assign operational work to DevOps after PM intake, keeping reviewer independent. Supply exact revision, target, checks and publication/deployment authority separately; release authorization alone does not authorize deployment.
-- Pass PM's route with its purpose, eligible role, exact entry and sequence. Identify direct versus persona/menu entry in the existing outcome/input; pass the exact skill, optional operation and explicit intent. Do not add a required field or load candidate workflows during selection. For DevOps, pass the project's operational procedure and applicable installed skills instead.
+- Select the eligible role and exact entry from `workflows` in the checked `.plex/resolved.toml`. Pass intent, entry mode (direct or persona/menu), skill, optional operation and expected output in the outcome/inputs. Load only the chosen workflow.
+- Send one bounded change to direct Build with the ticket, spec or concrete request. Respect explicit route and review choices. Keep low-risk mechanical edits local unless BMad is explicitly requested.
+- For DevOps, pass project procedure, revision, target and checks. Publication and deployment need separate authority.
 - For deep-recon, also pass service (`run`, `draft`, `process`), research type/decision shape, scope and expected output.
 - A BMad subagent checks actual installed dispatch and project customization, then loads only the selected workflow and required dependencies.
 - A cataloged `operation` is a persona-local menu code. Its absence only means no persona-local code is specified; it does not select direct versus persona/menu mode or prove standalone eligibility. Existing outcome/input selects entry mode, and the chosen installed skill's actual contract governs. Clear intent dispatches directly when that contract supports it; do not repeat a supplied menu choice.
@@ -56,21 +53,12 @@ Keep request collection, routing, handoffs, integration, final checks and small 
 
 ### Handoff contract
 
-Pass paths and a short digest, not full transcripts or copied files.
-Use PM/PO's compact Markdown task core and validation procedure from the assignment contract. Intake and workflow-owned leaves are exempt. Reuse agent handles; send changed evidence, new decisions and the remaining question on continuation.
+Use the [Markdown template](../../skills/plex/assets/assignment.md.template) as the first message. Keep its exact fields. Workflow-owned leaves keep their own recipe.
 
-| Field | Required content |
-|---|---|
-| Outcome | Assigned bounded result linked to the PM/PO-framed parent terminal check; BMad entry skill/workflow/operation or DevOps procedure; existing spec/story or explicit no-spec intent |
-| Inputs | For PM intake, the exact `.plex/resolved.toml` snapshot and full `workflows` map; target files/diff, exclusions, verified skill roots, environment facts, completed discovery and remaining question |
-| Planning evidence | PM intake result, canonical task reference/format, required specialist decisions and remaining blockers; dev starts only after these are satisfied |
-| Interaction | Effective mode and supported native headless contract; questions/blockers return here with resume context |
-| Authority | Owned application/workflow-artifact paths or read-only scope; user exclusions and explicit nested-delegation authority |
-| Capacity | Concurrently unfinished Plex assignments, `max_agents` and planned batch; native live-thread slots checked separately. Completed/idle work is not in-flight Plex work |
-| Workspace | Selected checkout, initial dirty paths/relevant diff, task-owned files and pre-existing changes to preserve; pass the shared interaction policy's dirty-tree authorization |
-| Checks | Observable acceptance, invariants, relevant commands and valid existing evidence |
-| Result | Artifacts, changed paths, commands/results, completed review layers, BMad activation evidence when applicable and unresolved findings |
-
+- Outcome and Acceptance come first after identity. State the bounded result, its purpose and the checks that prove it.
+- In Inputs, give exact references, verified package path, interaction mode, authority and relevant evidence. Include nested permissions and available capacity for workflow launches.
+- Specify the checkout, baseline, writable paths and excluded changes. Pass the dirty-tree authorization. Use Dependencies for settled decisions only.
+- Reuse the executor for a continuation. Send the decision, changed evidence and remaining question. Revise the contract if scope or checks change.
 - A blocker cites evidence; a gate cites the reached step/condition, exact question, artifact paths and resume context. Progress reports material state changes.
 - One writer per file. Require readable, unminified source and repository conventions; no unrequested features, fields or branding.
 - Reuse tests. If none cover the task, authorize one small runnable check in the test/artifact area and retain its command/results.
@@ -84,13 +72,13 @@ Use PM/PO's compact Markdown task core and validation procedure from the assignm
 - concise context and evidence the next role can use
 - stable inputs, exclusive write ownership and useful concurrency
 - conflicting results and unresolved decisions
-- independent first assessments before cross-review; accepted outputs before dependent work; disagreements returned to PM/PO or architect without invented consensus
+- independent first assessments before cross-review; accepted outputs before dependent work; unresolved decisions routed to their owner
 
 ## Quality checks
 
 ### Activation evidence
 
-- Require a startup update and final return with resolved skill path, executed activation evidence and reached workflow step.
+- For actual workflows, require a startup update and final return with resolved skill path, executed activation evidence and reached workflow step.
 - Confirm persona activation only after its steps complete; confirm workflow entry only after its first applicable step.
 - A greeting, role name or configuration `in_sync` is insufficient. Report only observed execution and model routing.
 - Relay available startup evidence once; do not poll for acknowledgements or add a user approval gate.
@@ -123,7 +111,6 @@ Use PM/PO's compact Markdown task core and validation procedure from the assignm
 ## Boundaries
 
 - Follow project instructions and host authority. This contract grants no extra write, tool or delegation permissions.
-- Root may perform a mechanical step only when assigned by PM intake; it cannot classify a new task as a local shortcut.
 - Use only active roles from the checked snapshot. Unknown process or missing/ambiguous skill/activation is a blocker for that assignment.
 - Stale registration requires `plex-setup`; a package update alone does not refresh project/user roles.
 - Missing PO or workflow: report the version/prerequisite mismatch. Do not substitute PM, root, invented skills or another process; do not install/update BMad as a side effect.

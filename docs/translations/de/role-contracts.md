@@ -42,7 +42,7 @@ optionaler Rollen. Jede Rolle hat eine Quelle innerhalb ihres Teams; Client-Rend
 
 Koordinatoren verwenden Markdown-Überschriften; Zweck und Blöcke entsprechen den Rollenquellen. Routing und Integration als Root-Verantwortung ausweisen. Der Plex-Skill lädt den Koordinator; er wird nicht als zusätzlicher nativer Subagent registriert.
 
-## Verbindliche Aufgabenbewertung
+## Sitzungsstatus und Zuständigkeit
 
 Der Checkpoint unterstützt die Fortsetzung; verfügbaren Sitzungskontext und
 angenommene Anforderungen weiter nutzen. Ausgelassene Details gelten bis zu ihrer Ablösung.
@@ -56,17 +56,14 @@ Prüfungen alter Pfade liefern den neuen `canonical_path` derselben Sitzung.
 Erlaubt sind 32 KiB UTF-8 und 16 aktuelle Entscheidungen; exakte Verweise und
 Agentenkennungen beibehalten. Die Grenze beschränkt weder Kontext noch Ausführung.
 
-Nach der Bewertung führt Dev/DevOps gewöhnliche technische Schritte innerhalb
+Dev/DevOps führt gewöhnliche technische Schritte innerhalb
 des angenommenen Auftrags selbstständig aus. Für Eskalation, alternative Werkzeuge
 und unabhängige Arbeit während ausstehender Abnahme gilt die
 [gemeinsame Regel](../../../skills/plex/references/assignments.md#execution-ownership).
 
-Nach Plex-Aktivierung führt der Koordinator einen kompakten [Sitzungsstatus](../../../skills/plex/references/coordinator-state.md). Verwandte Followups aktualisieren das bestehende Ergebnis; unabhängige Anfragen dürfen vor einer Delegation vorgemerkt werden. Vor Routing oder Ausführung neuer oder vorgemerkter Arbeit ist eine kurze Bewertung durch `plex-pm` erforderlich. Root entscheidet nicht selbst über Komplexität oder Umsetzungsreife. PM liefert Aufgabenklasse, Ziel/Ausschlüsse, fehlende Entscheidungen, Rollen/Reihenfolge, Aufgabenformat und Referenz, Dev-Vertrag mit Prüfungen sowie `ready`, `needs-specialist` oder `blocked`.
-
-Im BMad-Team aktiviert diese rolleninterne Bewertung weder Persona noch Menü, PRD oder Build. Echte BMad-Aufträge folgen ihrem jeweiligen Einstieg. Anforderungen nutzen das vorhandene Tracker-, Issue-, Spec- oder Story-Verfahren des Projekts; verwenden Sie unterstützte PO-Operationen oder katalogisierte eigenständige Spec-Workflows. Ein direkter Workflow folgt seinem eigenen Vertrag ohne Voraussetzung einer unbeteiligten Persona. Kein universelles `bmad-spec` voraussetzen und keine parallele Aufgabenablage einführen.
-
-Nötige technische Entscheidungen gehen vor Dev an architect in BMad oder PM in pnet. Ausführliche Anforderungen oder ein kleiner Diff beweisen keine Designreife. Bewertungen für abgedeckte Schritte und unveränderte Fortsetzung wiederverwenden; wesentliche Entscheidungen außerhalb des Auftrags gehen zurück an PM. Fehlende/abgelehnte Pflichtrollen blockieren ihren Auftrag: Root darf begrenzten Kontext sammeln und Status berichten, aber nicht deren Entwurf oder Umsetzung übernehmen. Dies verlangt ein Fachresultat, keine neue Benutzerfreigabe.
-
+Der Koordinator ergänzt zusammengehörige Anfragen im [Sitzungsstatus](../../../skills/plex/references/coordinator-state.md).
+Andere Anfragen stellt er getrennt zurück und prüft vor der Bearbeitung ihre Umsetzungsreife.
+Fehlt eine erforderliche Fachrolle, wartet nur der betroffene Auftrag.
 
 ## Aufgabenaufnahme und Routing
 
@@ -77,11 +74,11 @@ Umsetzung gehören den zuständigen Rollen. Der Skill definiert folgende
 
 | Aufgabe | Route |
 |---|---|
-| Begrenzte Änderung mit klarem Ziel und Abnahme | PM-Bewertung → dev → erforderliche Prüfungen → Koordinator |
-| Umfangreiche neue Arbeit mit offenen Entscheidungen | PM-Bewertung → benötigte PM/PO/UX/architect-Aufträge → dev → Prüfung → Koordinator |
-| Ungeklärter Fehler | PM-Bewertung → begrenzte Diagnose → Korrektur → Prüfung → Koordinator |
-| Review angefordert | PM-Bewertung → reviewer → Koordinator |
-| CI/CD, Release oder zugewiesenes Deployment | PM-Intake → devops → erforderliche Prüfungen/Review → Koordinator |
+| Begrenzte Änderung mit klarem Ziel und Abnahme | dev → erforderliche Prüfungen → Koordinator |
+| Umfangreiche neue Arbeit mit offenen Entscheidungen | benötigte PM/PO/UX/architect-Aufträge → dev → Prüfung → Koordinator |
+| Ungeklärter Fehler | Diagnose durch Dev → Korrektur → Prüfung → Koordinator |
+| Review angefordert | reviewer → Koordinator |
+| CI/CD, Release oder zugewiesenes Deployment | devops → erforderliche Prüfungen/Review → Koordinator |
 
 Die gemeinsamen [Regeln zur Aufgabenroute](../../../skills/plex/references/task-flows.md) bestimmen, wann Architect oder UX nötig ist; beide Rollen sind bedarfsabhängig und keine Standardschritte.
 
@@ -90,25 +87,16 @@ sichere Korrektur ermöglichen. Unbekannte Produktionsidentität oder mögliche 
 blockieren ACK, Replay oder Änderungen, nicht aber einen isolierten Fix, der
 unbekannte Fälle sicher anhält.
 
-Nur Rollen des gewählten Teams verwenden: Im pnet-Team übernimmt PM auch die
-technische Planung; BMad trennt PM, PO, UX und architect. Akzeptierte Pläne
-wiederverwenden, geklärte Fragen überspringen und bei geändertem Umfang oder
-Annahmen den zuständigen Spezialisten erneut einbeziehen. Die Routenwahl schafft
-keine weitere Benutzerfreigabe; Workflowprüfungen und Analystenfreigabe bleiben
-gültig. Kleine mechanische Aufgaben können lokal bleiben.
-
-Für die BMad-Auswahl liest PM einmal die vollständige `workflows`-Karte aus dem
-exakten, von Root übergebenen Snapshot und gibt die minimal ausreichende Route
-zurück: Zweck, passende Rolle, Einstieg, Reihenfolge sowie erwartete kanonische
-Ein- und Ausgaben. Bei interaktiven Optionen delegiert Root die vom Nutzer gewählte
-Route; andernfalls die von PM festgelegte Route. Root integriert das Ergebnis und
-setzt keine eigene Route an ihre Stelle.
+Der Koordinator prüft Rollen und BMad-`workflows` im bestätigten Snapshot und wählt den kürzesten passenden Weg.
+Er nennt Einstieg, gegebenenfalls Operation, genaue Eingaben und erwartetes Ergebnis.
+Bestehende Tickets und Entscheidungen bleiben maßgeblich. Kleine mechanische Änderungen können lokal bleiben.
+Pflichtprüfungen und Freigaben für Analysten gelten weiterhin.
 
 ## Verantwortung
 
 | Rolle | Ergebnis |
 |---|---|
-| pm | Erstbewertung, Routenwahl und Abnahme; BMad PM verantwortet Anforderungen, PRDs und zugewiesene eigenständige Specs |
+| pm | Produktanforderungen, PRDs, formale Planung oder unabhängige Einschätzung bei Bedarf. Bei pnet auch technische Beratung. |
 | explorer | Schreibgeschützte Karte relevanten Codes und bestehender Prüfungen |
 | researcher | Externe Primärquellen und Unsicherheiten |
 | analyst | Begrenzte Fachrecherche; BMad nur auf direkten Wunsch/Freigabe |
@@ -120,7 +108,7 @@ setzt keine eigene Route an ihre Stelle.
 | qa | Unabhängige Verhaltensprüfung und Tests im zugewiesenen Bereich |
 | devops | CI/CD, Release-Veröffentlichung und ausdrücklich zugewiesenes Deployment/Recovery mit revisionsbezogenen Belegen |
 
-DevOps ist in beiden Teams ein nativer Plex-Spezialist und nutzt Projektverfahren für Releases/Deployments ohne verpflichtende BMad-Persona. PM-Intake bleibt erforderlich. Release-Autorisierung erlaubt kein Deployment; Vorbereitung, Veröffentlichung, Installation und Betriebszustand benötigen getrennte Belege. Unabhängiges Review bleibt bei reviewer.
+DevOps ist in beiden Teams ein nativer Plex-Spezialist und nutzt Projektverfahren für Releases/Deployments ohne verpflichtende BMad-Persona. Release-Autorisierung erlaubt kein Deployment; Vorbereitung, Veröffentlichung, Installation und Betriebszustand benötigen getrennte Belege. Unabhängiges Review bleibt bei reviewer.
 
 Nur Teamrollen sind verfügbar. Pro geänderter Datei ein Besitzer. Rückgaben unterscheiden
 Prüfungen, Annahmen, Harnessfehler und Lücken. Gültige Belege wiederverwenden und
@@ -148,11 +136,9 @@ erfinden. Eine fertige Spezifikation allein ist kein Grund für eine Freigabepau
 
 Für Implementierungen konkrete akzeptierte Anforderungen wiederverwenden. Fehlen
 sie, erzeugt der ausgewählte Spec- oder Build-Weg vor dem Code konkrete Anforderungen;
-keine PRD, Epic, Story oder doppelte Spezifikation automatisch anlegen. In
-`interactive` sendet PM wesentlich unterschiedliche Routen samt Empfehlung über Root
-an den Nutzer; in `auto` wählt PM ohne optionale Routenfrage. `balanced` behält seine
-bisherige Regel. Eine festgelegte Route nicht erneut abfragen; echte Workflow-Prüfpunkte
-bleiben bestehen.
+keine PRD, Epic, Story oder doppelte Spezifikation automatisch anlegen.
+In `interactive` bietet der Koordinator wesentlich unterschiedliche Wege mit Empfehlung an.
+In `auto` entscheidet er ohne optionale Rückfrage. Festgelegte Entscheidungen und echte Prüfpunkte bleiben bestehen.
 
 Verschachtelung braucht Befugnis und Kapazität. Leaf-Prompts und Kontextverträge
 bewahren; Leaf-Reviews nicht an Wrapper geben, die neue vollständige Workflows starten.
@@ -160,29 +146,24 @@ Tatsächliches Routing und nicht verfügbare Fähigkeiten melden.
 
 ## Semantische Prüfung und unabhängiges Implementierungsreview
 
-- Bevor Code auf Basis neu erstellter oder wesentlich geänderter ausführbarer BMad-Anforderungen umgesetzt wird, ist eine semantische Prüfung mit der unterstützten Operation der installierten Generation und dem Projektadapter erforderlich (PO `VALIDATE`, falls unterstützt). Build darf vorher untersuchen, diagnostizieren, planen und seine Implementierungsspezifikation entwerfen. Dokumentieren Sie die installierte Generation, die tatsächlich ausgeführte Operation und den Adapter sowie genaue Identitäten/Revisionen der Quellanforderungen, maßgeblichen Begleitdokumente und aktuellen menschlichen Entscheidungen (oder eine kanonische Revision, die diese bindet), relevante Szenarien/Abhängigkeiten, abschließende Akzeptanz, Befunde und deren Status. Belege nur wiederverwenden, solange dieses Eingabepaket unverändert ist. Entwirft Build neue ausführbare Anforderungen, pausiert der Koordinator nur die Codeumsetzung, leitet genau diese Spec ohne erneutes PM-Intake an PO `VALIDATE` oder das installierte Äquivalent weiter und setzt danach denselben Dev an einer sicheren Grenze fort, sobald wesentliche Lücken geschlossen sind. Eine fehlende erforderliche Fähigkeit blockiert nur die Umsetzung auf Basis dieser Anforderungen. Strukturprüfungen eines Auftrags und Persona-Aktivierung sind keine semantische Prüfung. Bereits akzeptierte Arbeit läuft mit ihrem aktuellen Eigentümer weiter; sie nicht rückwirkend nur für neue Belege neu starten.
+- Neue oder wesentlich geänderte ausführbare BMad-Anforderungen vor der Umsetzung semantisch prüfen. Ein technischer Plan mit unveränderten Anforderungen erfordert keine erneute Prüfung.
+  Installierte Operation (PO `VALIDATE`, falls unterstützt) und Projektadapter verwenden. Versionen, Quellen und Begleitdokumente, Nutzerentscheidungen, Szenarien, Abhängigkeiten, Abnahmekriterien, Befunde und Entscheidungen festhalten. Belege nur bei unveränderten Eingaben wiederverwenden.
+  Erzeugt Build neue Anforderungen, pausiert nur die betroffene Umsetzung. Nach Prüfung genau dieser Eingaben und Klärung wesentlicher Lücken setzt derselbe Dev fort. Diagnose und Planung dürfen weiterlaufen.
 - Vor der Implementierungsannahme ist ein unabhängiges Code-Review des exakten Kandidaten und der Anforderungen erforderlich, sofern der Mensch dies nicht ausdrücklich übersteuert. Ein abgeschlossenes, anwendbares unabhängiges Build-internes Review zählt einmal; fehlt der Nachweis oder ist er unklar, geht der exakte Kandidat an den separaten Reviewer. Revisionen, Unabhängigkeit, Befunde und Status dokumentieren; Belege nur bei unverändertem Kandidaten und unveränderten Anforderungen wiederverwenden und wesentliche Änderungen erneut prüfen. Eine spätere ausdrückliche menschliche Übersteuerung bleibt maßgeblich. Nach einem anwendbaren abgeschlossenen internen Review kein zweites vollständiges Review hinzufügen.
 
 ## Aufträge, Planung und Ziele
 
-Bei pnet verantwortet PM Aufgabenstellung, technische Planung und Ausführungswahl.
-Bei BMad übernimmt PM den Intake, PO Spezifikationen/Aufgaben und architect technische
-Entscheidungen. Root koordiniert und integriert Nachweise; keine zusätzliche Manager-Rolle.
+Jeder Plex-Auftrag, auch an PM, beginnt in Markdown mit `Outcome` und dann `Acceptance`.
+Ein bis fünf beobachtbare Kriterien mit Prüfungen angeben, danach Eingaben, Zuständigkeit,
+Ausschlüsse, Abhängigkeiten, Umsetzungsreife und Vorgehen. Issue, Spec oder Story bleiben maßgeblich.
+Der [Validator](../../../skills/plex/references/assignments.md) prüft nur die Struktur.
+Interne Workflow-Schritte behalten ihr Format. Alle vorgeschriebenen Prüfungen bleiben erhalten.
 
-Ausführbare Aufträge nutzen den [kompakten Vertrag](../../../skills/plex/references/assignments.md)
-und dessen schreibfreien Validator: Eingaben, Schreibgrenzen/Ausschlüsse, akzeptierte
-Abhängigkeiten, Bereitschaft und normalerweise drei beobachtbare Kriterien (eins bis fünf)
-mit jeweils einer Prüfung. Bestehende Issues/Specs/Stories bleiben maßgeblich. Erster
-PM-Intake und Workflow-Unteraufträge benötigen keinen zusätzlichen Plex-Vertrag.
-Strukturprüfung beweist weder fachliche Bereitschaft noch Sandbox oder echten Dispatch.
-Die Kriteriengrenze gilt für die Auftragszusammenfassung; alle Spec-/Workflow-Prüfungen bleiben erhalten.
-
-PM/PO wählt begründet `normal`, `plan` oder `goal`, in `auto` ohne zusätzliche Modusfrage.
-Plan klärt Entscheidungen vor Anwendungscode-Änderungen; goal arbeitet innerhalb des
-akzeptierten Umfangs bis zu nachgewiesenen Kriterien. Native Client-Modi sind optional:
-sonst normal planen oder begrenzt zielorientiert arbeiten und den tatsächlichen Ansatz
-melden. Weder Chat-Modus heimlich wechseln noch bestehende Ziele ersetzen oder eine
-vom Host nicht unterstützte Fortsetzung versprechen. Host-Rechte und Benutzerwahl gelten.
+Der Koordinator wählt gemäß Nutzerauftrag `normal`, `plan` oder `goal`.
+Plan bleibt im ganzen Team schreibgeschützt. Entscheidungen und Reihenfolge liefern, Build nicht starten.
+Goal verfolgt das Ergebnis bis zur geprüften Abnahme. Nur der Hauptchat verwaltet ein natives Goal
+und legt es ausschließlich auf ausdrücklichen Wunsch an. Bestehende Ziele und Client-Modi beibehalten.
+Ohne native Unterstützung das tatsächliche Vorgehen benennen.
 
 Für passende unbeaufsichtigte BMad-Implementierung in `auto` installiertes
 `bmad-build-auto` wählen: eine gerenderte Workflow-Iteration mit erforderlichen
@@ -217,7 +198,7 @@ Die Prüfausgabe bleibt JSON. Beide Prüfungen sind schreibgeschützt.
 - `completed`: alle Auftragskriterien mit Nachweisen erfüllt; die empfangende Rolle
   prüft weiterhin die Abnahme. Reviewer können durch die Lieferung von Befunden abschließen.
 
-`completed` schließt nur diesen Auftrag ab. PM/PO formuliert das übergeordnete
+`completed` schließt nur diesen Auftrag ab. Der Koordinator formuliert das übergeordnete
 Benutzerziel und hält im bestehenden Handoff die zuständige Rolle und die Prüfung
 seines Endzustands fest; der Koordinator schließt das übergeordnete Ziel erst, wenn
 integrierte Nachweise diese Prüfung bestehen. Ein abgeschlossener
@@ -245,7 +226,7 @@ ergänzen. Bleibt die Korrektur ungültig, Teilergebnisse behalten und melden st
 endlos umzuformatieren. Fortschritt wird ereignisbasiert gemeldet: ohne Timer, neues
 Tokenlimit oder automatischen Modellwechsel.
 
-PM-Erstaufnahme und interne Workflow-Schritte behalten ihre Formate. Die äußere
+Die äußere
 BMad-Rückgabe enthält weiterhin Aktivierungs- und Workflow-Nachweise. Alte Verträge
 bleiben lesbar; Identität für neue Antwortprüfungen ergänzen, ohne laufende Arbeit
 neu zu starten. Plex auffrischen und eine neue Clientsitzung öffnen, um die Anweisungen

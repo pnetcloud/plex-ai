@@ -49,12 +49,12 @@ Das Plugin allein konfiguriert kein Team. Im Dev-Modus ersetzen lokale Skill-Lin
 
 ## Ablauf
 
-Der aktuelle Chat bleibt Koordinator und behält sein Modell. Verwandte Followups ergänzen die bestehende Arbeit; unabhängige Anfragen können ohne Dispatch vorgemerkt werden. Vor Routing oder Ausführung vorgemerkter Arbeit ist eine kurze Bewertung durch `plex-pm` erforderlich. Der Koordinator folgt der Route, sammelt Fachentscheidungen, beauftragt Dev und prüft das Ergebnis. Abgedeckte Schritte verwenden die Bewertung erneut.
+Der aktuelle Chat behält sein Modell und prüft das Ergebnis. Der Koordinator leitet klare Aufgaben direkt weiter. Der PM hilft bei offenen Anforderungen, formaler Planung oder einer unabhängigen Einschätzung.
 
 ```mermaid
 flowchart TD
     A[Deine Aufgabe] --> B[Aktueller Chat aktualisiert den Status]
-    B --> P[PM-Bewertung vor dem Routing]
+    B --> P[Koordinator wählt die Route]
     P --> C[Ausgewählte Rollen bearbeiten Aufträge]
     C --> D[Koordinator integriert und prüft]
 ```
@@ -105,7 +105,7 @@ Installation startet keine Koordination. `plex-setup` konfiguriert; `plex` koord
 ### Modi der Agenten-Orchestrierung
 
 Plex ist ein **AI Agent Orchestrator** in deinem Coding-Client. Dein Chat übernimmt
-die **Koordination**: PM formuliert die Aufgabe, spezialisierte Subagenten liefern
+die **Koordination**: der Chat formuliert die Aufgabe, spezialisierte Subagenten liefern
 Entscheidungen und Entwickler setzen die Arbeit zur Prüfung um. Modellprofile verteilen
 Luna, Sol und Astra oder Haiku, Sonnet und Opus auf diese Rollen; der Koordinator behält dein Chatmodell.
 
@@ -121,13 +121,13 @@ Drei unabhängige Einstellungen: **Team** (`pnet` oder BMad-Workflows),
 ### Modelle nach Profil
 
 Dies sind **Plex-Konfigurationsprofile**, unabhängig von den Abonnements der Anbieter.
-Für die **Multi-Agent-Orchestrierung und Koordination in OpenAI Codex** ist **GPT-6.1 Terra** (`gpt-6.1-terra`) das empfohlene **Koordinator-Modell** in `pnet` und BMad: **Pro — medium**, **Pro+ — high** als Reasoning-Stufe. Wähle es im Hauptchat; Plex wechselt das Modell des laufenden Chats nicht.
+Für die **Multi-Agent-Orchestrierung in OpenAI Codex** empfehlen beide Teams **GPT-6.2 Sol** als Koordinator auf Plus (low), Pro (medium) und Pro+ (high). Auf Ultra (low) und Ultra+ (medium) empfehlen wir **GPT-6.3 Astra** und konfigurieren Dev und DevOps entsprechend. Wähle das Modell im Hauptchat selbst. Plex konfiguriert nur die Subagenten.
 
 Jede Zelle zeigt **Entwicklung → Code-Review** für das mitgelieferte `pnet`-Team.
 
 | Client / Modellanbieter | Basic | Plus | Pro | Pro+ | Ultra | Ultra+ |
 |---|---|---|---|---|---|---|
-| OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Sol → Astra | Sol → Astra |
+| OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Astra → Astra | Astra → Astra |
 | Claude Code / Anthropic | Haiku → Haiku | Haiku → Sonnet | Haiku → Sonnet | Sonnet → Sonnet | Sonnet → Opus | Sonnet → Opus |
 | Antigravity / Google Gemini | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
 | Antigravity / Anthropic | Sonnet low → Sonnet low | Sonnet low → Sonnet medium | Sonnet low → Sonnet high | Sonnet medium → Sonnet high | Sonnet medium → Opus medium | Sonnet high → Opus high |

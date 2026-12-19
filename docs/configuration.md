@@ -31,8 +31,7 @@ Both teams provide six named tiers plus `inherit`. Coordinator recommendations a
 Claude Code profiles pin Haiku 5.5, Sonnet 5.5 and Opus 5.5. Use Claude Code 2.1.293 or newer with access to these Anthropic model IDs. For a provider with different IDs, set a project model override or choose the inherit profile.
 
 Role recipes are explicit per team and provider; the profile table in the README describes `pnet`
-only. Both teams recommend Terra/medium for the Codex main chat on Pro and Terra/high
-on Pro+. On Ultra, BMad recommends Sol/medium while `pnet` uses Sol/low. BMad OpenAI Ultra+ UX remains Astra/medium.
+only. Both teams recommend Luna/high for the Codex main chat on Basic and Sol with low, medium and high reasoning on Plus, Pro and Pro+ respectively. On Ultra and Ultra+, both teams recommend Astra for the coordinator and configure it for Dev and DevOps. All three use low reasoning on Ultra and medium on Ultra+.
 DevOps has its own entry in each team/provider profile; it does not inherit another role's
 settings. See the [pnet](../teams/pnet/profiles/) and [BMad](../teams/bmad/profiles/) profile
 files for exact recipes; setup shows effective settings after overrides.
@@ -89,7 +88,7 @@ description = "Write requirements and a specification from the supplied inputs."
 ```
 
 The resolver validates this catalog and includes it in `.plex/resolved.toml`.
-PM selects the minimal sufficient route from the full map in the exact snapshot;
+The coordinator selects the minimal sufficient route from the full map in the exact snapshot;
 the root dispatches it with explicit intent and parameters. The subagent checks
 installed dispatch and loads only the selected workflow.
 Catalog entries do not eagerly activate skills, install BMad or grant approval.
@@ -127,9 +126,9 @@ questions to the coordinator; it reuses existing answers, groups necessary quest
 in balanced mode and continues independent work. In auto, unresolved gates block
 dependent work and are reported instead of waiting indefinitely.
 
-Route choice follows the effective mode: in `interactive`, PM may present materially
-different task-appropriate routes with a recommendation for the root to ask the user;
-in `auto`, PM chooses independently without optional route questions. `balanced`
+Route choice follows the effective mode: in `interactive`, the coordinator may present materially
+different task-appropriate routes with a recommendation;
+in `auto`, the coordinator chooses independently without optional route questions. `balanced`
 keeps its existing rule above. Reuse a settled route without asking again. Route
 selection does not approve a workflow plan or replace its genuine checkpoints; in
 `auto`, a checkpoint without an authorized headless path remains a blocker.

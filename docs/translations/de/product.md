@@ -36,12 +36,10 @@ BMad steuert Planung, Umsetzung, Reviews und anwendbare Freigaben.
 
 ## Hauptchat und Team
 
-Der **Root-Koordinator ist der aktuelle Chat**. Dort `plex` mit Aufgabe,
-Rahmenbedingungen und erwartetem Ergebnis aufrufen. PM bewertet zuerst die Aufgabe und wählt Ansatz und benötigte Rollen. Root
-liefert Kontext, ordnet Abhängigkeiten und integriert geprüfte Ergebnisse. PM/PO
-verantwortet Aufgabenstellung und Abnahme; Subagenten bearbeiten begrenzte Aufträge.
-Weitere Rollen folgen der Bewertung, keiner festen Checkliste. Native Plan/Goal-Modi
-sind optionale Ausführungshilfen.
+Der **Hauptchat koordiniert das Team**. Gib bei `plex` Aufgabe, Rahmenbedingungen und gewünschtes Ergebnis an.
+Der Koordinator prüft die Umsetzungsreife, wählt den kürzesten passenden Weg und prüft das Ergebnis.
+Klare Korrekturen gehen direkt an Dev. PM unterstützt bei Produktanforderungen, formaler Planung oder einer unabhängigen Einschätzung.
+Plan bleibt schreibgeschützt. Der Hauptchat verwaltet ein natives Goal nur auf ausdrücklichen Wunsch.
 
 Das Modell des Hauptchats wird im Client gewählt. Setup zeigt die Empfehlung
 des gewählten Profils für die Koordination, stellt dieses Modell aber nicht ein.

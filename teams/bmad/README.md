@@ -4,7 +4,7 @@
 
 **The coordinator selects a subagent. BMad roles run their assigned workflows; DevOps uses project operational procedures.**
 
-Before routing or executing new unrelated work, obtain a short `plex-pm` intake assessment; the coordinator may first record deferred requests in its [session state](../../skills/plex/references/coordinator-state.md). Related followups amend their existing outcome. Intake does not activate BMad or create a PRD. Use the project's existing task/spec format; required roles cannot be replaced by root.
+The coordinator owns readiness, routing and acceptance. Consult PM for unclear requirements, formal planning or an independent assessment. Related followups amend the existing outcome in [session state](../../skills/plex/references/coordinator-state.md).
 
 Six Plex subagents correspond to BMad personas; a seventh, `reviewer`, owns independent code-review workflows. We configure its model,
 reasoning and assignment boundaries; BMad supplies the workflow and its procedures.
@@ -25,7 +25,7 @@ Only the selected BMad workflow is loaded; its procedures remain in installed BM
 | `po` | Sofia — `bmad-agent-po` | Write specifications, slice work, manage tickets and replan | Internal PO workflows: `SPEC`, `TICKETS`, `REFINE`, `BOARD`, `VALIDATE`, `REPLAN`, `STORE` |
 | `ux` | Sally — `bmad-agent-ux-designer` | Define user journeys, interaction states and design | `ux-epic` |
 | `architect` | Winston — `bmad-agent-architect` | Establish architectural decisions, boundaries and invariants | `arch-epic` |
-| `dev` | Amelia — `bmad-agent-dev` | Implement a change, generate tests or assess a completed epic | `bmad-build`, `bmad-build-auto`, `bmad-qa-generate-e2e-tests`, `bmad-retrospective` |
+| `dev` | Amelia — `bmad-agent-dev` | Implement a change, generate tests or assess a completed epic | `bmad-build`, `bmad-build-auto`, `bmad-qa-generate-e2e-tests`, `bmad-walkthrough`, `bmad-retrospective` |
 | `reviewer` | Independent workflow owner | Review an exact diff or PR on its separately configured model | `bmad-code-review` |
 | `devops` | Native Plex specialist | CI/CD, releases and assigned deployment/recovery | Project procedures and applicable installed operational skills; no BMad persona |
 
@@ -53,12 +53,11 @@ the relevant specialist. Root owns routing and integration, not all specialist w
 
 ```mermaid
 flowchart TD
-    Root["Plex coordinator"] --> PM["PM intake: route and criteria"]
-    PM --> Task{"Missing decisions?"}
-    Task -->|Yes| Planning["po · ux · architect as needed<br/>analyst: manual / approved"]
-    Task -->|No| Dev["dev / reviewer: selected workflow"]
-    Planning --> Dev
-    Dev --> Result["Verified result to coordinator"]
+    Root["Plex coordinator"] --> Task{"Missing decision?"}
+    Task -->|Yes| Planning["PM · PO · UX · architect as needed"]
+    Task -->|No| Work["Assigned specialist"]
+    Planning --> Work
+    Work --> Result["Coordinator verifies the outcome"]
 ```
 
 The coordinator supplies the goal, input files and authority. The subagent returns
@@ -76,13 +75,13 @@ For example:
 | “Review someone else's PR” | `reviewer` → `bmad-code-review` |
 | “Requirements changed; what needs reworking?” | `po` → `REPLAN` |
 
-After PM intake, a small, clear change can go straight to the selected Build workflow. BMad owns its planning,
+A small, clear change can go straight to the selected Build workflow. BMad owns its planning,
 implementation, review and fixes; the coordinator does not add another mandatory
 PM → architect → review → QA sequence around it.
 
 ## Execution approach
 
-PM/PO selects normal execution, planning first or bounded work toward a goal. Native
+The coordinator selects normal execution, planning first or bounded work toward a goal. Native
 client Plan/Goal modes are optional; unavailable modes do not block ordinary planning or
 criteria-driven execution. Use the [assignment
 contract](../../skills/plex/references/assignments.md) with one to five observable
@@ -93,7 +92,7 @@ supported Build route and its actual checkpoints.
 
 ## Startup evidence
 
-- Persona role: activate its installed entry skill, then dispatch the operation.
+- Direct workflow: enter the selected skill. Persona/menu: activate the persona, then dispatch the operation.
 - Reviewer: enter the review workflow directly. Nested workers keep their leaf recipe.
 - Report the resolved skill, activation evidence, workflow/operation and reached step.
 - The coordinator confirms execution from evidence, not a greeting or role name.

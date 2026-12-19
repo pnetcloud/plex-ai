@@ -1,15 +1,10 @@
 # Assignment contract
 
-PM owns framing and execution choice in pnet. In BMad, PM owns intake and route
-selection and may execute an explicitly assigned bounded product/spec workflow.
-PO owns specification/task refinement and executable assignment work when selected;
-architect owns technical decisions. Root dispatches the selected route and integrates
-results.
+Root owns the assignment, route and acceptance. Specialists own their domain decisions.
 
 ## Prepare and check
 
-1. PM/PO supplies the compact [Markdown contract](../assets/assignment.md.template)
-   for each executable Plex-owned native subagent assignment. Initial PM intake is exempt.
+1. Send the [Markdown contract](../assets/assignment.md.template) as the first message to every Plex worker, including PM. Start Outcome with one concrete deliverable and why it matters. Put observable acceptance immediately below it. Keep background in Inputs.
 2. Use the existing issue/spec/story reference, or the current request for a task
    without one. No new tracker or mandatory assignment file. Pass Markdown directly;
    store it only in an already authorized artifact area when useful for continuation.
@@ -33,8 +28,7 @@ results.
    ```
 
    Supply the contract as Markdown on stdin. Exit 0 and `status: valid` mean the
-   structure passed; exit 1 reports errors. Return substantive corrections to
-   PM/PO. This check grants no authority, checks no filesystem containment and
+   structure passed; exit 1 reports errors. Correct the contract before launch. This check grants no authority, checks no filesystem containment and
    does not prove semantic readiness or native role availability.
 
 Preserve the coordinator's interaction, authority, workspace and workflow handoff.
@@ -42,8 +36,7 @@ The Markdown is its compact task core, not a replacement for those boundaries.
 Workflow-owned leaves keep their installed recipe, not an extra Plex contract gate.
 Use the existing outcome/input to identify a direct workflow or persona/menu entry;
 do not add an assignment field for route selection.
-Root's integration, final checks and PM-assigned mechanical actions retain their
-existing scope; do not invent a root subagent contract or bypass PM intake.
+Root's integration, final checks and authorized mechanical actions need no worker contract.
 
 Pass capacity with nested work: `max_agents` caps concurrently unfinished Plex
 assignments, not cumulative launches. Returned/idle assignments no longer count
@@ -79,32 +72,26 @@ forever, and preserve implementation handles required for workflow fix resumptio
 
 ## Choose execution
 
-| `execution.mode` | Manager's intent | Completion |
+| `execution.mode` | Purpose | Completion |
 |---|---|---|
 | `normal` | Implement a ready, bounded assignment | Criteria verified |
 | `plan` | Resolve missing decisions before implementation | Accepted decisions and an actionable plan; no application edits |
 | `goal` | Iterate implementation, checks and corrections toward a measurable result | Criteria verified or an evidenced stopping condition |
 
-- PM/PO includes `execution.reason`; in interaction `auto`, select without asking
+- Root includes `execution.reason`; in interaction `auto`, select without asking
   another mode question. User choices and host authority still take precedence.
 - `normal` and `goal` require `readiness: ready`. `plan` may resolve
   `needs-specialist`; `blocked` assignments cannot launch. A plan assignment must
   have its own usable inputs even if the overall task awaits its result.
 - Planning may precede a goal assignment. Reuse accepted decisions; do not add
   another planning cycle merely because the execution approach changes.
-- Probe actual tool availability and permission for the owning session. Use
-  native Plan/Goal only when supported and authorized. Do not switch the user's
-  chat mode, replace an active goal, or infer Goal authority from a task label.
-  When available, create Goal in the assigned executor's thread with its outcome,
-  criteria and boundaries. Do not turn it into a project-wide goal.
-- Without native support or authorization, keep the same assignment: return a
-  normal plan or iterate toward its criteria using available tools. Report the
-  actual approach. Do not claim native mode or automatic continuation after the
-  host ends the turn. Client/provider restrictions and tool availability still apply. No custom runner/daemon.
+- Host restrictions override the assignment. In native Plan or a plan-only request, use read-only investigation and return a plan. Use `plan` with empty Writable paths. No writes, Build, deployment or implementation through children. Resume from the accepted plan only when execution is permitted.
+- An active native Goal stays in its owning thread. Root maps the parent objective to checks, delegates bounded steps and verifies the whole result before completion. Respect pause and stop. Never clone the goal into workers or restart a finished workflow.
+- `execution.mode` describes work only. Create a native goal only on explicit request with host support and permission. Never switch modes or replace a goal implicitly. Otherwise plan or iterate normally without claiming native activation or automatic continuation.
 - During goal work, compare each iteration to the criteria and retain evidence.
   Follow the coordinator's existing retry/no-progress limits. Missing authority,
   an unavailable required specialist or a real workflow gate blocks dependent work.
-- Scope/acceptance changes return to PM/PO; material technical conflicts outside
+- Scope/acceptance changes return to root; material technical conflicts outside
   the accepted design go to architect
   in BMad or PM in pnet. Root does not decide them; dev does not expand the goal.
 
@@ -121,13 +108,13 @@ forever, and preserve implementation handles required for workflow fix resumptio
   do not invent consensus or broadcast all history to every role.
 - Return each criterion with evidence, changed paths and unresolved gaps. A native
   goal completes only after its own criteria pass; required independent acceptance
-  still belongs to the owning review/QA or manager assignment.
+  still belongs to the assigned reviewer, QA or coordinator.
 
 ## Response contract
 
 For new Plex-owned assignments, root attaches `assignment` (the current task label)
 and a positive integer `revision`, starting at 1. Preserve them on continuation.
-PM/PO changes the revision when outcome, scope or acceptance changes; ordinary
+Root changes the revision when outcome, scope or acceptance changes; ordinary
 progress does not. Keep the current contract in the conversation or an authorized
 artifact area, not a new tracker. Reusing a handle does not reuse a previous task's
 identity. Legacy input contracts remain readable; attach identity before using the
@@ -137,7 +124,7 @@ Return Markdown using the [response template](../assets/response.md.template).
 All responses require `assignment`, `revision`, exact native `role`, `status` and
 `summary`. Preserve role-specific findings and BMad activation/step evidence in
 Notes or referenced artifacts; legacy JSON may retain additional fields.
-Intake and workflow-owned leaves retain their existing return formats; validate
+Workflow-owned leaves retain their existing return formats; validate
 the enclosing Plex-owned assignment only.
 For new or materially revised BMad requirements, cite the installed generation,
 semantic validation operation, project adapter used, findings and disposition.
@@ -168,7 +155,7 @@ bugs: its criteria require findings, not a positive verdict on the implementatio
 
 ### Parent outcome and terminal delivery
 
-`completed` closes only the assigned work. PM/PO frames the user's parent outcome
+`completed` closes only the assigned work. Root frames the user's parent outcome
 and retains its terminal owner and outcome-specific check in the existing handoff;
 the coordinator owns integration and closes that outcome only after the check has
 evidence. A completed prerequisite remains complete but does not prove parent
@@ -182,22 +169,22 @@ Root checks a returned object before accepting it or using it as a dependent inp
 python3 <plugin-root>/skills/plex/scripts/check_assignment.py --resolved <root>/.plex/resolved.toml --assignment <current-assignment.md>
 ```
 
-Pass the response on stdin; supply the current accepted contract via an authorized
-temporary file when it exists only in conversation. Prefer the Git-ignored `.plex/work/`
-when an authorized artifact file is needed and the host restricts access to system
-temporary directories. No persistent contract file is required. The checker is read-only.
+Pass the response on stdin. For an in-chat contract in Bash, use
+`--assignment <(printf '%s' "$assignment")` with the original Markdown in
+`$assignment`. Use an existing readable file or an in-memory pipe in read-only
+mode. Never create a temporary file in Plan. The checker is read-only.
 A valid structure does not prove evidence, scope containment, progress, delivery or
 acceptance. It does not intercept native dispatch. Inspect actual evidence and the
 host completion event before closing work; a progress message is never completion.
 
 ## Execution ownership
 
-- PM/PO defines the result, boundaries, required decisions and acceptance. Dev or
+- Root defines the result, boundaries, required decisions and acceptance. Dev or
   DevOps owns routine technical steps within that accepted assignment: command
   syntax, parser corrections, targeted checks and already authorized local setup.
 - Escalate a material change to scope, acceptance, write ownership, shared
   invariants or authority. A routine implementation choice needs no new intake,
-  manager approval or assignment revision. Preserve actual workflow gates.
+  additional approval or assignment revision. Preserve actual workflow gates.
 - A broken preferred tool is a dependency to diagnose, not automatically a new
   product task. Use a supported equivalent route within existing authority when
   it satisfies the same checks. Escalate if none exists; changing the tool itself
@@ -233,7 +220,7 @@ host completion event before closing work; a progress message is never completio
   uncertainty before expanding scope or repeatedly guessing. `attempted` records
   relevant observations/checks, not a required number
   of failed experiments. A confirmed contradiction can be escalated immediately.
-- Route `request.kind`: `context` to the input owner; `scope` to PM/PO; `technical`
+- Route `request.kind`: `context` to the input owner; `scope` to root for reconciliation with the request; `technical`
   to BMad architect or pnet PM; `permission` to its actual authority owner. Root
   routes decisions, not substitutes for the required specialist. A recommendation
   is not authorization; `auto` preserves real gates.

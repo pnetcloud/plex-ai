@@ -27,8 +27,7 @@ Codex 的 OpenAI、Claude Code 的 Anthropic、Antigravity 的 Google 设置。
 
 Claude Code 配置固定使用 Haiku 5.5、Sonnet 5.5 和 Opus 5.5。请使用 Claude Code 2.1.293 或更新版本，并确认有权访问这些 Anthropic 模型。如果提供商使用不同的模型 ID，请设置项目覆盖项或选择 inherit。
 
-各角色配方按团队和提供商分别明确配置；README 的配置表仅描述 `pnet`。例如，BMad 的 Codex 主对话建议与 `pnet` 相同：Pro 使用 Terra/medium，Pro+ 使用 Terra/high。
-在 Ultra，BMad 建议 Sol/medium，`pnet` 建议 Sol/low。BMad OpenAI Ultra+ 的 UX 仍为 Astra/medium。每个团队和提供商都单独配置
+各角色配方按团队和提供商分别明确配置；README 的配置表仅描述 `pnet`。两个团队均建议 Codex 主对话在 Basic 上使用 Luna/high，在 Plus、Pro 和 Pro+ 上分别使用 Sol/low、Sol/medium 和 Sol/high。Ultra 和 Ultra+ 推荐协调器使用 Astra，并为 Dev 和 DevOps 配置 Astra。三者在 Ultra 上均使用 low，在 Ultra+ 上均使用 medium。每个团队和提供商都单独配置
 DevOps，不继承其他角色的设置。精确配方见 [pnet](../../../teams/pnet/profiles/) 和
 [BMad](../../../teams/bmad/profiles/) TOML profile；setup 会显示应用覆盖项后的有效设置。
 
@@ -69,7 +68,7 @@ persona/菜单模式，也不证明该技能可独立调用。现有 outcome/inp
 例如 analyst 使用 `skill = "bmad-deep-recon"`；PO 使用 `skill = "bmad-agent-po"`
 和 `operation = "SPEC"`。每个条目都需要结果说明。
 
-解析器验证目录并将其保存到 `.plex/resolved.toml`。PM 从准确快照中的完整映射
+解析器验证目录并将其保存到 `.plex/resolved.toml`。协调器 从准确快照中的完整映射
 选择最小充分路线；Root 按该选择传递明确意图和参数。子智能体验证已安装版本的分派规则，
 仅加载选定工作流。目录不会提前激活所有技能、安装 BMad 或代替批准。
 具体流程仍由已安装的 BMad 提供。修改团队目录后请刷新安装；现有快照不会自动更新。
@@ -99,8 +98,8 @@ Codex 使用官方插件 `bmad-core-tools` 和 `bmad-method`。Claude Code 和 A
 子智能体向协调者返回问题；协调者复用已知答案，在 balanced 中合并必要问题，并继续独立工作。
 auto 中未决事项只阻塞依赖它的工作。
 
-路线选择遵循当前有效模式：在 `interactive` 下，PM 可以提出差异明显的任务路线并给出建议，
-由 Root 向用户提问；在 `auto` 下，PM 自行选择，不提出可选的路线问题。`balanced` 保持上述规则。
+路线选择遵循当前有效模式：在 `interactive` 下，协调器 可以提出差异明显的任务路线并给出建议，
+在 `auto` 下，协调器 自行选择，不提出可选的路线问题。`balanced` 保持上述规则。
 已确定的路线不再重复询问。路线选择不等于批准 workflow 计划，也不会绕过真实检查点；
 在 `auto` 下，没有获授权的 headless 路径仍须报告为阻塞。
 

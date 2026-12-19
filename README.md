@@ -54,14 +54,9 @@ are preserved. BMad mode offers its selected dependencies and project initializa
 
 ## How it works
 
-**Your current chat remains the coordinator and keeps its model.** Before routing or
-executing unrelated work, the coordinator gets a short `plex-pm` assessment. It may
-record deferred requests in [per-session state](skills/plex/references/coordinator-state.md)
-first; related followups update existing work. The coordinator collects required
-specialist decisions, assigns implementation and verifies the result. Covered steps
-reuse the assessment.
+**Your current chat coordinates the work and keeps its model.** It sends clear tasks directly to the right specialist, asks PM for unresolved requirements or formal planning, and checks the result. Related followups reuse [session state](skills/plex/references/coordinator-state.md).
 
-![The coordinator updates session state, defers unrelated requests, obtains PM assessment before routing, then verifies scoped specialist work.](docs/assets/readme/workflow.svg)
+![The coordinator updates session state, defers unrelated requests, chooses a route, then verifies scoped specialist work.](docs/assets/readme/workflow.svg)
 
 The diagram illustrates the workflow, not a separate application interface. A team is a toolbox,
 not a pipeline that must run every role. Plex works within your client's permissions.
@@ -103,7 +98,7 @@ recommendation without switching the running chat's model.
 ### Agent orchestration modes
 
 Plex is an **AI agent orchestrator** inside your coding client. Your chat acts as the
-**coordinator**: PM frames the task, specialist subagents contribute decisions,
+**coordinator**: it frames the task, specialist subagents contribute decisions,
 and developers implement work for review. Model profiles assign Luna, Sol and Astra
 or Haiku, Sonnet and Opus to those roles; the coordinator retains your chat model.
 
@@ -119,13 +114,13 @@ Choose three independent settings: **team** (`pnet` or BMad workflows),
 ### Models by profile
 
 These are **Plex configuration profiles**, independent of provider subscription plans.
-For **multi-agent orchestration in OpenAI Codex**, **GPT-6.1 Terra** (`gpt-6.1-terra`) is the recommended **coordinator model** in both `pnet` and BMad: **Pro — medium**, **Pro+ — high** reasoning. Select it in the main chat; Plex does not switch the running chat model.
+For **multi-agent orchestration in OpenAI Codex**, both teams recommend **GPT-6.2 Sol** for the coordinator on Plus (low), Pro (medium) and Pro+ (high). On Ultra (low) and Ultra+ (medium), both teams recommend **GPT-6.3 Astra** for the coordinator and assign it to Dev and DevOps. Select the main-chat model yourself. Plex configures only the subagents.
 
 Each cell shows **development → code review** in the bundled `pnet` team.
 
 | Client / model provider | Basic | Plus | Pro | Pro+ | Ultra | Ultra+ |
 |---|---|---|---|---|---|---|
-| OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Sol → Astra | Sol → Astra |
+| OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Astra → Astra | Astra → Astra |
 | Claude Code / Anthropic | Haiku → Haiku | Haiku → Sonnet | Haiku → Sonnet | Sonnet → Sonnet | Sonnet → Opus | Sonnet → Opus |
 | Antigravity / Google Gemini | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
 | Antigravity / Anthropic | Sonnet low → Sonnet low | Sonnet low → Sonnet medium | Sonnet low → Sonnet high | Sonnet medium → Sonnet high | Sonnet medium → Opus medium | Sonnet high → Opus high |
@@ -135,8 +130,6 @@ For Google Antigravity, select the recommended main-chat model so Dev inherits i
 - **Basic:** one base model across `pnet` roles. **Plus:** separate implementation and review models where configured.
 - **Pro:** Terra development in Codex; more reasoning for selected roles in other clients. **Pro+:** Sol/Sonnet development and review. **Ultra:** Astra/Opus specialists join. **Ultra+:** higher reasoning effort.
 - **BMad:** uses team- and provider-specific role recipes; the table above is for `pnet`.
-  BMad recommends Sol/medium on Ultra (`pnet` uses Sol/low). BMad OpenAI Ultra+ UX remains Astra/medium,
-  and DevOps has its own provider settings.
 - **Inherit:** use client/session defaults. In the Gemini profiles, `inherit` is not a pinned Gemini Pro model.
 
 Configured IDs: Luna = `gpt-6-luna`, Terra = `gpt-6.1-terra`, Sol (GPT-6.2 Sol) = `gpt-6.2-sol`, Astra (GPT-6.3 Astra) = `gpt-6.3-astra`.

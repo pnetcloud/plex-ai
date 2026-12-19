@@ -188,8 +188,8 @@ class CoordinatorStateTests(unittest.TestCase):
         )
         checks = (
             "A related followup amends its existing outcome and assignment.",
-            "Record an unrelated request in `queued` without launching PM intake or workers.",
-            "Before choosing its route or executing it, obtain PM intake",
+            "Record an unrelated request in `queued` without dispatch.",
+            "When it becomes active, root chooses the route",
             "Follow explicit user priorities and supersession decisions.",
             "Compact at substantive transitions and before context compaction.",
             "hand off its result reference to the canonical",
@@ -199,7 +199,7 @@ class CoordinatorStateTests(unittest.TestCase):
             with self.subTest(statement=statement):
                 self.assertIn(statement, reference)
 
-    def test_pm_task_classification_uses_one_shared_routing_contract(self):
+    def test_root_task_classification_uses_one_shared_routing_contract(self):
         reference = " ".join(
             (ROOT / "skills/plex/references/task-flows.md").read_text().split()
         )
@@ -209,13 +209,10 @@ class CoordinatorStateTests(unittest.TestCase):
         self.assertIn("change stays within a known component/boundary", reference)
         self.assertIn("changes a shared interface, data owner or invariant", reference)
         self.assertIn("affected architecture is missing/contradictory", reference)
-        self.assertIn("PM includes the class and required role order", reference)
-        for role in ("pnet", "bmad"):
-            prompt = (ROOT / "teams" / role / "agents/pm.md").read_text()
-            with self.subTest(role=role):
-                self.assertIn("Return task class", prompt)
-                self.assertIn("skills/plex/references/task-flows.md", prompt)
-                self.assertNotIn("Route only new or materially unresolved shared invariants", prompt)
+        self.assertIn("Root selects the class and required role order", reference)
+        self.assertIn("Dispatch ready work directly", reference)
+        self.assertNotIn("coordinator → PM intake", reference)
+        self.assertIn("A technical plan alone needs no PO gate", reference)
 
     def test_structure_primary_and_item_ids_are_checked(self):
         for value in (None, [], "state", 1):
@@ -329,7 +326,7 @@ class CoordinatorStateTests(unittest.TestCase):
     def test_compacted_state_keeps_canonical_refs_and_paused_resume(self):
         original = state()
         original["active"].extend((outcome("active-2"), outcome("active-3")))
-        original["queued"] = [outcome("queued-1", next_action="Get PM intake before routing")]
+        original["queued"] = [outcome("queued-1", next_action="Check readiness before routing")]
         original["paused"] = [outcome("paused-1", resume_condition="resume after the data repair",
                                        reference="https://tracker.example/paused-1")]
         original["decisions"] = [
