@@ -94,8 +94,7 @@ planning and implementation to the owning roles. The skill's
 Use the shared [task-routing rules](../skills/plex/references/task-flows.md) to decide when Architect or UX is needed; they are conditional specialists, not default stages.
 
 For an unexplained failure, stop diagnosis once the failing path and cause support
-a safe repair. Unknown production identity/effects gate ACK, replay or mutation,
-not an isolated fix that fails closed.
+a safe repair. Verify the target, prior effects and authority before changing live data.
 
 The coordinator checks the selected team's roles and BMad `workflows` in the verified snapshot.
 Choose the smallest route that resolves open decisions. Name the entry, operation if applicable,
@@ -159,14 +158,15 @@ another complete workflow. Report actual nested routing and unavailable capabili
 - Validate new or materially revised executable BMad requirements before implementing them. A routine technical plan that preserves accepted requirements needs no new validation.
   Use the installed operation (PO `VALIDATE` when supported) and project adapter. Record versions, source and companion revisions, human decisions, scenarios, dependencies, final checks, findings and disposition. Reuse the result only for unchanged inputs.
   If Build introduces new requirements, pause only the affected implementation. Validate that exact input and resume the same Dev once material gaps are resolved. Diagnosis and planning can continue.
-- Before accepting implementation, require independent code review of the exact candidate and requirements unless the human explicitly overrides. A completed applicable Build-internal independent review counts once; absent or unproven review goes to the standalone reviewer. Record exact revisions, reviewer independence, findings and disposition; reuse evidence only when candidate and requirements are unchanged, and review material changes. A later explicit human override remains authoritative. Do not add a second full review after a completed applicable internal review.
+- Use focused checks for low-risk, reversible changes. Require independent review for new behavior, shared contracts, security, data, deployment or uncertain impact. Honor explicit requests and mandatory gates. Reuse verified independent BMad review for the same changes and requirements. Review only gaps or material changes.
 
 ## Assignments, planning and goals
 
 Every Plex assignment, including PM, opens with Markdown `Outcome` then `Acceptance`.
+Give each task a short title. Inputs require an absolute `Plex package:` path. BMad also requires `Workflow: <skill> [operation]` or `Workflow: none`. Use `--read-only` for Plan without writes.
 Give one to five observable criteria with checks. Follow with exact inputs, ownership, exclusions,
 dependencies, readiness and execution choice. Keep the issue, spec or story authoritative.
-The [contract validator](../skills/plex/references/assignments.md) checks structure only.
+The [contract validator](../skills/plex/references/assignments.md) checks structure and declared routing.
 Workflow-owned leaves keep their own format. Preserve all checks in the canonical requirements.
 
 The coordinator chooses `normal`, `plan` or `goal` within the user's instructions.

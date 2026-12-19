@@ -34,6 +34,7 @@ Englisch ist die gepflegte Quelle; Übersetzungen spiegeln die Dateinamen.
 
 | Version | Änderungen |
 |---|---|
+| [v0.23.1](releases/v0.23.1.md) | Risikobasierte Reviews |
 | [v0.23.0](releases/v0.23.0.md) | Der Koordinator wählt den Ablauf |
 | [v0.22.0](releases/v0.22.0.md) | Automatische Plugin-Migration |
 | [v0.21.1](releases/v0.21.1.md) | PM-Einschätzung und Prüfung wiederverwenden |

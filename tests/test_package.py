@@ -157,8 +157,7 @@ class PackageTests(unittest.TestCase):
             bmad_dev = developer_instructions(bmad, "dev")
             self.assertIn("exact input bundle", bmad_dev.lower())
             self.assertIn("configured review mode is not proof", bmad_dev.lower())
-            self.assertIn("absent or unproven", bmad_dev.lower())
-            self.assertIn("human override", bmad_dev.lower())
+            self.assertIn("report gaps to root without starting another review", bmad_dev.lower())
             self.assertIn("installed equivalent", bmad_dev.lower())
             self.assertIn("same dev at a safe boundary", bmad_dev.lower())
             task_flow_text = (package / task_flows).read_text().lower()
@@ -174,10 +173,13 @@ class PackageTests(unittest.TestCase):
             for rule in ("dispatch ready work directly", "do not submit built/done",
                          "request `no-code` review", "read-only diagnosis"):
                 self.assertIn(rule, task_flow_text)
-            for rule in ("exact candidate and requirements to the standalone `reviewer`",
-                         "both candidate and requirements are unchanged", "review material changes",
-                         "later explicit human override remains authoritative", "count completed independent build review once"):
-                self.assertIn(rule, assignment_text)
+            review = assignment_text.split("### implementation acceptance", 1)[1].split("### ", 1)[0]
+            for rule in ("mandatory project/workflow gates", "without a separate reviewer",
+                         "require independent review for new behavior", "risk outweighs diff size",
+                         "count completed independent build review once", "if covered, do not redispatch",
+                         "only uncovered risk or material changes", "rerun affected checks"):
+                self.assertIn(rule, review)
+            self.assertNotIn("require independent code review unless", assignment_text)
             self.assertIn("including `auto`, reassess only changed scope", task_flow_text)
             self.assertIn("keep diagnosis, tool changes, fixes and verification with the current executor", task_flow_text)
             interaction = (package / "skills/plex/references/interaction.md").read_text().lower()
@@ -186,7 +188,6 @@ class PackageTests(unittest.TestCase):
             self.assertIn("project adapter used", assignment_text)
             self.assertIn("load-bearing companions", assignment_text)
             bmad_coordinator = (package / "teams/bmad/coordinator.md").read_text().lower()
-            self.assertIn("independent review", bmad_coordinator)
             pnet_instructions = developer_instructions(
                 packaged_config.resolve({"team": "pnet"}), "dev")
             self.assertNotIn("For a direct standalone workflow assignment", pnet_instructions)

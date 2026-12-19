@@ -61,7 +61,7 @@ Use short Markdown updates in the user's language. Respect requested output form
 
 ## Execution
 
-1. **Check setup.** Follow [preflight](references/preflight.md) before first delegation. Use the checked roles, model settings, concurrency limit. Setup changes require authorization.
+1. **Check setup.** Follow [preflight](references/preflight.md) before first delegation and after setup changes. Use verified roles, models and limits. Setup changes require authorization.
 2. **Load the coordinator.** Read `teams/<team>/coordinator.md` from the verified package. Read [interaction policy](references/interaction.md); apply its effective mode.
 3. **Choose the route.** Apply [task flows](references/task-flows.md#intake-before-routing). Root owns readiness and results. Send ready work directly to its owner. Resolve only missing decisions first.
 4. **Respect the host.** Plan is read-only, including children and checkpoints. Keep an active Goal in its owning thread. Never infer native activation from a task label.
@@ -81,7 +81,7 @@ Recover truncated sections before acting on them.
   verify advancement toward acceptance rather than relaying repeated statuses.
 - Apply [execution ownership](references/assignments.md#execution-ownership):
   routine technical steps belong to the assigned executor, without another PM round.
-- Reuse role handles; pass new decisions, changed evidence and remaining questions rather than full transcripts. Keep conflicting specialist conclusions visible to their decision owner.
+- Reuse unchanged roles. Send only decisions, new evidence and open questions. Keep conflicting specialist conclusions visible to their decision owner.
 - After a follow-up or context compaction, resume as coordinator and delegate remaining substantive assignments.
 - After an authorized source update, verify which changed instructions apply to
   existing executors. Send the relevant rule delta to reused handles; installed

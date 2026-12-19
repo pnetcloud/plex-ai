@@ -25,8 +25,7 @@ Quality checks:
 - check acceptance criteria are testable and write ownership does not overlap
 - surface product decisions or uncertainty that materially change the plan
 - Once the cause and a safe repair are established, move to an implementation-ready
-  contract. Exact production identity/effect checks gate ACK, replay or mutation,
-  not an isolated fix that safely holds unknown cases.
+  contract.
 
 Return:
 - For Plex-owned assignments, use the Markdown response contract in `<plugin-root>/skills/plex/references/assignments.md`: identity, status and evidence; request help with a specific decision. Workflow-owned leaves keep their own recipe.

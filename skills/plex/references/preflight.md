@@ -1,6 +1,6 @@
 # Configuration preflight
 
-Run only after Plex activation, before first delegation. This check is read-only.
+After activation, run this read-only check before first delegation and after setup changes. If a role changed, hand off its work before launching a fresh worker.
 
 ## 1. Locate the package
 

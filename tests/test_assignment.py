@@ -20,7 +20,7 @@ TEMPLATE = ROOT / "skills/plex/assets/assignment.md.template"
 
 class AssignmentTests(unittest.TestCase):
     def setUp(self):
-        self.assignment = MODULE.read_contract(TEMPLATE.read_text())
+        self.assignment = MODULE.read_contract(TEMPLATE.read_text().replace("<plugin-root>", str(ROOT)))
         self.snapshot = {"roles": ["pm", "dev", "reviewer"]}
 
     def test_cli_reads_legacy_json_and_redirects_after_toml_migration(self):
@@ -35,6 +35,42 @@ class AssignmentTests(unittest.TestCase):
                                         input=json.dumps(self.assignment), capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(json.loads(result.stdout)["status"], "valid")
+
+    def test_dispatch_checks_real_team_workflows(self):
+        import tomllib
+        team = tomllib.loads((ROOT / "teams/bmad/team.toml").read_text())
+        for role, route, valid in (
+            ("dev", "bmad-build-auto", True), ("dev", "bmad-agent-po VALIDATE", False),
+            ("po", "bmad-agent-po VALIDATE", True), ("po", "bmad-agent-po", False),
+            ("po", "bmad-agent-po UNKNOWN", False), ("reviewer", "bmad-code-review", True),
+            ("reviewer", "none", False), ("pm", "none", True), ("devops", "bmad-build", False),
+        ):
+            with self.subTest(role=role, route=route):
+                task = copy.deepcopy(self.assignment)
+                task["role"] = "plex-" + role
+                task["inputs"] = [f"Plex package: {ROOT}", "Workflow: " + route]
+                self.assertEqual(not MODULE.validate_dispatch(task, team), valid)
+        for items in ([], ["Workflow: none"], ["Plex package: relative", "Workflow: none"],
+                      [f"Plex package: {ROOT}"], self.assignment["inputs"] + ["Workflow: none"]):
+            self.assertTrue(MODULE.validate_dispatch(dict(self.assignment, inputs=items), team))
+
+    def test_read_only_dispatch_and_legacy_response(self):
+        import tomllib
+        team = tomllib.loads((ROOT / "teams/bmad/team.toml").read_text())
+        task = self.assignment
+        task["execution"]["mode"] = "plan"
+        self.assertFalse(MODULE.validate_dispatch(task, team))
+        self.assertTrue(MODULE.validate_dispatch(task, team, read_only=True))
+        task["scope"]["write"] = []
+        self.assertFalse(MODULE.validate_dispatch(task, team, read_only=True))
+        task["inputs"][1] = "Workflow: bmad-build"
+        self.assertTrue(MODULE.validate_dispatch(task, team, read_only=True))
+        task["inputs"][1] = "Workflow: none"
+        task["execution"]["mode"] = "goal"
+        self.assertTrue(MODULE.validate_dispatch(task, team, read_only=True))
+        legacy = TEMPLATE.read_text().replace(" — Short task title", "").replace("- Workflow: none", "")
+        response = MODULE.read_contract((TEMPLATE.parent / "response.md.template").read_text())
+        self.assertFalse(MODULE.validate_response(response, MODULE.read_contract(legacy), team))
 
     def test_supported_modes_and_criterion_counts(self):
         for mode in ("normal", "plan", "goal"):
@@ -124,7 +160,7 @@ class AssignmentTests(unittest.TestCase):
 
 class ResponseTests(unittest.TestCase):
     def setUp(self):
-        self.assignment = MODULE.read_contract(TEMPLATE.read_text())
+        self.assignment = MODULE.read_contract(TEMPLATE.read_text().replace("<plugin-root>", str(ROOT)))
         self.response = MODULE.read_contract((ROOT / "skills/plex/assets/response.md.template").read_text())
         self.snapshot = {"roles": ["pm", "po", "dev", "architect", "ux", "reviewer", "qa"]}
 
@@ -233,7 +269,7 @@ class ResponseTests(unittest.TestCase):
 
 class MarkdownTests(unittest.TestCase):
     def setUp(self):
-        self.assignment_text = TEMPLATE.read_text()
+        self.assignment_text = TEMPLATE.read_text().replace("<plugin-root>", str(ROOT))
         self.response_text = (ROOT / "skills/plex/assets/response.md.template").read_text()
         self.snapshot = {"roles": ["pm", "dev", "reviewer"]}
         self.assignment = MODULE.read_contract(self.assignment_text)
@@ -283,7 +319,7 @@ class MarkdownTests(unittest.TestCase):
                     "Исправить результат.\n\n```text\n## Literal heading\n```\n\nKeep **details**.")
         text = text.replace("- **check:** Command or observation proving it",
                             "- **check:** Run check\n  and inspect its output")
-        for item in ("Plex package: <plugin-root> (absolute path verified by preflight)", "Relevant source and accepted plan references", "Assigned application and test paths",
+        for item in (f"Plex package: {ROOT}", "Workflow: none", "Relevant source and accepted plan references", "Assigned application and test paths",
                      "Paths and pre-existing changes to preserve", "Accepted specialist decisions required before this assignment"):
             text = text.replace("- " + item, "")
         data = MODULE.read_contract(text)

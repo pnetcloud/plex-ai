@@ -4,6 +4,12 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.23.1] — 2026-12-19
+
+- Skip separate review for verified low-risk edits. Reuse independent BMad review and request only missing coverage or review of material changes.
+- Clarify when to involve an architect and refresh role settings after setup changes.
+- Add assignment titles and validate package paths, BMad workflow ownership and read-only handoffs.
+
 ## [0.23.0] — 2026-12-19
 
 - Let the coordinator route ready work directly and request PM input only where needed.

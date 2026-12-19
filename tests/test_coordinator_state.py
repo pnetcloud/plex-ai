@@ -205,10 +205,10 @@ class CoordinatorStateTests(unittest.TestCase):
         )
         for task_class in ("`execution-ready`", "`product-ux`", "`architecture`", "`diagnosis`"):
             self.assertIn(task_class, reference)
-        self.assertIn("a new/changed capability spans subsystem/service/data-store boundaries", reference)
+        self.assertIn("unresolved decision about boundaries", reference)
         self.assertIn("change stays within a known component/boundary", reference)
-        self.assertIn("changes a shared interface, data owner or invariant", reference)
-        self.assertIn("affected architecture is missing/contradictory", reference)
+        self.assertIn("shared interfaces, data ownership or invariants", reference)
+        self.assertIn("Missing documentation alone is insufficient", reference)
         self.assertIn("Root selects the class and required role order", reference)
         self.assertIn("Dispatch ready work directly", reference)
         self.assertNotIn("coordinator → PM intake", reference)

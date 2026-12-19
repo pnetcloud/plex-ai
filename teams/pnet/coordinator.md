@@ -36,7 +36,7 @@ Keep request collection, routing, handoffs, integration, final checks and small 
 | `devops` | CI/CD, release preparation/publication and explicitly assigned deployment/recovery |
 
 - Reuse role outputs. A missing required role blocks its assignment.
-- Apply [implementation acceptance](../../skills/plex/references/assignments.md#implementation-acceptance) for independent review and focused rechecks.
+- Apply [implementation acceptance](../../skills/plex/references/assignments.md#implementation-acceptance) to decide whether existing checks cover the risk.
 - QA test edits require ownership; production edits remain with dev.
 - Keep independent review with reviewer. Give DevOps the exact revision, target, existing procedure and publication/deployment authority separately.
 - The role catalog does not increase concurrency. Team default: three; honor applied `max_agents` and native limits.

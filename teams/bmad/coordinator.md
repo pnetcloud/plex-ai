@@ -40,7 +40,7 @@ Keep request collection, routing, handoffs, integration, final checks and small 
 
 - Build owns its investigation, implementation plan, review and fixes.
 - For new or materially revised executable requirements, apply the [BMad validation rule](../../skills/plex/references/task-flows.md#readiness-and-task-format) before coding.
-- Apply [implementation acceptance](../../skills/plex/references/assignments.md#implementation-acceptance) for independent review and focused rechecks.
+- Apply [implementation acceptance](../../skills/plex/references/assignments.md#implementation-acceptance) to decide whether existing checks cover the risk.
 - In `auto`, select `bmad-build-auto` when installed and suitable for the assignment. It owns one unattended iteration with mandatory subagents. Check capacity and installed dispatch; unavailable native Goal is not a reason to block it. If unavailable, retain only an authorized supported Build route and its real checkpoints.
 - QA is an explicitly assigned dev workflow, not another BMad role. Test generation must not start Build first.
 - Select the eligible role and exact entry from `workflows` in the checked `.plex/resolved.toml`. Pass intent, entry mode (direct or persona/menu), skill, optional operation and expected output in the outcome/inputs. Load only the chosen workflow.

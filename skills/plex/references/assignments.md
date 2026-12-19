@@ -4,46 +4,18 @@ Root owns the assignment, route and acceptance. Specialists own their domain dec
 
 ## Prepare and check
 
-1. Send the [Markdown contract](../assets/assignment.md.template) as the first message to every Plex worker, including PM. Start Outcome with one concrete deliverable and why it matters. Put observable acceptance immediately below it. Keep background in Inputs.
-2. Use the existing issue/spec/story reference, or the current request for a task
-   without one. No new tracker or mandatory assignment file. Pass Markdown directly;
-   store it only in an already authorized artifact area when useful for continuation.
-   Pass the verified absolute package path in Inputs; keep contextual headers inside
-   the contract rather than prepending text before `# Plex assignment`.
-3. Include the assigned bounded result, its relation to the parent outcome, inputs,
-   write/exclusion paths, accepted dependencies and acceptance. When a user's outcome
-   spans steps, preserve its terminal owner/check in the existing outcome/acceptance;
-   include a representative real input when needed to make that check concrete.
-   Dependencies list accepted decisions, not work still pending. Preserve the
-   baseline and unrelated hunks from the coordinator's workspace handoff.
-4. Normally use three criteria, at most five; one is enough for a simple task.
-   Each criterion needs an observable result and a concrete verification method.
-   This caps the handoff summary, not upstream requirements: reference the
-   canonical spec's detailed criteria and retain every required workflow check.
-5. Root checks the contract before native dispatch, using this package's script
-   and the snapshot already verified by preflight:
+1. Send the [Markdown contract](../assets/assignment.md.template) first to each Plex worker, including PM. Give it a specific title, one outcome and 1–5 observable checks (usually three). Keep the parent delivery check and owner visible.
+2. Reference the canonical issue, spec, story or request. Preserve detailed requirements, baseline, unrelated edits and authority. List only settled dependencies. No extra tracker.
+3. In Inputs give the absolute `Plex package:` path. For BMad use one `Workflow: bmad-build`, `Workflow: bmad-agent-po VALIDATE` or other exact catalog entry. Use `Workflow: none` for consultations and non-workflow tasks.
+4. Validate Markdown on stdin before dispatch. Add `--read-only` for host Plan or a read-only request. Correct errors before launch.
 
    ```sh
    python3 <plugin-root>/skills/plex/scripts/check_assignment.py --resolved <root>/.plex/resolved.toml
    ```
 
-   Supply the contract as Markdown on stdin. Exit 0 and `status: valid` mean the
-   structure passed; exit 1 reports errors. Correct the contract before launch. This check grants no authority, checks no filesystem containment and
-   does not prove semantic readiness or native role availability.
+Validation checks structure and declared routing only. Verify permissions, paths, readiness and live availability separately. Workflow-owned leaves use their installed recipe. Local coordination needs no contract.
 
-Preserve the coordinator's interaction, authority, workspace and workflow handoff.
-The Markdown is its compact task core, not a replacement for those boundaries.
-Workflow-owned leaves keep their installed recipe, not an extra Plex contract gate.
-Use the existing outcome/input to identify a direct workflow or persona/menu entry;
-do not add an assignment field for route selection.
-Root's integration, final checks and authorized mechanical actions need no worker contract.
-
-Pass capacity with nested work: `max_agents` caps concurrently unfinished Plex
-assignments, not cumulative launches. Returned/idle assignments no longer count
-as in flight. Native live-thread slots may still include idle handles; check
-those limits separately. Report current active work and the planned batch before
-claiming a capacity blocker. Reuse handles without reserving a Plex assignment slot
-forever, and preserve implementation handles required for workflow fix resumption.
+For nested work, pass `max_agents`, unfinished assignments and planned batch. Check native capacity separately. Idle handles may occupy native slots but do not count as active Plex work. Preserve handles needed for fixes.
 
 ## Markdown format
 
@@ -148,9 +120,11 @@ bugs: its criteria require findings, not a positive verdict on the implementatio
 
 ### Implementation acceptance
 
-- Require independent code review unless explicitly waived by the human. Record candidate and requirements revisions, reviewer independence, findings and disposition. A later explicit human override remains authoritative.
-- Count completed independent Build review once. Reuse it while both candidate and requirements are unchanged. If proof is missing, check existing evidence first. Send the exact candidate and requirements to the standalone `reviewer` only for missing coverage.
-- After fixes, review material changes and rerun affected checks. Use one Plex correction pass with focused verification. Repeat full review only for material changes, uncovered risk or an explicit request. Preserve mandatory workflow cycles. Block unresolved findings that recur without new evidence.
+- Honor explicit review requests and mandatory project/workflow gates. A human waiver applies only to optional Plex review.
+- Low risk: docs, mechanical edits or isolated reversible fixes with focused checks and no shared impact. Verify locally without a separate reviewer.
+- Require independent review for new behavior, shared contracts, security, permissions, data integrity, migrations, deployment changes or uncertain impact. Risk outweighs diff size.
+- Count completed independent Build review once. Match candidate, requirements, coverage and findings. If covered, do not redispatch. Send only uncovered risk or material changes to `reviewer`.
+- Use one focused correction pass and rerun affected checks. Repeat full review only for broad impact or a requirement. Block recurring unresolved findings without new evidence.
 - Close when acceptance and terminal checks pass. Add QA only for uncovered behavior or an explicit requirement.
 
 ### Parent outcome and terminal delivery

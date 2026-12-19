@@ -83,9 +83,7 @@ Umsetzung gehören den zuständigen Rollen. Der Skill definiert folgende
 Die gemeinsamen [Regeln zur Aufgabenroute](../../../skills/plex/references/task-flows.md) bestimmen, wann Architect oder UX nötig ist; beide Rollen sind bedarfsabhängig und keine Standardschritte.
 
 Bei einem ungeklärten Fehler endet die Diagnose, sobald Fehlerpfad und Ursache eine
-sichere Korrektur ermöglichen. Unbekannte Produktionsidentität oder mögliche Effekte
-blockieren ACK, Replay oder Änderungen, nicht aber einen isolierten Fix, der
-unbekannte Fälle sicher anhält.
+sichere Korrektur ermöglichen. Vor Änderungen an Live-Daten Ziel, bisherige Auswirkungen und Berechtigung prüfen.
 
 Der Koordinator prüft Rollen und BMad-`workflows` im bestätigten Snapshot und wählt den kürzesten passenden Weg.
 Er nennt Einstieg, gegebenenfalls Operation, genaue Eingaben und erwartetes Ergebnis.
@@ -149,14 +147,15 @@ Tatsächliches Routing und nicht verfügbare Fähigkeiten melden.
 - Neue oder wesentlich geänderte ausführbare BMad-Anforderungen vor der Umsetzung semantisch prüfen. Ein technischer Plan mit unveränderten Anforderungen erfordert keine erneute Prüfung.
   Installierte Operation (PO `VALIDATE`, falls unterstützt) und Projektadapter verwenden. Versionen, Quellen und Begleitdokumente, Nutzerentscheidungen, Szenarien, Abhängigkeiten, Abnahmekriterien, Befunde und Entscheidungen festhalten. Belege nur bei unveränderten Eingaben wiederverwenden.
   Erzeugt Build neue Anforderungen, pausiert nur die betroffene Umsetzung. Nach Prüfung genau dieser Eingaben und Klärung wesentlicher Lücken setzt derselbe Dev fort. Diagnose und Planung dürfen weiterlaufen.
-- Vor der Implementierungsannahme ist ein unabhängiges Code-Review des exakten Kandidaten und der Anforderungen erforderlich, sofern der Mensch dies nicht ausdrücklich übersteuert. Ein abgeschlossenes, anwendbares unabhängiges Build-internes Review zählt einmal; fehlt der Nachweis oder ist er unklar, geht der exakte Kandidat an den separaten Reviewer. Revisionen, Unabhängigkeit, Befunde und Status dokumentieren; Belege nur bei unverändertem Kandidaten und unveränderten Anforderungen wiederverwenden und wesentliche Änderungen erneut prüfen. Eine spätere ausdrückliche menschliche Übersteuerung bleibt maßgeblich. Nach einem anwendbaren abgeschlossenen internen Review kein zweites vollständiges Review hinzufügen.
+- Bei kleinen, reversiblen Änderungen mit geringem Risiko genügen gezielte Tests. Neues Verhalten, Schnittstellen, Sicherheit, Daten, Deployment oder unklare Auswirkungen erfordern ein unabhängiges Review. Explizite Anfragen und Pflichtprüfungen bleiben gültig. Ein belegtes unabhängiges BMad-Review derselben Änderungen und Anforderungen zählt einmal. Nur Lücken oder wesentliche Änderungen erneut prüfen.
 
 ## Aufträge, Planung und Ziele
 
 Jeder Plex-Auftrag, auch an PM, beginnt in Markdown mit `Outcome` und dann `Acceptance`.
+Kurzen Titel und absoluten Pfad unter `Plex package:` angeben. BMad benötigt zusätzlich `Workflow: <skill> [operation]` oder `Workflow: none`. Für schreibgeschützte Planung `--read-only` verwenden.
 Ein bis fünf beobachtbare Kriterien mit Prüfungen angeben, danach Eingaben, Zuständigkeit,
 Ausschlüsse, Abhängigkeiten, Umsetzungsreife und Vorgehen. Issue, Spec oder Story bleiben maßgeblich.
-Der [Validator](../../../skills/plex/references/assignments.md) prüft nur die Struktur.
+Der [Validator](../../../skills/plex/references/assignments.md) prüft Struktur und Workflow-Zuordnung.
 Interne Workflow-Schritte behalten ihr Format. Alle vorgeschriebenen Prüfungen bleiben erhalten.
 
 Der Koordinator wählt gemäß Nutzerauftrag `normal`, `plan` oder `goal`.

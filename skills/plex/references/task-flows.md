@@ -25,9 +25,9 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
   | Class | Route |
   |---|---|
-  | `execution-ready` — change stays within a known component/boundary; outcome, acceptance and implementation path are clear | Dev Build; no extra specialist |
+  | `execution-ready` — change stays within a known component/boundary; outcome, acceptance and implementation path are clear | Dev directly, Build when applicable |
   | `product-ux` — product scope, acceptance or user experience is unresolved | PM/PO; UX only for user journeys, interaction states or design decisions |
-  | `architecture` — a new/changed capability spans subsystem/service/data-store boundaries, changes a shared interface, data owner or invariant, or affected architecture is missing/contradictory | Architect before dev in BMad; PM owns the technical plan in pnet |
+  | `architecture` — unresolved decision about boundaries, shared interfaces, data ownership or invariants | BMad architect or pnet PM. Reuse established patterns. Missing documentation alone is insufficient. |
   | `diagnosis` — failure cause is unknown | Dev investigates; pnet explorer maps unfamiliar code. Route a design decision only if diagnosis shows one is needed |
 
 - Root selects the class and required role order. Reuse accepted decisions and the selected team's installed workflow catalog.
@@ -69,7 +69,7 @@ These routes assign work; BMad retains its procedures and checkpoints.
 
 - Root selects unresolved rows; required specialists return their decisions before flow 1 can start.
 - PM owns product requirements; PO turns agreed requirements into executable specifications/tasks.
-- Resolve architectural questions with architect before dev; do not leave them to a cheaper implementation worker.
+- Resolve required design decisions before implementation.
 - Pass outputs by reference. Start dev when scope, acceptance and necessary technical decisions are ready.
 - Select workflows from the checked catalog; preserve project adapters.
 - Missing required role/skill: report a blocker. No silent persona substitution.
@@ -86,9 +86,7 @@ These routes assign work; BMad retains its procedures and checkpoints.
 - End diagnosis when the failing path and cause support a safe repair. Record
   unresolved facts as fail-closed behavior or acceptance checks; investigate further
   only when a specific answer could change the fix, scope or safety.
-- Separate code repair from recovery of the held production item. Unknown identity
-  or possible prior effects block ACK, replay or mutation, but do not block an
-  isolated fix that safely holds unknown cases.
+- Separate isolated fixes from live recovery. Verify target, prior effects and authority before changing live data.
 - Use the repository's established test route. If a runner stops before tests,
   correct the evidenced environment failure within the assignment and applicable
   retry rules, or mark that check blocked; do not create repeated pre-test gates.

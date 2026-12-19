@@ -1,4 +1,4 @@
-# Plex assignment
+# Plex assignment — Short task title
 
 - **assignment:** plex_dev_task
 - **revision:** 1
@@ -27,7 +27,8 @@ Existing issue/spec/story reference, or current user request
 
 ## Inputs
 
-- Plex package: <plugin-root> (absolute path verified by preflight)
+- Plex package: <plugin-root>
+- Workflow: none
 - Relevant source and accepted plan references
 
 ## Writable paths

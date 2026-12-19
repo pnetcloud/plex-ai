@@ -11,7 +11,7 @@ import argparse
 import json
 import re
 import tomllib
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sys
 
 
@@ -91,7 +91,7 @@ def read_contract(text):
     if not text.startswith("#"):
         return json.loads(text, object_pairs_hook=_unique_object)
     lines = text.splitlines()
-    if lines[0] not in ("# Plex assignment", "# Plex response"):
+    if lines[0] != "# Plex response" and not re.fullmatch(r"# Plex assignment(?: — \S.*)?", lines[0]):
         raise ValueError("expected '# Plex assignment' or '# Plex response'")
     response = lines[0] == "# Plex response"
     start = next((i for i, line in enumerate(lines[1:], 1) if line.startswith("## ")), len(lines))
@@ -184,12 +184,53 @@ def validate(assignment, snapshot):
     if mode not in ("normal", "plan", "goal"):
         errors.append("execution.mode must be normal, plan or goal")
     if not nonempty(execution.get("reason")):
-        errors.append("execution.reason must explain the manager's choice")
+        errors.append("execution.reason must explain the execution choice")
     readiness = assignment.get("readiness")
     if readiness not in ("ready", "needs-specialist", "blocked"):
         errors.append("readiness must be ready, needs-specialist or blocked")
     elif readiness == "blocked" or (mode != "plan" and readiness != "ready"):
         errors.append("only a plan assignment may resolve needs-specialist; blocked work cannot launch")
+    return errors
+
+
+def validate_dispatch(assignment, snapshot, *, read_only=False):
+    """Check new handoffs without applying current policy to historical responses."""
+    errors = validate(assignment, snapshot)
+    if errors:
+        return errors
+    if read_only and (assignment["execution"]["mode"] != "plan" or assignment["scope"]["write"]):
+        errors.append("read-only handoffs require plan mode and empty Writable paths")
+
+    def values(label):
+        return [item.partition(":")[2].strip() for item in assignment["inputs"]
+                if item.partition(":")[0].strip().casefold() == label and ":" in item]
+
+    packages = values("plex package")
+    if len(packages) != 1 or "\n" in packages[0] or not (
+            Path(packages[0]).is_absolute() or PureWindowsPath(packages[0]).is_absolute()):
+        errors.append("Inputs require one absolute Plex package: path")
+
+    routes = values("workflow")
+    if not routes and snapshot.get("process") != "bmad":
+        return errors
+    if len(routes) != 1:
+        return errors + ["Inputs require one Workflow: skill [operation] or Workflow: none"]
+    if routes[0] == "none":
+        if snapshot.get("process") == "bmad" and assignment["role"] == "plex-reviewer":
+            errors.append("BMad reviewer requires its review workflow")
+        return errors
+    role = assignment["role"].removeprefix("plex-")
+    catalog = snapshot.get("workflows", {})
+    entries = catalog.get(role, []) if isinstance(catalog, dict) else []
+    route = routes[0].split()
+    if not isinstance(entries, list) or not any(
+        isinstance(entry, dict) and route == [entry.get("skill")] + (
+            [entry["operation"]] if entry.get("operation") else [])
+        for entry in entries
+    ):
+        errors.append("Workflow must match a cataloged skill and operation for this role")
+    elif read_only and route[0] in {"bmad-build", "bmad-build-auto"}:
+        errors.append("Build requires execution permission")
     return errors
 
 
@@ -287,7 +328,9 @@ def validate_response(response, assignment, snapshot):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--resolved", type=Path, required=True, help="Already checked .plex/resolved.toml")
-    parser.add_argument("--assignment", type=Path,
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--read-only", action="store_true", help="Check a read-only Plan handoff")
+    mode.add_argument("--assignment", type=Path,
                         help="Validate a response from stdin against this current Markdown or legacy JSON assignment")
     args = parser.parse_args()
     try:
@@ -301,7 +344,7 @@ def main():
             assignment = read_contract(args.assignment.read_text(encoding="utf-8"))
             errors = validate_response(value, assignment, snapshot)
         else:
-            errors = validate(value, snapshot)
+            errors = validate_dispatch(value, snapshot, read_only=args.read_only)
     except (OSError, ValueError) as error:
         errors = [f"cannot read assignment or snapshot: {error}"]
     print(json.dumps({"status": "invalid" if errors else "valid", "errors": errors}, ensure_ascii=False))
