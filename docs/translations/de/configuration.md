@@ -99,7 +99,13 @@ Modellverfügbarkeit hängt vom Client und Provider ab.
 
 ### Codex · Chat-Beispiele
 
-Neue Codex-Installationen starten mit Pro. Mit `$plex ultra` oder `$plex pro` wechseln Sie das Profil für neue Agenten im aktuellen Chat. `$plex pro+` entspricht `$plex pro plus`, `$plex ultra+` entspricht `$plex ultra plus`. Eine Aufgabe kann direkt folgen. `$plex` behält die Auswahl. `$plex status` zeigt sie an, `$plex reset` lädt das gespeicherte Profil. `$plex default pro` ändert über Setup den Standard für alle verbundenen Clients. Laufende Agenten und der Hauptchat behalten ihr Modell. Alte Installationen einmal aktualisieren und einen neuen Chat öffnen. Rollenüberschreibungen bleiben wirksam.
+Neue Codex-Installationen starten mit **Pro ×4 balanced**. Mit `$plex ultra x8 auto` erlauben Sie im aktuellen Chat bis zu acht parallele Aufträge.
+
+Einzelne Einstellungen ändern Sie mit `$plex x2` oder `$plex balanced`. Ein Profil ohne Anzahl stellt das gespeicherte Limit wieder her. Sonstige ausgelassene Werte bleiben aktiv. Möglich sind `x8`, `X8`, `×8`, `pro+` / `pro plus`, `ultra+` / `ultra plus` und die Modi `interactive`, `balanced`, `auto`.
+
+`$plex status` zeigt gespeicherte und aktive Werte. `$plex reset` löscht die Chat-Auswahl. `$plex default pro x6 balanced` speichert die angegebenen Werte für alle eingerichteten Clients. Der Auftrag kann direkt folgen.
+
+Das Limit zählt offene Aufträge aller Rollen. Ein niedrigeres Clientlimit hat Vorrang. Beim Senken wartet Plex auf freie Plätze. Laufende Agenten und der Koordinator behalten ihre Modelle. Rollenanpassungen bleiben aktiv. Führen Sie `plex update` aus und öffnen Sie einmal einen neuen Chat.
 
 ## Interaktion
 
@@ -205,7 +211,7 @@ Setup zeigt andere `.toml`-Agenten im gewählten Geltungsbereich und bietet **Be
 
 Nicht eingecheckte Änderungen allein erfordern keine Bestätigung. Plex erfasst den Ausgangszustand, weist Aufgabendateien zu und bewahrt bestehende Änderungen, auch fremde Abschnitte innerhalb einer zugewiesenen Datei. Diese Erlaubnis wird an Workflows weitergegeben; eine reine Dirty-Tree-Rückfrage ist damit beantwortet. Konflikte blockieren nur betroffene Arbeiten. Plex erstellt keine Worktrees und führt keinen Branchwechsel, Stash, Reset, Clean oder Commit aus, um einen sauberen Zustand herzustellen.
 
-Für Codex ergänzt Setup fehlende Werte `hide_spawn_agent_metadata = false` und `tool_namespace = "agents"` unter `[features.multi_agent_v2]`. Wenn weder die Zielkonfiguration noch bekannte geerbte Konfiguration eine Kapazität festlegt, speichert es zusätzlich `agents.max_concurrent_threads_per_session = max_agents` in derselben Transaktion. Der Tabellenkopf `[agents]` bleibt außerhalb des entfernbaren Blocks, damit persönliche Schlüssel ihren Geltungsbereich behalten.
+Für Codex ergänzt Setup fehlende Werte `hide_spawn_agent_metadata = false` und `tool_namespace = "agents"` unter `[features.multi_agent_v2]`. Wenn weder die Zielkonfiguration noch bekannte geerbte Konfiguration eine Kapazität festlegt, speichert es zusätzlich `agents.max_concurrent_threads_per_session` → `max(16, max_agents)` in derselben Transaktion. Der Tabellenkopf `[agents]` bleibt außerhalb des entfernbaren Blocks, damit persönliche Schlüssel ihren Geltungsbereich behalten.
 
 Vorhandene kanonische `agents.max_concurrent_threads_per_session`- und ältere
 `agents.max_threads`-Werte bleiben persönlich; gleiche Aliaswerte werden erhalten.
@@ -222,7 +228,7 @@ Konfigurationsebene gilt, oder ein Profil mit möglicher Kapazität meldet Setup
 die Anwendbarkeit als unbekannt und ändert die Kapazität nicht automatisch. Bei
 dieser Unsicherheit bleiben ein unveränderter Plex-Block und sein Beleg bestehen,
 auch wenn sich `max_agents` ändert. Bei bekannter Anwendbarkeit folgt ein
-unveränderter Plex-Block dem aktualisierten `max_agents`; Plex gibt ihn bei einem
+unveränderter Plex-Block dem Wert `max(16, max_agents)`; Plex gibt ihn bei einem
 bekannt geltenden expliziten geerbten Limit oder einem gleichen lokalen Alias
 frei. Geänderte, fehlende oder nicht verwaltete Marker sind Konflikte.
 

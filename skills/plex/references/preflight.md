@@ -42,7 +42,7 @@ read-only, and the assignment checker accepts either snapshot format.
 | `roles` | Active roles |
 | `skills`, optional `workflows` | Entry skills and assignment catalog |
 | `hosts.<host>.<role>` | Installed model/effort before Codex chat selection |
-| `interaction`, `max_agents` | Interaction mode and concurrent Plex-assignment limit |
+| `interaction`, `max_agents` | Installed defaults before Codex chat controls |
 
 Read `native_capacity` from the read-only configuration/status result; do not
 reconstruct Codex's inheritance or profile selection. It reports a known native

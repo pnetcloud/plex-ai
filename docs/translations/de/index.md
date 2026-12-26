@@ -34,6 +34,7 @@ Englisch ist die gepflegte Quelle; Übersetzungen spiegeln die Dateinamen.
 
 | Version | Änderungen |
 |---|---|
+| [v0.25.0](releases/v0.25.0.md) | Teamsteuerung im Codex-Chat |
 | [v0.24.0](releases/v0.24.0.md) | Profile im Codex-Chat |
 | [v0.23.1](releases/v0.23.1.md) | Risikobasierte Reviews |
 | [v0.23.0](releases/v0.23.0.md) | Der Koordinator wählt den Ablauf |

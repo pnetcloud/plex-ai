@@ -1023,9 +1023,10 @@ def plan_codex_routing(root, scope, record=None, max_agents=None, capacity_recor
             capacity_receipt = capacity_record
             proposed_capacity = native_capacity
         elif should_own:
-            canonical_block = capacity_start + f"max_concurrent_threads_per_session = {max_agents}\n" + capacity_end
-            dotted_block = capacity_start + f"agents.max_concurrent_threads_per_session = {max_agents}\n" + capacity_end
-            if max_agents > NATIVE_CODEX_INTEGER_MAX:
+            ceiling = max(16, max_agents)
+            canonical_block = capacity_start + f"max_concurrent_threads_per_session = {ceiling}\n" + capacity_end
+            dotted_block = capacity_start + f"agents.max_concurrent_threads_per_session = {ceiling}\n" + capacity_end
+            if ceiling > NATIVE_CODEX_INTEGER_MAX:
                 raise ValueError(
                     "Codex native capacity must be a positive signed 64-bit integer; config preserved"
                 )
@@ -1042,28 +1043,28 @@ def plan_codex_routing(root, scope, record=None, max_agents=None, capacity_recor
                     )
                     for header in headers:
                         candidate = after[:header.end()] + ("" if header.group().endswith("\n") else "\n") + canonical_block + after[header.end():]
-                        if _renders_capacity(candidate, max_agents):
+                        if _renders_capacity(candidate, ceiling):
                             after, block = candidate, canonical_block
                             rendered_table = True
                             break
                 if not rendered_table:
                     separator = "" if not after or after.startswith("\n") else "\n"
                     candidate = dotted_block + separator + after
-                    if not _renders_capacity(candidate, max_agents):
+                    if not _renders_capacity(candidate, ceiling):
                         raise ValueError("Codex agents table layout is ambiguous; set native capacity explicitly, config preserved")
                     after, block = candidate, dotted_block
             else:
                 block = canonical_block
                 after += ("" if not after or after.endswith("\n") else "\n") + "\n[agents]\n" + block
             capacity_receipt = {"relpath": relpath, "sha256": sha256_bytes(block.encode())}
-            proposed_capacity = {**native_capacity, "value": max_agents, "origin": "plex", "mismatch": False, "uncertain": False}
-            if not _renders_capacity(after, max_agents):
+            proposed_capacity = {**native_capacity, "value": ceiling, "origin": "plex", "mismatch": False, "uncertain": False}
+            if not _renders_capacity(after, ceiling):
                 raise ValueError("Codex capacity did not render under the [agents] table; config preserved")
         else:
             after = without_capacity
             proposed_capacity = native_capacity
         if capacity_receipt:
-            expected_capacity = owned_value if preserve_uncertain_owned else max_agents
+            expected_capacity = owned_value if preserve_uncertain_owned else ceiling
             if not _renders_capacity(after, expected_capacity):
                 raise ValueError("Managed Codex capacity did not render under the [agents] table; config preserved")
         if capacity_span and not current_capacity["uncertain"]:
@@ -1744,6 +1745,8 @@ def _apply_project(
     _ensure_safe_project_path(project_root, host_agents_relpath(host, scope))
 
     existing_preset_bytes = preset_path.read_bytes() if preset_path.is_file() else None
+    if existing_preset_bytes is None and host == "codex" and max_agents is None:
+        max_agents = 4
     if existing_preset_bytes is None and host == "codex" and model_profile is None:
         model_profile = "pro"
     existing_resolved_bytes = resolved_path.read_bytes() if resolved_path.is_file() else None
@@ -2250,7 +2253,29 @@ def chat_profile(value):
     return name
 
 
-def codex_chat(project, profile=None, role=None):
+def chat_controls(tokens):
+    """Parse only the leading settings supplied by the coordinator, never task text."""
+    result = {}
+    words = " ".join(tokens).lower().split()
+    while words:
+        word = words.pop(0)
+        if word in INTERACTIONS:
+            key, value = "interaction", word
+        elif re.fullmatch(r"[x×][1-9][0-9]*", word):
+            key, value = "max_agents", int(word[1:])
+            if value > NATIVE_CODEX_INTEGER_MAX:
+                raise ValueError("Invalid chat concurrency")
+        else:
+            if word in ("pro", "ultra") and words[:1] == ["plus"]:
+                word += " " + words.pop(0)
+            key, value = "profile", chat_profile(word)
+        if key in result:
+            raise ValueError(f"Duplicate chat setting: {key}")
+        result[key] = value
+    return result
+
+
+def codex_chat(project, profile=None, role=None, *, select=(), current=(), active=0):
     """Read the checked install and resolve an isolated chat selection."""
     report = check_project(project, "codex", scope="auto")
     if report["status"] != "in_sync" or report["hosts"]["codex"]["status"] != "in_sync":
@@ -2259,8 +2284,23 @@ def codex_chat(project, profile=None, role=None):
     if base.get("team") not in ("pnet", "bmad"):
         raise ValueError("Chat profiles require a named Plex team")
     root = Path(report["root"])
+    defaults = {"profile": base["model_profile"], "max_agents": base["max_agents"],
+                "interaction": base["interaction"]}
+    if type(active) is not int or active < 0:
+        raise ValueError("Active assignments must be a non-negative integer")
+    previous = chat_controls(current)
+    changes = chat_controls(([profile] if profile else []) + list(select))
+    if "profile" in changes:
+        previous.pop("max_agents", None)
+    overrides = {**previous, **changes}
+    controls = {**defaults, **overrides}
+    requested = controls["max_agents"]
+    native = report["hosts"]["codex"]["native_capacity"] or {}
+    ceiling = None if native.get("uncertain") else native.get("value")
+    limit = min(requested, ceiling) if ceiling else requested
     selected = base
-    if profile:
+    profile = controls["profile"]
+    if profile != defaults["profile"]:
         raw = (root / ".plex/preset.toml").read_bytes()
         if sha256_bytes(raw) != base["source_sha256"]:
             raise ValueError("Preset changed during profile selection")
@@ -2278,7 +2318,9 @@ def codex_chat(project, profile=None, role=None):
         launches[key] = launch
     return {"team": base["team"], "scope": report["scope"], "default": base["model_profile"],
             "profile": selected["model_profile"], "coordinator": selected["coordinator"].get("codex"),
-            "launches": launches}
+            "defaults": defaults, "overrides": overrides, "interaction": controls["interaction"],
+            "requested": requested, "max_agents": limit, "native_limit": ceiling,
+            "available": max(0, limit - active), "launches": launches if active < limit else {}}
 
 
 def main(argv=None):
@@ -2293,6 +2335,9 @@ def main(argv=None):
     chat.add_argument("project", type=Path)
     chat.add_argument("--profile", nargs="+")
     chat.add_argument("--role")
+    chat.add_argument("--select", nargs="+", default=[])
+    chat.add_argument("--current", nargs="+", default=[])
+    chat.add_argument("--active", type=int, default=0)
 
     resolve_parser = subparsers.add_parser("resolve", help="Resolve a preset.toml without writing files")
     resolve_parser.add_argument("config", type=Path, help="Project or candidate preset.toml")
@@ -2325,7 +2370,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.subcommand == "chat":
-            output = codex_chat(args.project, " ".join(args.profile or []), args.role)
+            output = codex_chat(args.project, " ".join(args.profile or []), args.role,
+                                select=args.select, current=args.current, active=args.active)
         elif args.subcommand == "resolve":
             output = _resolve_file_snapshot(args.config)
         elif args.subcommand == "list":

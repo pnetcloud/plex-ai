@@ -1385,6 +1385,8 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
                     current = "keep-custom"
                 selected = choose("Work mode", choices, current)
                 args.team = None if selected in {"keep-custom", current} and existing else selected
+        if existing is None and args.host == "codex" and args.max_agents is None and not configure_interactively:
+            args.max_agents = 4
         fresh_default = ("pro" if shared_profile else "openai-pro") if args.host == "codex" else "inherit"
         if existing is None and not configure_interactively and args.model_profile is None:
             args.model_profile = fresh_default
@@ -1509,7 +1511,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
         if configure_interactively and args.max_agents is None:
             notice("One shared limit for concurrent Plex assignments across all roles. Client limits still apply.")
             while True:
-                answer = ask_text("Parallel agents", str(resolved["max_agents"])).strip()
+                answer = ask_text("Parallel agents", "4" if existing is None and args.host == "codex" else str(resolved["max_agents"])).strip()
                 try:
                     limit = int(answer)
                     if limit > 0:

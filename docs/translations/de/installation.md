@@ -51,7 +51,7 @@ Setup zeigt andere `.toml`-Agenten im gewählten Geltungsbereich und bietet **Be
 
 Die native Codex-Rollenauswahl benötigt eine vertrauenswürdige Projektkonfiguration und eine neue Sitzung. Setup verwaltet die nötigen Einstellungen mit Sicherung und Eigentumsprüfung; abweichende persönliche Werte bleiben erhalten. Siehe [Konfiguration](configuration.md).
 
-Wenn kein expliziter nativer Grenzwert gilt, speichert der Installer die Codex-Kindthread-Grenze aus `max_agents`. Vorschau, Anwendung und Status unterscheiden unerledigte Plex-Aufträge von der maximalen Zahl offener Kindthreads; der Hauptthread ist ausgeschlossen. Die Aktivierung in der Sitzung bleibt bis zur Prüfung in Codex unbekannt. Der Installer startet Codex nie neu.
+Wenn kein expliziter nativer Grenzwert gilt, speichert der Installer die Codex-Kindthread-Grenze aus `max(16, max_agents)`. Vorschau, Anwendung und Status unterscheiden unerledigte Plex-Aufträge von der maximalen Zahl offener Kindthreads; der Hauptthread ist ausgeschlossen. Die Aktivierung in der Sitzung bleibt bis zur Prüfung in Codex unbekannt. Der Installer startet Codex nie neu.
 
 Bei unklarer Profil- oder Geltung einer übergeordneten Konfiguration bleiben ein
 vorhandener, unveränderter Plex-Kapazitätsblock und sein Beleg auch bei geändertem

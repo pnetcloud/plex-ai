@@ -2,7 +2,7 @@
 
 ## Select the mode
 
-- Read `interaction` from the applied snapshot; default: `balanced`.
+- Use the Codex chat selection when set, otherwise read `interaction` from the applied snapshot; default: `balanced`.
 - An explicit user choice overrides it for the current task only. Do not rewrite configuration.
 - Pass the effective mode and rules in every handoff, including nested work.
 - This is a coordination policy, not a universal BMad CLI flag.

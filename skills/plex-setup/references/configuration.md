@@ -57,7 +57,7 @@ Use the user's requested team/profile instead when specified. Optional project
 `max_agents`, `[codex]`, `[codex.<role>]`, `[claude]`, `[claude.<role>]`,
 `[antigravity]`, and `[antigravity.<role>]` are personal
 overrides. During interactive setup ask once for the shared positive-integer
-concurrency limit, suggesting the saved value or team default. Save it as root
+concurrency limit, suggesting the saved value, 4 for fresh Codex installs or the team default elsewhere. Save it as root
 `max_agents`; do not add per-role or per-model-profile concurrency settings. This
 limits Plex assignments, subject to native host limits.
 For Codex, these are unfinished Plex assignments. The separate native thread
@@ -176,7 +176,7 @@ prove that live subagent execution or model routing works.
 
 ## Codex role selection
 
-Role application exposes native role metadata through a receipt-owned block in the selected scope's `config.toml`: missing `features.multi_agent_v2.hide_spawn_agent_metadata = false` and `tool_namespace = "agents"`. When neither target nor observed inherited config sets capacity, it also owns `agents.max_concurrent_threads_per_session = max_agents` in the same config transaction. The `[agents]` header stays outside the removable capacity block so personal keys retain their table scope.
+Role application exposes native role metadata through a receipt-owned block in the selected scope's `config.toml`: missing `features.multi_agent_v2.hide_spawn_agent_metadata = false` and `tool_namespace = "agents"`. When neither target nor observed inherited config sets capacity, it also owns `agents.max_concurrent_threads_per_session` → `max(16, max_agents)` in the same config transaction. The `[agents]` header stays outside the removable capacity block so personal keys retain their table scope.
 
 Existing canonical `agents.max_concurrent_threads_per_session` and legacy
 `agents.max_threads` values remain user-owned, including equal aliases. Different
@@ -190,7 +190,7 @@ global limits are preserved, even when lower than `max_agents`. An ancestor
 possible profile limit, makes capacity applicability unknown and suppresses
 automatic capacity mutations. Under that uncertainty, an existing unchanged
 Plex-owned block and receipt stay unchanged even when `max_agents` changes.
-Unchanged Plex-owned capacity follows a refreshed `max_agents` when
+Unchanged Plex-owned capacity follows `max(16, max_agents)` when
 applicability is known; Plex relinquishes it for a known applicable inherited
 limit or an equal local legacy alias. Edited, missing, or unmanaged owned
 markers are conflicts. Receipts retain older routing records and uninstall

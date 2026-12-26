@@ -34,7 +34,7 @@ class NativeRoutingTests(unittest.TestCase):
         C.apply_project(self.root, 'codex', team='pnet', interaction='auto', max_agents=4)
         installed = self.config.read_bytes()
         self.assertEqual(tomllib.loads(installed.decode())['features']['multi_agent_v2']['hide_spawn_agent_metadata'], False)
-        self.assertEqual(tomllib.loads(installed.decode())['agents']['max_concurrent_threads_per_session'], 4)
+        self.assertEqual(tomllib.loads(installed.decode())['agents']['max_concurrent_threads_per_session'], 16)
         receipt = tomllib.loads((self.root / '.plex/applied.toml').read_text())['hosts']['codex']
         self.assertIn('capacity', receipt)
         self.assertEqual(C.check_project(self.root, 'codex')['status'], 'in_sync')
@@ -264,7 +264,7 @@ class NativeRoutingTests(unittest.TestCase):
         C.uninstall_project(self.root, 'codex')
         profile.unlink()
         C.apply_project(self.root, 'codex', team='pnet', max_agents=4)
-        original_block = '# plex-capacity:start\nmax_concurrent_threads_per_session = 4\n# plex-capacity:end\n'
+        original_block = '# plex-capacity:start\nmax_concurrent_threads_per_session = 16\n# plex-capacity:end\n'
         self.assertIn(original_block, self.config.read_text())
         receipt_path = self.root / '.plex/applied.toml'
         original_capacity_receipt = tomllib.loads(receipt_path.read_text())['hosts']['codex']['capacity']
@@ -272,19 +272,19 @@ class NativeRoutingTests(unittest.TestCase):
         result = C.apply_project(self.root, 'codex', team='pnet', max_agents=8)
         self.assertIn(original_block, self.config.read_text())
         self.assertEqual(tomllib.loads(receipt_path.read_text())['hosts']['codex']['capacity'], original_capacity_receipt)
-        self.assertEqual(result['native_capacity']['saved_target'], {'value': 4, 'origin': 'plex'})
+        self.assertEqual(result['native_capacity']['saved_target'], {'value': 16, 'origin': 'plex'})
         native = C.check_project(self.root, 'codex')['hosts']['codex']['native_capacity']
         self.assertIsNone(native['value'])
         self.assertEqual(native['origin'], 'unknown')
-        self.assertEqual(native['saved_target'], {'value': 4, 'origin': 'plex'})
+        self.assertEqual(native['saved_target'], {'value': 16, 'origin': 'plex'})
         self.assertTrue(native['uncertain'])
 
     def test_uncertain_capacity_refresh_skips_fake_agents_header_inside_string(self):
         self.config.write_text('prompt = """example\n[agents]\nstill prompt text\n"""\n')
         C.apply_project(self.root, 'codex', team='pnet', max_agents=4)
-        original_block = '# plex-capacity:start\nmax_concurrent_threads_per_session = 4\n# plex-capacity:end\n'
+        original_block = '# plex-capacity:start\nmax_concurrent_threads_per_session = 16\n# plex-capacity:end\n'
         self.assertIn(original_block, self.config.read_text())
-        self.config.write_text(self.config.read_text() + 'max_threads = 4\n')
+        self.config.write_text(self.config.read_text() + 'max_threads = 16\n')
         receipt_path = self.root / '.plex/applied.toml'
         original_record = tomllib.loads(receipt_path.read_text())['hosts']['codex']['capacity']
         (self.codex_home / 'work.config.toml').write_text(
@@ -295,11 +295,11 @@ class NativeRoutingTests(unittest.TestCase):
         updated = self.config.read_text()
         parsed = tomllib.loads(updated)
         self.assertIn('[agents]\nstill prompt text', parsed['prompt'])
-        self.assertEqual(parsed['agents']['max_concurrent_threads_per_session'], 4)
-        self.assertEqual(parsed['agents']['max_threads'], 4)
+        self.assertEqual(parsed['agents']['max_concurrent_threads_per_session'], 16)
+        self.assertEqual(parsed['agents']['max_threads'], 16)
         self.assertIn(original_block, updated)
         self.assertEqual(tomllib.loads(receipt_path.read_text())['hosts']['codex']['capacity'], original_record)
-        self.assertEqual(result['native_capacity']['saved_target'], {'value': 4, 'origin': 'plex'})
+        self.assertEqual(result['native_capacity']['saved_target'], {'value': 16, 'origin': 'plex'})
 
     def test_ancestor_candidate_is_unknown_until_layer_applicability_is_proven(self):
         nested = self.root / 'nested-project'
@@ -320,7 +320,7 @@ class NativeRoutingTests(unittest.TestCase):
         managed.mkdir()
         C.apply_project(managed, 'codex', team='pnet', max_agents=4)
         target = managed / '.codex/config.toml'
-        capacity_before = '# plex-capacity:start\nmax_concurrent_threads_per_session = 4\n# plex-capacity:end\n'
+        capacity_before = '# plex-capacity:start\nmax_concurrent_threads_per_session = 16\n# plex-capacity:end\n'
         self.assertIn(capacity_before, target.read_text())
         receipt_path = managed / '.plex/applied.toml'
         capacity_receipt = tomllib.loads(receipt_path.read_text())['hosts']['codex']['capacity']
@@ -330,7 +330,7 @@ class NativeRoutingTests(unittest.TestCase):
         self.assertEqual(tomllib.loads(receipt_path.read_text())['hosts']['codex']['capacity'], capacity_receipt)
         status = C.check_project(managed, 'codex')['hosts']['codex']['native_capacity']
         self.assertIsNone(status['value'])
-        self.assertEqual(status['saved_target'], {'value': 4, 'origin': 'plex'})
+        self.assertEqual(status['saved_target'], {'value': 16, 'origin': 'plex'})
 
     def test_ancestor_dotcodex_file_is_treated_as_absent_candidate(self):
         nested = self.root / 'nested-project'
@@ -339,7 +339,7 @@ class NativeRoutingTests(unittest.TestCase):
         self.config.parent.write_text('personal file, not a directory')
         C.apply_project(nested, 'codex', team='pnet', max_agents=4)
         target = nested / '.codex/config.toml'
-        self.assertEqual(tomllib.loads(target.read_text())['agents']['max_concurrent_threads_per_session'], 4)
+        self.assertEqual(tomllib.loads(target.read_text())['agents']['max_concurrent_threads_per_session'], 16)
 
     def test_uninstall_ignores_broken_unrelated_profile_configs(self):
         C.apply_project(self.root, 'codex', team='pnet', max_agents=4)
@@ -392,7 +392,7 @@ class NativeRoutingTests(unittest.TestCase):
                 self.config.write_text(original)
                 C.apply_project(self.root, 'codex', team='pnet', max_agents=4)
                 parsed = tomllib.loads(self.config.read_text())
-                self.assertEqual(parsed['agents']['max_concurrent_threads_per_session'], 4)
+                self.assertEqual(parsed['agents']['max_concurrent_threads_per_session'], 16)
                 if name == 'multiline string header':
                     self.assertEqual(parsed['prompt'], '[agents]\n')
                 if name == 'multiline fake before real table':
@@ -410,14 +410,14 @@ class NativeRoutingTests(unittest.TestCase):
     def test_user_scope_capacity_refresh_uncertainty_and_uninstall(self):
         user_config = self.codex_home / 'config.toml'
         C.apply_project(self.root, 'codex', team='pnet', max_agents=4, scope='user')
-        self.assertEqual(tomllib.loads(user_config.read_text())['agents']['max_concurrent_threads_per_session'], 4)
+        self.assertEqual(tomllib.loads(user_config.read_text())['agents']['max_concurrent_threads_per_session'], 16)
         C.apply_project(self.root, 'codex', max_agents=8, scope='user')
-        self.assertEqual(tomllib.loads(user_config.read_text())['agents']['max_concurrent_threads_per_session'], 8)
+        self.assertEqual(tomllib.loads(user_config.read_text())['agents']['max_concurrent_threads_per_session'], 16)
         original_receipt = tomllib.loads((self.codex_home / '.plex/applied.toml').read_text())['hosts']['codex']['capacity']
         profile = self.codex_home / 'work.config.toml'
         profile.write_text('[agents]\nmax_threads = 2\n')
         C.apply_project(self.root, 'codex', max_agents=10, scope='user')
-        self.assertEqual(tomllib.loads(user_config.read_text())['agents']['max_concurrent_threads_per_session'], 8)
+        self.assertEqual(tomllib.loads(user_config.read_text())['agents']['max_concurrent_threads_per_session'], 16)
         saved = tomllib.loads((self.codex_home / '.plex/applied.toml').read_text())['hosts']['codex']['capacity']
         self.assertEqual(saved, original_receipt)
         profile.write_text('[agents\ninvalid = true\n')
@@ -431,7 +431,7 @@ class NativeRoutingTests(unittest.TestCase):
         inherited.write_text('[agents]\nmax_concurrent_threads_per_session = 2\n')
         state = C.check_project(self.root, 'codex')['hosts']['codex']
         self.assertEqual(state['status'], 'needs_refresh')
-        self.assertEqual(state['native_capacity']['value'], 4)
+        self.assertEqual(state['native_capacity']['value'], 16)
         self.assertEqual(state['proposed_capacity']['value'], 2)
         self.assertEqual(state['proposed_capacity']['origin'], 'inherited')
         C.apply_project(self.root, 'codex')
@@ -444,11 +444,11 @@ class NativeRoutingTests(unittest.TestCase):
 
     def test_equal_user_alias_relinquishes_owned_key_but_different_alias_conflicts(self):
         C.apply_project(self.root, 'codex', team='pnet', max_agents=4)
-        self.config.write_text(self.config.read_text() + 'max_threads = 4\n')
+        self.config.write_text(self.config.read_text() + 'max_threads = 16\n')
         C.apply_project(self.root, 'codex')
         current = tomllib.loads(self.config.read_text())['agents']
         self.assertNotIn('max_concurrent_threads_per_session', current)
-        self.assertEqual(current['max_threads'], 4)
+        self.assertEqual(current['max_threads'], 16)
         self.assertNotIn('capacity', tomllib.loads((self.root / '.plex/applied.toml').read_text())['hosts']['codex'])
 
         C.uninstall_project(self.root, 'codex')
@@ -466,19 +466,19 @@ class NativeRoutingTests(unittest.TestCase):
         C.apply_project(self.root, 'codex', team='pnet', max_agents=4)
         config_before = self.config.read_bytes()
         preset = self.root / '.plex/preset.toml'
-        preset.write_text(preset.read_text().replace('max_agents = 4', 'max_agents = 8'))
+        preset.write_text(preset.read_text().replace('max_agents = 4', 'max_agents = 24'))
         state = C.check_project(self.root, 'codex')['hosts']['codex']
-        self.assertEqual(state['native_capacity']['value'], 4)
+        self.assertEqual(state['native_capacity']['value'], 16)
         self.assertEqual(state['native_capacity']['origin'], 'plex')
         self.assertEqual(state['native_capacity']['mismatch'], True)
-        self.assertEqual(state['proposed_capacity']['value'], 8)
+        self.assertEqual(state['proposed_capacity']['value'], 24)
         self.assertEqual(state['proposed_capacity']['origin'], 'plex')
         self.assertEqual(self.config.read_bytes(), config_before)
 
     def test_edited_capacity_block_and_inherited_input_drift_conflict_preserving_state(self):
         C.apply_project(self.root, 'codex', team='pnet', max_agents=4)
         original = self.config.read_bytes()
-        self.config.write_text(self.config.read_text().replace('= 4', '= 7'))
+        self.config.write_text(self.config.read_text().replace('= 16', '= 7'))
         edited = self.config.read_bytes()
         with self.assertRaisesRegex(ValueError, 'capacity changed'):
             C.uninstall_project(self.root, 'codex')
@@ -498,7 +498,7 @@ class NativeRoutingTests(unittest.TestCase):
 
         with patch.object(C, '_check_capacity_input_snapshot', side_effect=drift_on_config_write):
             with self.assertRaisesRegex(ValueError, 'Inherited Codex config changed'):
-                C.apply_project(self.root, 'codex', team='pnet', max_agents=5)
+                C.apply_project(self.root, 'codex', team='pnet', max_agents=20)
         self.assertEqual(self.config.read_bytes(), original)
         self.assertTrue((self.root / '.plex/applied.toml').is_file())
         self.assertFalse((self.root / '.plex/.apply.lock').exists())
@@ -515,7 +515,7 @@ class NativeRoutingTests(unittest.TestCase):
         self.assertEqual(state['status'], 'needs_refresh')
         self.assertIsNone(state['native_capacity']['value'])
         self.assertEqual(state['native_capacity']['origin'], 'absent')
-        self.assertEqual(state['proposed_capacity']['value'], saved['hosts']['codex']['max_agents'])
+        self.assertEqual(state['proposed_capacity']['value'], 16)
         C.apply_project(self.root, 'codex')
         self.assertEqual(C.check_project(self.root, 'codex')['status'], 'in_sync')
         self.assertTrue(self.config.read_text().startswith('# legacy personal config\n'))

@@ -58,7 +58,7 @@ flowchart TD
 
 ## 对话示例
 
-新安装的 Codex 默认使用 Pro。用 `$plex ultra` 或 `$plex pro` 切换当前对话中新启动的子智能体。
+新安装的 Codex 默认使用 **Pro ×4 balanced**。输入 `$plex ultra x8 auto` 即可在当前对话中允许最多八个并行任务。
 
 以下是**对话请求，不是终端命令**。发送前替换尖括号中的占位符。
 

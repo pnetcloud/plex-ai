@@ -11,12 +11,14 @@ description: Coordinate coding agents when the user invokes Plex or explicitly r
 - Task size, complexity and file count do not activate Plex.
 - Otherwise work normally; do not load the coordinator.
 
-## Codex chat profiles
+## Codex chat controls
 
-- `$plex` or `plex` + Basic, Plus, Pro, Pro+, Ultra, Ultra+ or Inherit selects the chat profile. Accept “pro plus” and “ultra plus”. Treat remaining text as the task. Without a tier keep this chat’s selection or use the installed default (new installs: Pro).
-- Resolve before dispatch: `python3 <plugin-root>/skills/plex-setup/scripts/resolve_config.py chat <project> [--profile <tier>] [--role dev]`. Use the actual role. Pass its exact `launches` parameters to spawn. Omit unsupported `fork_turns` only with fresh context. Never silently inherit when overrides are unavailable.
-- Keep the selection in conversation and the existing Decisions entry `codex-profile` when writable. Switch only future assignments. Hand off changed roles to fresh workers without overlapping writes. Keep the root model, task and Goal.
-- `status` shows default and selection. `reset` clears the selection. Only `default <tier>` changes the saved profile. Normalize aliases, use `plex-setup` in the checked scope, disclose shared effects and clear the chat selection after success. A control alone needs no delegation.
+- After `$plex` or `plex`, read leading settings in any order, then the task. Example: `plex ultra plus x8 auto`. Accept Basic, Plus, Pro, Pro+, Ultra, Ultra+, Inherit, spaced plus aliases, `xN`/`XN`/`×N` (positive integer), interactive/balanced/auto.
+- Keep only the returned `overrides` in conversation and the existing Decisions entry `codex-profile` when writable. A tier without a count restores the saved count. Otherwise retain omitted settings. Start from the installation defaults (new Codex: Pro ×4 balanced).
+- Before each batch run `python3 <plugin-root>/skills/plex-setup/scripts/resolve_config.py chat <project> [--current <prior settings>] [--select <new settings>] --active <unfinished count> [--role dev]`. Pass only prior overrides and new settings, never task text. Use returned profile, interaction and max_agents for coordination and handoffs. Report any clamp. A lower live host limit wins.
+- Launch at most `available` independent assignments across all roles, including nested work. Count accepted launches immediately. At zero wait for completions, then recalculate. Never cancel workers to shrink the limit or fill slots without useful work. Release idle handles when needed.
+- Use exact `launches` parameters for fresh workers. Omit unsupported `fork_turns` only with fresh context. Never silently inherit missing overrides. Preserve the root model, running work and Goal.
+- `status` shows saved and effective settings. `reset` clears all chat overrides. Only `default <settings>` persists specified fields via `plex-setup` in the checked scope. Disclose shared effects and clear overrides after success. Controls alone need no delegation.
 
 ## Roles and delegation
 

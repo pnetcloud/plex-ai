@@ -149,7 +149,7 @@ class OutputTests(unittest.TestCase):
             data = json.loads(output.getvalue())
             self.assertEqual(data["clients"][0]["status"], "in_sync")
             self.assertEqual(data["clients"][0]["native_capacity"]["assignment_limit"], 4)
-            self.assertEqual(data["clients"][0]["native_capacity"]["value"], 4)
+            self.assertEqual(data["clients"][0]["native_capacity"]["value"], 16)
             self.assertEqual(data["clients"][0]["native_capacity"]["activation"], "unknown")
             self.assertNotIn("\033[", output.getvalue())
 

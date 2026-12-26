@@ -39,7 +39,7 @@ Keep request collection, routing, handoffs, integration, final checks and small 
 - Apply [implementation acceptance](../../skills/plex/references/assignments.md#implementation-acceptance) to decide whether existing checks cover the risk.
 - QA test edits require ownership; production edits remain with dev.
 - Keep independent review with reviewer. Give DevOps the exact revision, target, existing procedure and publication/deployment authority separately.
-- The role catalog does not increase concurrency. Team default: three; honor applied `max_agents` and native limits.
+- The role catalog does not increase concurrency. Honor effective `max_agents` and native limits.
 
 ### Handoff contract
 
@@ -89,7 +89,7 @@ Use the [Markdown template](../../skills/plex/assets/assignment.md.template) as 
 - Use only active roles from the checked snapshot. Unknown processes are configuration errors.
 - Dispatch ready work only; do not spawn waiting placeholders.
 - Parallelize stable, independent inputs with non-overlapping ownership.
-- Count known in-flight Plex assignments, including authorized nested work, against `max_agents` and native limits.
+- Count known in-flight Plex assignments, including authorized nested work, against effective `max_agents` and native limits.
 - If nested counts are unavailable, do not claim a global cap is enforced.
 - If a workflow needs more simultaneous agents than available, report the conflict; do not exceed the concurrency limit or rewrite its required sequence.
 - Artifact dependencies grant no child-spawn authority. Nested delegation requires explicit host and handoff authority.

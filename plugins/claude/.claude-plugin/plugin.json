@@ -1,6 +1,6 @@
 {
   "name": "plex",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "description": "Coordinate specialized coding agents with project presets.",
   "skills": "./skills"
 }

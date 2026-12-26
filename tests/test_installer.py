@@ -351,7 +351,7 @@ class InstallerTests(unittest.TestCase):
         spec.loader.exec_module(installer)
         with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
             common = ["--project", temp, "--host", "codex", "--roles-only", "--scope", "project", "--no-instructions"]
-            for default in ("3", "6"):
+            for default in ("4", "6"):
                 with patch.object(installer.sys.stdin, "isatty", return_value=True), \
                         patch.object(installer, "choose", side_effect=lambda label, choices, default: {
                             "Existing Plex installation": "configure", "Work mode": "pnet",

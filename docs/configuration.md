@@ -106,7 +106,13 @@ profile; `custom` itself is not a saved profile. Model availability remains host
 
 ### Codex · Use in chat
 
-Codex starts on Pro for new installs. Switch the next workers in this chat with `$plex ultra` or `$plex pro`. Use `$plex pro+` or `$plex pro plus`, and `$plex ultra+` or `$plex ultra plus`. Append a task or send the command alone. `$plex` keeps the chat selection. `$plex status` shows it, `$plex reset` restores the saved profile and `$plex default pro` changes the installation default through setup. Shared defaults affect other configured clients. Existing workers and the main chat keep their models. Refresh old installations once and open a fresh chat. Role overrides still apply.
+New Codex installations start with **Pro ×4 balanced**. Try `$plex ultra x8 auto` to run up to eight independent assignments in this chat.
+
+Change one setting with `$plex x2` or `$plex balanced`. A profile without a count restores the saved count. Other omitted settings stay active. Accepts `x8`, `X8`, `×8`, `pro+` / `pro plus` and `ultra+` / `ultra plus`. Modes are `interactive`, `balanced` and `auto`.
+
+`$plex status` shows saved and effective settings. `$plex reset` clears all chat overrides. `$plex default pro x6 balanced` saves the specified defaults through setup for all configured clients. Append a task or send controls alone.
+
+The count limits unfinished assignments across roles. A lower host limit wins. Reducing the count waits for existing work to finish. Running agents and the coordinator keep their models. Role overrides still apply. Run `plex update` once and start a fresh chat after upgrading.
 
 ## Interaction
 
@@ -149,7 +155,7 @@ of unattended completion for every BMad workflow.
 
 Existing uncommitted changes alone do not require confirmation. Plex records the initial state, assigns task-owned files and preserves pre-existing changes, including unrelated hunks inside an assigned file. That authorization is passed to workflows; a dirty-tree-only confirmation is already answered. Conflicting edits block affected work only. Plex does not create worktrees, switch branches, stash, reset, clean or commit to make the tree clean.
 
-For Codex, setup manages missing `hide_spawn_agent_metadata = false` and `tool_namespace = "agents"` settings under `[features.multi_agent_v2]`. When no explicit native capacity applies, it also manages `agents.max_concurrent_threads_per_session = max_agents` in the same config transaction. The `[agents]` header stays outside the removable capacity block so later personal keys keep their table scope.
+For Codex, setup manages missing `hide_spawn_agent_metadata = false` and `tool_namespace = "agents"` settings under `[features.multi_agent_v2]`. When no explicit native capacity applies, it also manages `agents.max_concurrent_threads_per_session` → `max(16, max_agents)` in the same config transaction. The `[agents]` header stays outside the removable capacity block so later personal keys keep their table scope.
 
 Existing canonical `agents.max_concurrent_threads_per_session` and legacy
 `agents.max_threads` limits remain user-owned, including equal aliases. Different
@@ -163,7 +169,7 @@ global limits remain in place, even when lower than `max_agents`. An ancestor
 that may supply capacity, makes applicability unknown and suppresses automatic
 capacity mutations. Under that uncertainty, an existing unchanged Plex-owned
 block and receipt stay unchanged even when `max_agents` changes. Unchanged
-Plex-owned capacity follows a refreshed `max_agents` when applicability is
+Plex-owned capacity follows `max(16, max_agents)` when applicability is
 known; Plex relinquishes it for a known applicable inherited limit or an equal
 local legacy alias. Edited, missing or unmanaged markers are conflicts. Receipts
 keep existing routing ownership compatible and uninstall removes only unchanged

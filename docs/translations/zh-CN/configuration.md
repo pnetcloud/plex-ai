@@ -83,7 +83,13 @@ Codex 使用官方插件 `bmad-core-tools` 和 `bmad-method`。Claude Code 和 A
 
 ### Codex · 对话示例
 
-新安装的 Codex 默认使用 Pro。用 `$plex ultra` 或 `$plex pro` 切换当前对话中新启动的子智能体。 `$plex pro+` 与 `$plex pro plus` 等效，`$plex ultra+` 与 `$plex ultra plus` 等效。可直接附加任务。`$plex` 保持当前选择，`$plex status` 显示配置，`$plex reset` 恢复已保存的配置。`$plex default pro` 通过安装程序更改所有已配置客户端共享的默认值。已启动的智能体和主对话保留原模型。旧版本需更新一次并开启新对话。角色覆盖设置仍然优先。
+新安装的 Codex 默认使用 **Pro ×4 balanced**。输入 `$plex ultra x8 auto` 即可在当前对话中允许最多八个并行任务。
+
+使用 `$plex x2` 或 `$plex balanced` 单独调整参数。只指定配置档时恢复已保存的并发数，其他省略的设置保持不变。支持 `x8`、`X8`、`×8`、`pro+` / `pro plus`、`ultra+` / `ultra plus`，以及 `interactive`、`balanced`、`auto` 三种模式。
+
+`$plex status` 显示已保存和当前生效的设置。`$plex reset` 清除对话中的临时设置。`$plex default pro x6 balanced` 通过安装程序为所有已配置的客户端保存指定参数。可直接在命令后添加任务。
+
+并发数统计所有角色尚未完成的任务。客户端限制更低时以客户端为准。降低上限后，协调器会等待空位。正在运行的智能体和协调器保留原模型，角色自定义设置继续生效。升级时运行一次 `plex update` 并新开对话。
 
 ## 交互模式
 
@@ -175,7 +181,7 @@ Plex 自有任务只使用已检查的活动团队中准确的 `plex-<role>` 名
 
 存在未提交的修改本身不需要再次确认。Plex 记录初始状态、分配任务文件，并保留已有修改，包括任务文件中他人的修改片段。此授权会传递给工作流；仅针对工作区不干净的确认已得到回答。冲突只阻塞受影响的工作。Plex 不会为了获得干净的工作区而创建 worktree、切换分支、stash、reset、clean 或 commit。
 
-对于 Codex，安装程序会在 `[features.multi_agent_v2]` 下补充缺失的 `hide_spawn_agent_metadata = false` 和 `tool_namespace = "agents"`。如果目标配置和已检查的继承配置都没有显式容量设置，还会在同一事务中写入 `agents.max_concurrent_threads_per_session = max_agents`。`[agents]` 表头位于可移除的容量块之外，确保个人键保留正确的作用域。
+对于 Codex，安装程序会在 `[features.multi_agent_v2]` 下补充缺失的 `hide_spawn_agent_metadata = false` 和 `tool_namespace = "agents"`。如果目标配置和已检查的继承配置都没有显式容量设置，还会在同一事务中写入 `agents.max_concurrent_threads_per_session` → `max(16, max_agents)`。`[agents]` 表头位于可移除的容量块之外，确保个人键保留正确的作用域。
 
 已有的规范键 `agents.max_concurrent_threads_per_session` 和旧别名
 `agents.max_threads` 仍归用户所有；两个键相等时也会原样保留。如果用户在
@@ -184,7 +190,7 @@ Plex 托管的规范键旁添加相同的本地旧别名，Plex 只移除自己�
 证明适用的祖先 `.codex/config.toml` 候选，或可能设置容量的配置档，安装程序
 会报告适用性未知并停止自动修改容量。在此不确定情况下，即使 `max_agents`
 变化，现有未修改的 Plex 托管块及其回执也保持原样。确定适用性后，未修改的
-Plex 托管块会随 `max_agents` 刷新；只有确认存在适用的显式继承限制或相同的
+Plex 托管块会随 `max(16, max_agents)` 刷新；只有确认存在适用的显式继承限制或相同的
 本地旧别名时，Plex 才会移除自己的键。不同别名，或布尔、非整数、非正数值，
 会在写入前报告冲突。超出有符号 64 位正整数范围的值也会在写入前产生冲突；
 这是配置表示范围，不是线程数量建议。被修改、缺失或未经管理的标记都会产生冲突。

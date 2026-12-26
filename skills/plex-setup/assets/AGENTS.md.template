@@ -11,7 +11,7 @@ This block is managed by the Plex installer; keep personal/project rules outside
   complexity alone does not activate it.
 - Otherwise, handle the task normally without loading a Plex coordinator.
 
-For Codex profile commands such as `$plex pro` or `plex ultra plus`, follow the skill’s chat profile rules.
+For Codex commands such as `$plex ultra x8 auto`, follow the skill’s chat controls.
 
 ### Working mode
 

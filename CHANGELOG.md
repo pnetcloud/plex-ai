@@ -4,6 +4,12 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.25.0] — 2026-12-26
+
+- Combine profile, concurrency and interaction in one Codex chat request such as `$plex ultra x8 auto`. Change one setting at a time or save new defaults.
+- Count unfinished assignments across roles. A lower limit queues new work without interrupting running agents.
+- Start new Codex installations on Pro ×4 balanced. Separate the Plex assignment limit from the Codex thread limit. Setup reserves room for up to 16 open child threads or the saved assignment limit, whichever is higher, when Plex manages that setting. Explicit user limits stay in place.
+
 ## [0.24.0] — 2026-12-26
 
 - Switch Codex subagent profiles in one chat with `$plex pro` or `$plex ultra`. Both `pro plus` and `ultra plus` also accept the short forms `pro+` and `ultra+`.

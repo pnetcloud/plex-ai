@@ -25,7 +25,7 @@ only when explicitly selected; it applies to that host's user profile.
   supports checkboxes or repeated `--client`. When changing
   a shared profile through the resolver, refresh every configured client's receipt;
   the installer does this automatically. Do not silently migrate vendor-specific IDs.
-- Default new Codex installs to Pro, other clients to Inherit. Preserve saved choices. A Codex chat selection is temporary unless the user asks to change the default.
+- Default new Codex installs to Pro ×4 balanced, other clients to Inherit. Preserve saved choices. For Codex chat defaults, apply only the requested --model-profile, --max-agents and --interaction fields. Preserve omitted settings.
 
 ## 2. Inspect and preview
 

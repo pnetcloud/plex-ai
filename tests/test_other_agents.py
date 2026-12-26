@@ -157,7 +157,7 @@ class OtherAgentTests(unittest.TestCase):
         self.assertTrue(path.exists())
         self.assertIn(original, config.read_text())
         self.assertEqual(tomllib.loads(config.read_text())["agents"], {
-            "max_concurrent_threads_per_session": 3,
+            "max_concurrent_threads_per_session": 16,
             "legacy": {"config_file": "agents/legacy.toml"},
         })
         with self.assertRaises(ValueError):

@@ -127,7 +127,7 @@ Use the [Markdown template](../../skills/plex/assets/assignment.md.template) as 
 
 - Dispatch ready work only; do not spawn waiting placeholders.
 - Parallelize stable, independent inputs with non-overlapping ownership.
-- Count known in-flight Plex assignments, including authorized nested work, against `max_agents` and native limits.
+- Count known in-flight Plex assignments, including authorized nested work, against effective `max_agents` and native limits.
 - If nested counts are unavailable, do not claim a global cap is enforced.
 - If a workflow needs more simultaneous agents than available, report the conflict; do not exceed the concurrency limit or rewrite its required sequence.
 - Artifact dependencies grant no child-spawn authority. Nested delegation requires explicit host and handoff authority.

@@ -89,7 +89,7 @@ class DevTests(unittest.TestCase):
                         "tool_namespace": "agents",
                     },
                 },
-                "agents": {"max_concurrent_threads_per_session": 3},
+                "agents": {"max_concurrent_threads_per_session": 16},
             })
 
     def test_dry_run_and_unsupported_modes_never_write(self):

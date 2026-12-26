@@ -145,7 +145,7 @@ settings; **Reconfigure** opens the menus. See [configuration](docs/configuratio
 
 ## Use in chat
 
-Codex starts on Pro for new installs. Switch the next workers in this chat with `$plex ultra` or `$plex pro`.
+New Codex installations start with **Pro ×4 balanced**. Try `$plex ultra x8 auto` to run up to eight independent assignments in this chat.
 
 These are **chat requests, not terminal commands**. Replace the placeholders.
 
