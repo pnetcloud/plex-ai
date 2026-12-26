@@ -97,6 +97,10 @@ Einzelclient-Setup mit `--host` und den Resolver verfügbar. Multi-Client-Setup 
 Overrides eines benannten Profils; `custom` ist kein gespeichertes Profil.
 Modellverfügbarkeit hängt vom Client und Provider ab.
 
+### Codex · Chat-Beispiele
+
+Neue Codex-Installationen starten mit Pro. Mit `$plex ultra` oder `$plex pro` wechseln Sie das Profil für neue Agenten im aktuellen Chat. `$plex pro+` entspricht `$plex pro plus`, `$plex ultra+` entspricht `$plex ultra plus`. Eine Aufgabe kann direkt folgen. `$plex` behält die Auswahl. `$plex status` zeigt sie an, `$plex reset` lädt das gespeicherte Profil. `$plex default pro` ändert über Setup den Standard für alle verbundenen Clients. Laufende Agenten und der Hauptchat behalten ihr Modell. Alte Installationen einmal aktualisieren und einen neuen Chat öffnen. Rollenüberschreibungen bleiben wirksam.
+
 ## Interaktion
 
 Interaktives Setup fragt den Modus einmal für alle ausgewählten Clients ab; vorausgewählt ist der gespeicherte Modus, sonst `balanced`. Jeder angewendete Preset speichert `interaction` ausdrücklich, auch nach Aktualisierung älterer Konfigurationen.

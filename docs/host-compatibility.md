@@ -15,7 +15,7 @@ Gemini CLI is a separate, unsupported host. Additional host adapters are outside
 
 ## Model and permission constraints
 
-Codex renders `model` and `model_reasoning_effort`. Claude Code and Antigravity
+For named teams Codex receives `model` and `reasoning_effort` at spawn. Claude Code and Antigravity
 render `model` and `effort`; availability depends on the actual host/model.
 Antigravity rendering accepts its native `inherit`, `flash_lite`, `flash`, `pro`
 tiers. Explicit family IDs in a profile do not prove the native host can execute them;

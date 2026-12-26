@@ -36,6 +36,7 @@ English is the maintained source; translations mirror these filenames.
 
 | Version | Changes |
 |---|---|
+| [v0.24.0](releases/v0.24.0.md) | Codex chat profiles |
 | [v0.23.1](releases/v0.23.1.md) | Risk-based review |
 | [v0.23.0](releases/v0.23.0.md) | Coordinator-led routing |
 | [v0.22.0](releases/v0.22.0.md) | Automatic plugin migration |

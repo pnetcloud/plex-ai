@@ -25,9 +25,7 @@ only when explicitly selected; it applies to that host's user profile.
   supports checkboxes or repeated `--client`. When changing
   a shared profile through the resolver, refresh every configured client's receipt;
   the installer does this automatically. Do not silently migrate vendor-specific IDs.
-- For new setup, use `team = "pnet"` and `model_profile = "inherit"` unless specified.
-  Offer the team concurrency default during interactive setup; do not choose models
-  for the user.
+- Default new Codex installs to Pro, other clients to Inherit. Preserve saved choices. A Codex chat selection is temporary unless the user asks to change the default.
 
 ## 2. Inspect and preview
 

@@ -33,7 +33,7 @@ ANTIGRAVITY_MODELS = (
     "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-3.8-flash-high",
     "gemini-4-argon-low", "gemini-4-argon-medium", "gemini-4-argon-high",
 )
-SUBCOMMANDS = {"resolve", "list", "render", "check", "apply"}
+SUBCOMMANDS = {"chat", "resolve", "list", "render", "check", "apply"}
 SKILL_PREFIX_RE = re.compile(
     r"^(Before substantive work, resolve and read these real installed skills "
     r"using the host active skill inventory:\s*)([^.\n]+)(\.)",
@@ -445,6 +445,9 @@ def render_role(resolved: dict, host: str, role: str) -> str:
     role_settings = resolved["hosts"][host][role]
 
     if host == "codex":
+        # Named Plex teams pass settings at spawn. A TOML pin wins over spawn overrides.
+        if resolved.get("team") in ("pnet", "bmad"):
+            role_settings = {}
         lines = [
             f'name = {json.dumps(source["name"])}',
             f'description = {json.dumps(source["description"])}',
@@ -1741,6 +1744,8 @@ def _apply_project(
     _ensure_safe_project_path(project_root, host_agents_relpath(host, scope))
 
     existing_preset_bytes = preset_path.read_bytes() if preset_path.is_file() else None
+    if existing_preset_bytes is None and host == "codex" and model_profile is None:
+        model_profile = "pro"
     existing_resolved_bytes = resolved_path.read_bytes() if resolved_path.is_file() else None
     existing_applied_bytes = applied_path.read_bytes() if applied_path.is_file() else None
     existing_config = (
@@ -2238,6 +2243,44 @@ def _resolve_file_snapshot(config_path: Path) -> dict:
     return result
 
 
+def chat_profile(value):
+    name = "-".join(value.strip().lower().split()).replace("+", "-plus")
+    if name not in (*PROFILE_TIERS, "inherit"):
+        raise ValueError("Choose basic, plus, pro, pro+, ultra, ultra+ or inherit")
+    return name
+
+
+def codex_chat(project, profile=None, role=None):
+    """Read the checked install and resolve an isolated chat selection."""
+    report = check_project(project, "codex", scope="auto")
+    if report["status"] != "in_sync" or report["hosts"]["codex"]["status"] != "in_sync":
+        raise ValueError("Refresh Plex for Codex before switching profiles")
+    base = report["resolved"]
+    if base.get("team") not in ("pnet", "bmad"):
+        raise ValueError("Chat profiles require a named Plex team")
+    root = Path(report["root"])
+    selected = base
+    if profile:
+        raw = (root / ".plex/preset.toml").read_bytes()
+        if sha256_bytes(raw) != base["source_sha256"]:
+            raise ValueError("Preset changed during profile selection")
+        selected = resolve({**tomllib.loads(raw.decode()), "model_profile": chat_profile(profile)})
+    if role and role not in base["roles"]:
+        raise ValueError("Role is not active in this team")
+    launches = {}
+    for key in ([role] if role else base["roles"]):
+        settings = selected["hosts"]["codex"][key]
+        launch = {"agent_type": "plex-" + key, "fork_turns": "none"}
+        if "model" in settings:
+            launch["model"] = settings["model"]
+        if "reasoning" in settings:
+            launch["reasoning_effort"] = settings["reasoning"]
+        launches[key] = launch
+    return {"team": base["team"], "scope": report["scope"], "default": base["model_profile"],
+            "profile": selected["model_profile"], "coordinator": selected["coordinator"].get("codex"),
+            "launches": launches}
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] not in SUBCOMMANDS and not argv[0].startswith("-"):
@@ -2245,6 +2288,11 @@ def main(argv=None):
 
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
+
+    chat = subparsers.add_parser("chat", help="Resolve Codex launches without changing the installation")
+    chat.add_argument("project", type=Path)
+    chat.add_argument("--profile", nargs="+")
+    chat.add_argument("--role")
 
     resolve_parser = subparsers.add_parser("resolve", help="Resolve a preset.toml without writing files")
     resolve_parser.add_argument("config", type=Path, help="Project or candidate preset.toml")
@@ -2276,7 +2324,9 @@ def main(argv=None):
     apply_parser.add_argument("--instructions", action="store_true", help="Also add/update the managed Plex block in the native instruction file")
     args = parser.parse_args(argv)
     try:
-        if args.subcommand == "resolve":
+        if args.subcommand == "chat":
+            output = codex_chat(args.project, " ".join(args.profile or []), args.role)
+        elif args.subcommand == "resolve":
             output = _resolve_file_snapshot(args.config)
         elif args.subcommand == "list":
             output = list_catalog()

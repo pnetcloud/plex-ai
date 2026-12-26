@@ -61,6 +61,8 @@ flowchart TD
 
 ## Chat-Beispiele
 
+Neue Codex-Installationen starten mit Pro. Mit `$plex ultra` oder `$plex pro` wechseln Sie das Profil für neue Agenten im aktuellen Chat.
+
 Dies sind **Chat-Anfragen, keine Terminalbefehle**. Platzhalter in spitzen Klammern vor dem Senden ersetzen.
 
 **Aufgabe koordinieren · Codex-Plugin**

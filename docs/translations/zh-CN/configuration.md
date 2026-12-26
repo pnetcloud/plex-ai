@@ -81,6 +81,10 @@ Codex 使用官方插件 `bmad-core-tools` 和 `bmad-method`。Claude Code 和 A
 多客户端 `--client` 模式使用共享档位。单客户端的 custom 菜单编辑已有命名配置档的角色覆盖；
 `custom` 不是保存的配置档。模型可用性取决于客户端和供应商。
 
+### Codex · 对话示例
+
+新安装的 Codex 默认使用 Pro。用 `$plex ultra` 或 `$plex pro` 切换当前对话中新启动的子智能体。 `$plex pro+` 与 `$plex pro plus` 等效，`$plex ultra+` 与 `$plex ultra plus` 等效。可直接附加任务。`$plex` 保持当前选择，`$plex status` 显示配置，`$plex reset` 恢复已保存的配置。`$plex default pro` 通过安装程序更改所有已配置客户端共享的默认值。已启动的智能体和主对话保留原模型。旧版本需更新一次并开启新对话。角色覆盖设置仍然优先。
+
 ## 交互模式
 
 交互安装仅为所有所选客户端询问一次模式，默认选中已保存模式，新安装默认 `balanced`。每次应用配置都会显式保存 `interaction`，包括刷新旧配置时。

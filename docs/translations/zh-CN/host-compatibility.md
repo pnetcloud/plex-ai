@@ -15,7 +15,7 @@ Gemini CLI 是另一个客户端，目前不支持；其他适配器不在当前
 
 ## 模型与权限限制
 
-Codex 渲染 `model` 和 `model_reasoning_effort`；Claude Code 与 Antigravity 渲染 `model` 和 `effort`。
+在 pnet 和 BMad 中，Codex 启动时接收 `model` 和 `reasoning_effort`。Claude Code 与 Antigravity 渲染 `model` 和 `effort`。
 实际可用性取决于客户端与模型。Antigravity 渲染接受原生的 `inherit`、`flash_lite`、`flash`、`pro` 档位。
 配置档中显式填写模型系列 ID 不代表原生客户端能够执行；不支持的路由会报错，不会静默替换。
 `inherit` 跟随父会话，不能为每个子智能体独立选择 Sonnet 或 Opus。

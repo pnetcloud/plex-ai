@@ -359,7 +359,7 @@ class ConfigTests(unittest.TestCase):
 
                 with patch.object(MODULE, "_atomic_write_bytes", edit_once):
                     with self.assertRaisesRegex(ValueError, "Concurrent modification"):
-                        apply_project(project, "codex", model_profile="openai-plus")
+                        apply_project(project, "codex", team="bmad", model_profile="openai-plus")
                 self.assertTrue(edited)
                 self.assertEqual((project / relpath).read_bytes(), b"concurrent user edit")
                 self.assertEqual({p: p.read_bytes() for p in project.glob(".codex/agents/*")}, before)
@@ -378,7 +378,7 @@ class ConfigTests(unittest.TestCase):
 
             with patch.object(MODULE, "_atomic_write_bytes", fail_after_edit):
                 with self.assertRaisesRegex(ValueError, "rollback needs recovery"):
-                    apply_project(project, "codex", model_profile="openai-plus")
+                    apply_project(project, "codex", team="bmad", model_profile="openai-plus")
             self.assertEqual(role_path.read_bytes(), b"concurrent role edit")
 
     def test_existing_apply_lock_prevents_changes(self):

@@ -261,13 +261,14 @@ class CustomSetupTests(unittest.TestCase):
             self.assertEqual(result, 0)
             source = project / ".plex/preset.toml"
             config = tomllib.loads(source.read_text())
-            self.assertEqual(config["model_profile"], "inherit")
+            self.assertEqual(config["model_profile"], "pro")
             self.assertEqual(config["claude"]["pm"], {"model": "opus"})
             self.assertEqual(config["codex"]["architect"], {"reasoning": "high"})
             pm = tomllib.loads((project / ".codex/agents/plex-pm.toml").read_text())
-            self.assertEqual((pm["model"], pm["model_reasoning_effort"]), ("test-strong", "max"))
-            dev = tomllib.loads((project / ".codex/agents/plex-dev.toml").read_text())
-            self.assertEqual((dev["model"], dev["model_reasoning_effort"]), ("test-fast", "low"))
+            self.assertNotIn("model", pm)
+            launches = CONFIG.codex_chat(project)["launches"]
+            for role, model, effort in (("pm", "test-strong", "max"), ("dev", "test-fast", "low")):
+                self.assertEqual((launches[role]["model"], launches[role]["reasoning_effort"]), (model, effort))
             before = source.read_bytes()
             CONFIG.apply_project(project, "codex")
             self.assertEqual(source.read_bytes(), before)

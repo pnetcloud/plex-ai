@@ -11,6 +11,13 @@ description: Coordinate coding agents when the user invokes Plex or explicitly r
 - Task size, complexity and file count do not activate Plex.
 - Otherwise work normally; do not load the coordinator.
 
+## Codex chat profiles
+
+- `$plex` or `plex` + Basic, Plus, Pro, Pro+, Ultra, Ultra+ or Inherit selects the chat profile. Accept “pro plus” and “ultra plus”. Treat remaining text as the task. Without a tier keep this chat’s selection or use the installed default (new installs: Pro).
+- Resolve before dispatch: `python3 <plugin-root>/skills/plex-setup/scripts/resolve_config.py chat <project> [--profile <tier>] [--role dev]`. Use the actual role. Pass its exact `launches` parameters to spawn. Omit unsupported `fork_turns` only with fresh context. Never silently inherit when overrides are unavailable.
+- Keep the selection in conversation and the existing Decisions entry `codex-profile` when writable. Switch only future assignments. Hand off changed roles to fresh workers without overlapping writes. Keep the root model, task and Goal.
+- `status` shows default and selection. `reset` clears the selection. Only `default <tier>` changes the saved profile. Normalize aliases, use `plex-setup` in the checked scope, disclose shared effects and clear the chat selection after success. A control alone needs no delegation.
+
 ## Roles and delegation
 
 - Root coordinates through active-team subagents: request collection, routing, handoffs, integration and final checks.
@@ -55,7 +62,7 @@ Use short Markdown updates in the user's language. Respect requested output form
 
 - **Plex Pro** · `BMad` `Auto` `×8` — once per new task after preflight and mode selection, before dispatch. Use the checked profile (e.g. `pro-plus` → Pro+), team, effective mode and Plex concurrency limit. Skip the header on continuation. Show the checked coordinator recommendation once if the host model is unknown or differs. Label it as recommended, never switch or block.
 - **→ Dev** `gpt-6.2-sol · medium` — after each accepted Plex launch. Put the purpose on the next line. Group parallel launches.
-- Show the role's configured `model` and `reasoning` from `hosts.<host>.<role>`, including overrides. Use `inherit` for inherited models, omit unset effort. These are configuration values. Report observed discrepancies and rejected launches explicitly.
+- For Codex show the selected launch settings. Otherwise show the role's configured `model` and `reasoning` from `hosts.<host>.<role>`, including overrides. Use `inherit` for inherited models, omit unset effort. These are configuration values. Report observed discrepancies and rejected launches explicitly.
 - **↻ Dev** for resumed work (repeat settings only if changed), **✓ Dev** for a meaningful result, **! Dev** for risk, **? Dev** for a required user decision, **✗ Dev** for a blocker or failure. Name the actual role and give one concrete update. Skip unchanged waits.
 - **✓ Done** · outcome · checks · remaining caveats. Use only after verified completion. For partial work, state what remains and why.
 

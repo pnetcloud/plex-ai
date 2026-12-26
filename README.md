@@ -145,6 +145,8 @@ settings; **Reconfigure** opens the menus. See [configuration](docs/configuratio
 
 ## Use in chat
 
+Codex starts on Pro for new installs. Switch the next workers in this chat with `$plex ultra` or `$plex pro`.
+
 These are **chat requests, not terminal commands**. Replace the placeholders.
 
 **Codex** — the same short names work in standard and dev installations:

@@ -15,7 +15,7 @@ Gemini CLI — отдельный неподдерживаемый клиент.
 
 ## Модели и разрешения
 
-Codex получает `model`, `model_reasoning_effort`; Claude Code и Antigravity — `model`,
+В командах pnet и BMad Codex получает `model` и `reasoning_effort` при запуске. Claude Code и Antigravity — `model`,
 `effort`. Доступность зависит от реального клиента и модели. Рендеринг Antigravity
 принимает `inherit`, `flash_lite`, `flash`, `pro`. Явный ID семейства в профиле не
 доказывает поддержку исполнения: неподдерживаемая маршрутизация вызывает сообщение,

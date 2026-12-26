@@ -741,8 +741,13 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             worker = tomllib.loads((root / ".codex/agents/plex-dev.toml").read_text())
             reviewer = tomllib.loads((root / ".codex/agents/plex-reviewer.toml").read_text())
-            self.assertEqual(worker["model_reasoning_effort"], "max")
-            self.assertEqual(reviewer["model"], "gpt-6.2-sol")
+            self.assertNotIn("model_reasoning_effort", worker)
+            self.assertNotIn("model", reviewer)
+            launches = json.loads(subprocess.check_output([
+                sys.executable, str(ROOT / "skills/plex-setup/scripts/resolve_config.py"), "chat", str(root)
+            ]))["launches"]
+            self.assertEqual(launches["dev"]["reasoning_effort"], "max")
+            self.assertEqual(launches["reviewer"]["model"], "gpt-6.2-sol")
 
     def test_invalid_input_and_missing_bmad_stop_without_writes(self):
         with tempfile.TemporaryDirectory(prefix="plex-installer-invalid-") as temp:

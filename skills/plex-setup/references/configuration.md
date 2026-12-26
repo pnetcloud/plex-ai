@@ -133,8 +133,8 @@ wrapper retains the mandatory binding for that role when model overrides and any
 extra legacy `skills` bindings are rendered.
 
 `resolve_config.py` renders only final settings:
-- In Codex it maps `model` to `model` and `reasoning` to `model_reasoning_effort` in
-  role TOML. Omitted fields remain absent, including when clearing a previous override.
+- Named Codex teams keep role TOML unpinned. The chat resolver maps settings to
+  `model` and `reasoning_effort` at spawn. Legacy unnamed teams retain TOML pins.
   Sandbox, approval settings and MCP servers inherit from the parent session;
   role TOML omits `sandbox_mode` and `approval_policy`. Read-only instructions are
   behavioral boundaries, not a separate Codex sandbox.

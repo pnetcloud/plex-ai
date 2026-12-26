@@ -104,6 +104,10 @@ through single-client `--host` setup and the resolver. Multi-client `--client` s
 uses shared tiers. The single-client custom menu edits per-role overrides on a named
 profile; `custom` itself is not a saved profile. Model availability remains host/provider-dependent.
 
+### Codex · Use in chat
+
+Codex starts on Pro for new installs. Switch the next workers in this chat with `$plex ultra` or `$plex pro`. Use `$plex pro+` or `$plex pro plus`, and `$plex ultra+` or `$plex ultra plus`. Append a task or send the command alone. `$plex` keeps the chat selection. `$plex status` shows it, `$plex reset` restores the saved profile and `$plex default pro` changes the installation default through setup. Shared defaults affect other configured clients. Existing workers and the main chat keep their models. Refresh old installations once and open a fresh chat. Role overrides still apply.
+
 ## Interaction
 
 Interactive setup asks for the mode once for all selected clients, with the saved mode selected (or `balanced` for a new installation). Every applied preset explicitly records `interaction`, including refreshed older presets.

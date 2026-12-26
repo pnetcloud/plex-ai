@@ -38,10 +38,10 @@ read-only, and the assignment checker accepts either snapshot format.
 | Field | Use |
 |---|---|
 | `team`, `process` | Selected team |
-| `model_profile` | Active profile for the task header |
+| `model_profile` | Installed default. Codex chat selection takes precedence |
 | `roles` | Active roles |
 | `skills`, optional `workflows` | Entry skills and assignment catalog |
-| `hosts.<host>.<role>` | Effective model/effort |
+| `hosts.<host>.<role>` | Installed model/effort before Codex chat selection |
 | `interaction`, `max_agents` | Interaction mode and concurrent Plex-assignment limit |
 
 Read `native_capacity` from the read-only configuration/status result; do not

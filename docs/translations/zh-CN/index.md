@@ -33,6 +33,7 @@ Plex 在 Codex、Claude Code 和 Antigravity 中配置并协调智能体团队�
 
 | 版本 | 变更 |
 |---|---|
+| [v0.24.0](releases/v0.24.0.md) | 在 Codex 对话中切换配置 |
 | [v0.23.1](releases/v0.23.1.md) | 按风险审查 |
 | [v0.23.0](releases/v0.23.0.md) | 由协调器选择执行路径 |
 | [v0.22.0](releases/v0.22.0.md) | 自动迁移插件 |

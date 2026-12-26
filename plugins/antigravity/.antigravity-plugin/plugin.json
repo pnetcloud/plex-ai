@@ -1,6 +1,6 @@
 {
   "name": "plex",
-  "version": "0.23.1",
+  "version": "0.24.0",
   "logo": "assets/hero.webp",
   "description": "Coordinate specialized coding agents with project presets."
 }

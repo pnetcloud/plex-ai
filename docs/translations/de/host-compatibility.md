@@ -15,7 +15,7 @@ Gemini CLI ist ein separater, nicht unterstützter Client. Weitere Adapter liege
 
 ## Modell- und Berechtigungsgrenzen
 
-Codex rendert `model` und `model_reasoning_effort`; Claude Code/Antigravity rendern
+Bei pnet und BMad erhält Codex `model` und `reasoning_effort` beim Start. Claude Code/Antigravity rendern
 `model` und `effort`. Verfügbarkeit hängt vom tatsächlichen Client/Modell ab.
 Antigravity-Rendering akzeptiert `inherit`, `flash_lite`, `flash`, `pro`. Eine explizite
 Familien-ID im Profil beweist keine native Ausführbarkeit; nicht unterstütztes Routing

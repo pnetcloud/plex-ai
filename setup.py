@@ -840,6 +840,8 @@ def setup_clients(args, clients, interactive):
     completed = []
     setup_mode = None
     instruction_choices = {}
+    if "codex" in clients:
+        clients = sorted(clients, key=lambda client: client != "codex")
     for client in clients:
         heading(f"Configure client: {client}")
         options = ["--host", client, "--scope", args.scope, "--project", str(project)]
@@ -1383,6 +1385,9 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
                     current = "keep-custom"
                 selected = choose("Work mode", choices, current)
                 args.team = None if selected in {"keep-custom", current} and existing else selected
+        fresh_default = ("pro" if shared_profile else "openai-pro") if args.host == "codex" else "inherit"
+        if existing is None and not configure_interactively and args.model_profile is None:
+            args.model_profile = fresh_default
         preview_profile = args.model_profile
         if configure_interactively and preview_profile is None and existing:
             selected_team = args.team or CONFIG.resolve(existing)["team"] or (
@@ -1469,7 +1474,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
                 notice("Profiles configure subagents. The final plan shows effective models, including project overrides.")
                 if not shared_profile:
                     choices["custom"] = "Choose model and reasoning for each agent"
-                current_profile = saved_profile(existing) if existing else "inherit"
+                current_profile = saved_profile(existing) if existing else fresh_default
                 current = current_profile
                 if current not in choices:
                     current = next((tier for tier in sorted(CONFIG.PROFILE_TIERS, key=len, reverse=True)

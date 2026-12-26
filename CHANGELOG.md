@@ -4,6 +4,12 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.24.0] — 2026-12-26
+
+- Switch Codex subagent profiles in one chat with `$plex pro` or `$plex ultra`. Both `pro plus` and `ultra plus` also accept the short forms `pro+` and `ultra+`.
+- Use `$plex status`, `$plex reset` and `$plex default <profile>` to inspect the selection, return to the saved profile or change the default. New Codex installations default to Pro.
+- Resolve models and reasoning at launch for PNet and BMad. Refresh existing Codex roles with `plex update` and start a new chat once.
+
 ## [0.23.1] — 2026-12-19
 
 - Skip separate review for verified low-risk edits. Reuse independent BMad review and request only missing coverage or review of material changes.
