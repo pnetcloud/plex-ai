@@ -6,15 +6,13 @@
 
 [English](../../../README.md) · [Русский](../ru/README.md) · [Deutsch](README.md) · [简体中文](../zh-CN/README.md)
 
-**Team zusammenstellen. Arbeit koordinieren.**
+**Ein Auftrag. Ein eingespieltes KI-Team.**
 
-Plex ist ein **Agent Harness für Multi-Agent-Orchestrierung und Koordination** in
-OpenAI Codex, Anthropic Claude Code und Google Antigravity. Ein wiederverwendbares
-Team installieren, Modellprofil wählen und Plex mit Umsetzung, Review und Prüfung beauftragen.
+Plex ist ein offenes Werkzeug für **Multi-Agenten-Orchestrierung** in OpenAI Codex, Claude Code und Google Antigravity. Geben Sie Ziel und Prüfkriterien vor. Plex wählt Fachrollen aus, koordiniert ihre Arbeit und zeigt die geprüften Ergebnisse.
 
 [![Latest Release](https://img.shields.io/github/v/release/pnetcloud/plex-ai?display_name=tag&style=flat-square)](https://github.com/pnetcloud/plex-ai/releases/latest) [![CI](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/github/license/pnetcloud/plex-ai?style=flat-square)](https://github.com/pnetcloud/plex-ai/blob/main/LICENSE)
 
-**[Installieren](#quickstart)** · **[Funktionsweise](../../../README.md#how-it-works)** · **[Dokumentation](index.md)** · **[Releases](https://github.com/pnetcloud/plex-ai/releases/latest)** · **[Problem melden](https://github.com/pnetcloud/plex-ai/issues)**
+**[Installieren](#quickstart)** · **[Funktionsweise](#how-it-works)** · **[Chat-Steuerung](#use-in-chat)** · **[Befehle erstellen](https://pnetcloud.github.io/plex-ai/)** · **[Dokumentation](index.md)** · **[Releases](https://github.com/pnetcloud/plex-ai/releases/latest)** · **[Problem melden](https://github.com/pnetcloud/plex-ai/issues)**
 
 **Status: aktive Entwicklung; zur Erprobung verfügbar.** Unterstützung und Prüfungsumfang
 unterscheiden sich je Client.
@@ -22,6 +20,8 @@ unterscheiden sich je Client.
 <a id="quickstart"></a>
 
 ## Schnellstart
+
+Einzelner Skill gewünscht? [Portables Paket installieren](distribution.md).
 
 Im Projektverzeichnis ausführen. Erforderlich sind Git, curl, die CLI des gewählten Clients sowie
 uv oder Python 3.11+:
@@ -47,53 +47,63 @@ Das Plugin allein konfiguriert kein Team. Im Dev-Modus ersetzen lokale Skill-Lin
 
 [Voraussetzungen, BMad, Dev-Modus und alle Optionen](installation.md).
 
-## Ablauf
+**Codex**
 
-Der aktuelle Chat behält sein Modell und prüft das Ergebnis. Der Koordinator leitet klare Aufgaben direkt weiter. Der PM hilft bei offenen Anforderungen, formaler Planung oder einer unabhängigen Einschätzung.
-
-```mermaid
-flowchart TD
-    A[Deine Aufgabe] --> B[Aktueller Chat aktualisiert den Status]
-    B --> P[Koordinator wählt die Route]
-    P --> C[Ausgewählte Rollen bearbeiten Aufträge]
-    C --> D[Koordinator integriert und prüft]
+```text
+$plex pro x2 auto Ermittle die Einstiegspunkte und den Testbefehl. Keine Änderungen.
 ```
+
+## Warum Plex?
+
+- **[Autonomie und Freigaben](autonomy.md)** — Überlassen Sie Routinekorrekturen dem Team. Entscheidungen mit Freigabepflicht bleiben bei Ihnen.
+- **[Kontext und Gedächtnis](context-management.md)** — Jede Rolle erhält Ziel, erlaubte Dateien und einen Test. Ausführliche Protokolle bleiben im jeweiligen Chat.
+- **[Modelle auswählen](model-strategy.md)** — Wählen Sie Modelle und Denkaufwand je Rolle, ohne den Hauptchat umzustellen.
+- **[Wie Plex Aufgaben verteilt](orchestration.md)** — Prüfen Sie unabhängig voneinander und nutzen Sie vorhandene Reviews derselben Version.
+- **[Ergebnis prüfen](role-contracts.md)** — Legen Sie vor der Umsetzung Abnahmekriterien fest. Prüfen Sie die Ergebnisse und noch offene Tests.
+
+<details>
+<summary>Demo in 35 Sekunden · Codex ×2</summary>
+
+![Explorer + QA](../../assets/readme/plex-demo.gif)
+
+</details>
+
+<a id="use-in-chat"></a>
 
 ## Chat-Beispiele
 
-Neue Codex-Installationen starten mit **Pro ×4 balanced**. Mit `$plex ultra x8 auto` erlauben Sie im aktuellen Chat bis zu acht parallele Aufträge.
+Neue Codex-Projekte starten mit **Pro ×4 balanced**. Client-Limits gelten. Im Chat eingeben.
 
-Dies sind **Chat-Anfragen, keine Terminalbefehle**. Platzhalter in spitzen Klammern vor dem Senden ersetzen.
+| Codex | Wirkung |
+|---|---|
+| `$plex` | Gespeicherte Vorgaben im neuen Chat nutzen |
+| `$plex pro` / `$plex ultra` | Profil wechseln und gespeichertes Limit übernehmen |
+| `$plex ultra x8 auto` | Ultra, bis zu acht Aufträge, Auto |
+| `$plex x2` | Höchstens zwei offene Aufträge |
+| `$plex balanced` | Nur den Interaktionsmodus wechseln |
+| `$plex status` | Gespeicherte und aktive Werte vergleichen |
+| `$plex reset` | Chat-Anpassungen zurücksetzen |
+| `$plex default pro x4 auto` | Neue Vorgaben speichern |
 
-**Aufgabe koordinieren · Codex-Plugin**
+**Claude Code** · `/plex:plex` · `/plex:plex-setup`
 
-```text
-$plex Koordiniere <Aufgabe>. Anforderungen: <Anforderungen>. Prüfe <Abnahmekriterien>.
-```
+**Antigravity** · `Use Plex`
 
-**Änderung prüfen**
+**Codex** · `$plex-setup` · [Beispielaufgaben](examples.md)
 
-```text
-$plex Prüfe <Änderung> anhand von <Anforderungen>. Melde Befunde und Prüflücken.
-```
+<a id="how-it-works"></a>
 
-**Team prüfen oder konfigurieren**
+## Ablauf
 
-```text
-$plex-setup Prüfe die Plex-Konfiguration dieses Projekts.
-$plex-setup Konfiguriere dieses Projekt: Team <Team>, Profil <Profil>, Interaktion <Modus>.
-```
+| Aufgabe | Team | Beispielablauf |
+|---|---|---|
+| Bekannter Fehler | PNet / BMad | Dev → gezielter Test |
+| Unklare Regression | PNet | Explorer → Dev → QA |
+| Offene Abnahmekriterien | BMad | PM → PO → Dev |
+| Neue Dienstgrenze | BMad | Architect → Dev → Reviewer |
+| Neuer Bezahlablauf | BMad | UX → Dev → Browsertest |
 
-**Aufgabe koordinieren · Claude-Code-Plugin**
-
-```text
-/plex:plex Koordiniere <Aufgabe>. Anforderungen: <Anforderungen>. Prüfe <Abnahmekriterien>.
-/plex:plex-setup Prüfe die Plex-Konfiguration dieses Projekts.
-```
-
-In Codex gelten `$plex` und `$plex-setup` für Standard- und Dev-Installationen. In anderen Clients den installierten Skill auswählen oder ausdrücklich bitten: `Nutze Plex zur Koordination von <Aufgabe>.`
-
-Installation startet keine Koordination. `plex-setup` konfiguriert; `plex` koordiniert die Arbeit.
+[Arbeitsweisen im Vergleich](comparison.md) · [Beispielaufgaben](examples.md)
 
 ## Teams und Modelle
 
@@ -106,48 +116,18 @@ Installation startet keine Koordination. `plex-setup` konfiguriert; `plex` koord
 
 ### Modi der Agenten-Orchestrierung
 
-Plex ist ein **AI Agent Orchestrator** in deinem Coding-Client. Dein Chat übernimmt
-die **Koordination**: der Chat formuliert die Aufgabe, spezialisierte Subagenten liefern
-Entscheidungen und Entwickler setzen die Arbeit zur Prüfung um. Modellprofile verteilen
-Luna, Sol und Astra oder Haiku, Sonnet und Opus auf diese Rollen; der Koordinator behält dein Chatmodell.
-
-Drei unabhängige Einstellungen: **Team** (`pnet` oder BMad-Workflows),
-**Modellprofil** (Inherit / Basic / Plus / Pro / Pro+ / Ultra / Ultra+) und **Interaktionsmodus**:
-
 | Modus | Zusammenarbeit mit dem Team |
 |---|---|
 | **Interactive** | Anforderungen und wesentliche Entscheidungen gemeinsam klären |
 | **Balanced** · Standard | Routinefragen selbst lösen; bei wesentlichen offenen Entscheidungen und erforderlichen Freigaben nachfragen |
 | **Auto** | Autorisierte Arbeit ohne Warten auf Antworten ausführen; Ergebnisse und Blocker melden |
 
-### Modelle nach Profil
-
 Dies sind **Plex-Konfigurationsprofile**, unabhängig von den Abonnements der Anbieter.
 Für die **Multi-Agent-Orchestrierung in OpenAI Codex** empfehlen beide Teams **GPT-6.2 Sol** als Koordinator auf Plus (low), Pro (medium) und Pro+ (high). Auf Ultra (low) und Ultra+ (medium) empfehlen wir **GPT-6.3 Astra** und konfigurieren Dev und DevOps entsprechend. Wähle das Modell im Hauptchat selbst. Plex konfiguriert nur die Subagenten.
 
-Jede Zelle zeigt **Entwicklung → Code-Review** für das mitgelieferte `pnet`-Team.
+Bei PNet mit Codex Pro übernimmt **GPT-6.1 Terra** die Entwicklung und **GPT-6.2 Sol** die Prüfung. Claude Code kombiniert Haiku, Sonnet und Opus. Antigravity kann das gewählte Gemini-Modell übernehmen.
 
-| Client / Modellanbieter | Basic | Plus | Pro | Pro+ | Ultra | Ultra+ |
-|---|---|---|---|---|---|---|
-| OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Astra → Astra | Astra → Astra |
-| Claude Code / Anthropic | Haiku → Haiku | Haiku → Sonnet | Haiku → Sonnet | Sonnet → Sonnet | Sonnet → Opus | Sonnet → Opus |
-| Antigravity / Google Gemini | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
-| Antigravity / Anthropic | Sonnet low → Sonnet low | Sonnet low → Sonnet medium | Sonnet low → Sonnet high | Sonnet medium → Sonnet high | Sonnet medium → Opus medium | Sonnet high → Opus high |
-
-Wählen Sie in Google Antigravity das empfohlene Modell im Hauptchat, damit Dev es übernimmt: Gemini 4 Hydrogen (Basic–Pro), Carbon (Pro+) oder Neon (Ultra/Ultra+). Carbon und Neon erfordern den entsprechenden Google-Zugang.
-
-- **Basic:** ein Basismodell für alle `pnet`-Rollen. **Plus:** getrennte Modelle für Umsetzung und Review, sofern konfiguriert.
-- **Pro:** Terra für Codex-Entwicklung; höhere Reasoning-Stufen für ausgewählte Rollen anderer Clients. **Pro+:** Sol/Sonnet für Entwicklung und Review. **Ultra:** Spezialisten mit Astra/Opus. **Ultra+:** höherer Reasoning-Effort.
-- **BMad:** dieselben Entwicklungs-/Review-Paare, aber Basic nutzt für Review bereits Sol, Sonnet, `inherit` beziehungsweise Sonnet medium. Planung, Architektur und weitere Rollen haben eigene Einstellungen.
-- **Inherit:** Vorgaben des Clients/der Sitzung. In Gemini-Profilen legt `inherit` kein bestimmtes Gemini-Pro-Modell fest.
-
-Konfigurierte IDs: Luna = `gpt-6-luna`, Terra = `gpt-6.1-terra`, Sol (GPT-6.2 Sol) = `gpt-6.2-sol`, Astra (GPT-6.3 Astra) = `gpt-6.3-astra`.
-Die Claude-Code-Profile verwenden fest Haiku 5.5, Sonnet 5.5 und Opus 5.5. Verwenden Sie Claude Code ab 2.1.293 mit Zugriff auf diese Anthropic-Modelle. Bei anderen Modell-IDs können Sie das Modell im Projekt überschreiben oder inherit wählen.
-
-Die Anthropic-Profile in Antigravity verwenden `claude-sonnet-5-5-{low,medium,high}` und `claude-opus-5-5-{low,medium,high}`.
-Dies sind mitgelieferte Einstellungen, keine Garantie für Modellverfügbarkeit oder Einsparungen. Setup zeigt die wirksamen Einstellungen einschließlich Projektüberschreibungen.
-
-[Alle pnet-Rollen](../../../teams/pnet/profiles/) · [Alle BMad-Rollen](../../../teams/bmad/profiles/) · [Profilkonfiguration](configuration.md)
+[Modelle auswählen](model-strategy.md)
 
 ## Terminalbefehle
 
@@ -160,6 +140,12 @@ Dies sind mitgelieferte Einstellungen, keine Garantie für Modellverfügbarkeit 
 | Team dieses Projekts entfernen | `plex uninstall` |
 
 Fehlt der optionale Befehl `plex`, stattdessen `~/.local/share/plex-ai/setup.sh` verwenden. **Update only** behält Einstellungen; **Reconfigure** öffnet die Menüs.
+
+## Ergebnisse und Grenzen
+
+Im Oktober 2026 bestanden 15 abgeschlossene Durchläufe derselben Formularaufgabe alle 12 Browserprüfungen. Abbrüche sind separat erfasst. Ohne Kontrollgruppe mit reinem Codex belegen diese historischen Daten keinen Qualitäts- oder Kostenvorteil für 0.26.0.
+
+[Anleitungen](index.md) · [Messwerte](testing.md) · [Testlabor](benchmark.md)
 
 ## Deinstallation
 

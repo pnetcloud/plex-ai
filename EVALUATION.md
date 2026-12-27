@@ -1,5 +1,7 @@
 # Plex evaluation
 
+Run the [benchmark lab](benchmarks/README.md) to prepare matched fixtures and summarize scored attempts. No model calls are started automatically.
+
 See [testing and efficiency](docs/testing.md) for the compiled results and measurement limits.
 
 Use the [experiment plan](docs/templates/experiment-plan.md) before a live

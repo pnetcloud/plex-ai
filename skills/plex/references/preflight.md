@@ -5,7 +5,7 @@ After activation, run this read-only check before first delegation and after set
 ## 1. Locate the package
 
 - Resolve the skill directory's symlinks.
-- `<plugin-root>` is two directories above the real skill folder.
+- Portable skill: use the bundled `runtime/` beside `SKILL.md`. Native plugin: `<plugin-root>` is two directories above the real skill folder.
 - In dev mode, the project skill links into the working checkout.
 - Use this package's checker and `teams/` definitions. An incomplete package is a blocker; do not borrow another checkout.
 

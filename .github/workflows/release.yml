@@ -18,6 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Assemble tagged packages
+        run: |
+          python3 distribution.py dist --tag "$GITHUB_REF_NAME"
+          (cd dist/release && sha256sum --check SHA256SUMS)
       - name: Publish release from tagged notes
         shell: bash
         env:
@@ -28,4 +35,4 @@ jobs:
             --jq '.content' | base64 --decode > "$RUNNER_TEMP/release-notes.md"
           gh release create "$GITHUB_REF_NAME" --verify-tag \
             --title "Plex AI $GITHUB_REF_NAME" \
-            --notes-file "$RUNNER_TEMP/release-notes.md"
+            --notes-file "$RUNNER_TEMP/release-notes.md" dist/release/*.zip dist/release/SHA256SUMS

@@ -4,6 +4,14 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.26.0] — 2026-12-27
+
+- Explore task routing, autonomy, context and model choices in four languages. Try a Codex request builder and a 35-second walkthrough.
+- Prepare six matched benchmark fixtures and score acceptance, interventions, token usage and cost across five configurations.
+- Install a single portable Plex skill with its setup guide, resolver, both team catalogs and model profiles.
+- Build native archives for Codex, Claude Code and Antigravity with installation instructions, plugin metadata and SHA-256 checksums.
+- Preview removal of managed roles from a standalone installation. An incomplete skill now reports missing team definitions instead of listing an empty catalog.
+
 ## [0.25.0] — 2026-12-26
 
 - Combine profile, concurrency and interaction in one Codex chat request such as `$plex ultra x8 auto`. Change one setting at a time or save new defaults.

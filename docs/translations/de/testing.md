@@ -2,6 +2,8 @@
 
 [English](../../testing.md) · [Русский](../ru/testing.md) · [Deutsch](testing.md) · [简体中文](../zh-CN/testing.md)
 
+[Neuen Vergleich vorbereiten](benchmark.md)
+
 ## Umfang und Methode
 
 Zeitraum: 16.–18. Oktober 2026. Die Entwicklungsproben verwenden eine Aufgabe:

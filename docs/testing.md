@@ -2,6 +2,8 @@
 
 [English](testing.md) · [Русский](translations/ru/testing.md) · [Deutsch](translations/de/testing.md) · [简体中文](translations/zh-CN/testing.md)
 
+[Prepare the new matched comparison](benchmark.md)
+
 ## Scope and method
 
 Evidence window: October 16–18, 2026. These are development smoke trials on one

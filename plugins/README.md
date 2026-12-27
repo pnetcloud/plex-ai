@@ -28,3 +28,18 @@ to preserve existing local marketplace registrations; they contain no plugin cod
 and built packages in place while registered as a local marketplace, particularly
 for Claude Code, which can load local marketplace plugins in place. Package updates
 still use each host's native update behavior and versioning.
+
+## Distribution builds
+
+Run `python3 distribution.py dist` with a new output directory. Review the results before distribution.
+
+- `dist/portable/` is a standalone Git tree for skills clients. From another project run
+  `npx skills add /absolute/path/to/dist/portable --skill plex -a codex`.
+  It exposes one skill, with setup instructions and both teams under its own runtime.
+- `dist/marketplace/` contains ready-to-use Codex and Claude marketplace indexes and all
+  three native plugin directories. Register this directory with the client. Keep it available.
+- `dist/release/` contains the four ZIPs and SHA256SUMS. Native manifests are at the
+  archive root. The portable ZIP contains a single plex folder.
+
+The source repository still uses the checkout installer. Do not copy a source skill
+alone. CI retains the generated trees for review. It does not submit catalog entries.

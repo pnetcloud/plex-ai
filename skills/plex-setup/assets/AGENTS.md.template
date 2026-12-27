@@ -45,8 +45,8 @@ For Codex commands such as `$plex ultra x8 auto`, follow the skill’s chat cont
 
 ### Setup
 
-- Use `plex-setup` to configure or refresh the team; configuration does not
-  activate coordination.
+- Use `plex-setup` or the portable Plex setup guide to configure or refresh
+  the team. Configuration does not activate coordination.
 
 ### Boundaries
 

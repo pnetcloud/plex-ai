@@ -2,6 +2,8 @@
 
 [English](../../testing.md) · [Русский](../ru/testing.md) · [Deutsch](../de/testing.md) · [简体中文](testing.md)
 
+[准备新一轮对比](benchmark.md)
+
 ## 范围与方法
 
 证据时间范围：2026 年 10 月 16–18 日。这些开发验证运行采用同一个 Focus Session 任务：

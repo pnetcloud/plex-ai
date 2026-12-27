@@ -52,3 +52,15 @@
 # Portable tests; generated caches and private benchmark evidence stay ignored.
 !/tests/
 !/tests/*.py
+
+!/distribution.py
+!/docs/assets/readme/icon.png
+!/docs/assets/readme/portable-demo.png
+
+!/benchmarks/
+!/benchmarks/README.md
+!/benchmarks/lab.py
+!/docs/assets/readme/plex-demo.gif
+!/docs/index.html
+
+!/docs/.nojekyll

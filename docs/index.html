@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plex AI · Team configuration and guides</title>
+<meta name="description" content="Choose a Plex team, build a Codex request and explore native multi-agent orchestration for Codex, Claude Code and Antigravity.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cyan:#25d5d9;--paper:#f6f7f4;--muted:#a9c5c6;--line:#305052}
+body{margin:0;background:#081d20;color:var(--paper);font:16px/1.55 Manrope,system-ui,sans-serif}
+main,header,footer{max-width:1120px;margin:auto;padding:0 32px}
+header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{height:80px;border-bottom:1px solid var(--line)}nav{gap:20px}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+strong{font-size:21px;letter-spacing:-.7px}strong span{color:var(--cyan)}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+img{display:block;width:100%;height:auto}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,4.1vw,58px);letter-spacing:-.045em;line-height:1.04;margin:16px 0}
+h2{font-size:26px;letter-spacing:-.6px}p,footer{color:var(--muted)}
+small{font:600 12px monospace;letter-spacing:1.4px;color:#f2b632}
+.links{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px}
+form{display:flex;align-items:end;gap:16px;margin:20px 0;flex-wrap:wrap}
+label{flex:1;min-width:132px;color:var(--muted);font-size:14px}
+select,button{font:inherit;border:1px solid #477174;color:var(--paper);background:#092a2e;padding:10px 12px;border-radius:6px;min-height:44px}
+select{display:block;width:100%;margin-top:5px}
+button{cursor:pointer;background:var(--cyan);font-weight:600;color:#092a2e;border:0}
+output{display:block;font:18px/1.5 monospace;padding:17px 20px;background:#051619;border-left:3px solid var(--cyan);overflow-wrap:anywhere}
+#note{margin-top:12px;font-size:14px}
+#guides{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;margin-top:16px}
+#guides a{padding:12px 0;border-top:1px solid var(--line)}
+footer{padding-top:22px;padding-bottom:38px;font-size:14px}
+@media(max-width:740px){main,header,footer{padding-inline:18px}.hero{grid-template-columns:1fr;gap:20px}section{padding:28px 0}#guides{grid-template-columns:1fr 1fr}nav{gap:12px}nav a{font-size:14px}.line{gap:8px}form{gap:12px}button{width:100%}}
+@media(max-width:420px){#guides{grid-template-columns:1fr}header{height:auto;padding-block:16px}}
+</style>
+<header><strong>Plex <span>AI</span></strong><nav><a href="#learn">Guides</a><a href="https://github.com/pnetcloud/plex-ai/releases">Downloads</a><a href="https://github.com/pnetcloud/plex-ai">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>AGENT ORCHESTRATION</small>
+<h1>One prompt.<br>One coordinated team.</h1>
+<p>Choose who investigates, who implements and how to verify the result. Work in Codex, Claude Code or Google Antigravity.</p>
+<div class="links"><a href="https://github.com/pnetcloud/plex-ai#quickstart">Install Plex →</a><a href="https://github.com/pnetcloud/plex-ai/blob/main/docs/comparison.md">Compare workflows</a></div>
+</div>
+<img src="assets/readme/hero-banner.png" width="960" height="320" alt="Plex AI by pNet">
+</section>
+<section>
+<div class="line"><h2>Build a Codex request</h2><small>CHAT PREVIEW</small></div>
+<p>Select settings for an existing team. Copy the prefix and add your task in Codex.</p>
+<form id="settings">
+<label>Profile<select id="profile"><option>Basic</option><option>Plus</option><option selected>Pro</option><option>Pro+</option><option>Ultra</option><option>Ultra+</option><option>Inherit</option></select></label>
+<label>Max assignments<select id="limit"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+<label>Interaction<select id="mode"><option>Interactive</option><option selected>Balanced</option><option>Auto</option></select></label>
+<button type="button" id="copy">Copy request</button>
+</form>
+<output id="request" aria-live="polite">$plex pro x4 balanced</output>
+<p id="note">Host limits and required approvals still apply. The main chat keeps its model.</p>
+</section>
+<section id="learn">
+<div class="line"><h2>Guides</h2>
+<select id="language" aria-label="Guide language" style="width:auto"><option value="en">English</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="zh-CN">简体中文</option></select></div>
+<div id="guides"></div>
+<noscript><a href="https://github.com/pnetcloud/plex-ai/tree/main/docs">Read the documentation on GitHub</a></noscript>
+</section>
+</main>
+<footer><span>Plex AI · pNet · MIT</span><a href="assets/readme/plex-demo.gif">Watch the 35-second Codex demo →</a></footer>
+<script>
+const el = id => document.getElementById(id);
+const pages = {
+  installation:['Installation','Установка','Installation','安装'],
+  distribution:['Downloads','Пакеты','Pakete','安装包'],
+  orchestration:['Task routing','Маршруты','Aufgabenverteilung','任务分配'],
+  autonomy:['Autonomy','Автономность','Autonomie','自主执行'],
+  'context-management':['Context and memory','Контекст и память','Kontext und Gedächtnis','上下文与记忆'],
+  'model-strategy':['Model profiles','Профили моделей','Modellprofile','模型配置'],
+  examples:['Examples','Примеры','Beispiele','示例'],
+  comparison:['Compare workflows','Сравнение подходов','Vergleich','工作方式对比'],
+  architecture:['Architecture','Архитектура','Architektur','架构'],
+  'host-compatibility':['Compatibility','Совместимость','Kompatibilität','兼容性'],
+  benchmark:['Benchmark lab','Лаборатория','Testlabor','基准实验室'],
+  testing:['Measured results','Результаты','Messwerte','测试结果']
+};
+function renderGuides() {
+  const language = el('language');
+  const folder = language.value === 'en' ? '' : 'translations/'+language.value+'/';
+  el('guides').replaceChildren(...Object.entries(pages).map(([key, names]) => {
+    const link = document.createElement('a');
+    link.lang = language.value;
+    link.textContent = names[language.selectedIndex];
+    link.href = 'https://github.com/pnetcloud/plex-ai/blob/main/docs/'+folder+key+'.md';
+    return link;
+  }));
+}
+function preview() {
+  el('request').value = ('$plex '+el('profile').value+' x'+el('limit').value+' '+el('mode').value).toLowerCase();
+  el('copy').textContent = 'Copy request';
+}
+el('language').onchange = renderGuides;
+el('settings').onchange = preview;
+el('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el('request').value);
+    el('copy').textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(el('request'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    el('copy').textContent = 'Copy selected text';
+  }
+};
+renderGuides();
+preview();
+</script>
+</html>

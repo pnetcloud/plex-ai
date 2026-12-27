@@ -1,6 +1,8 @@
 ---
 name: plex-setup
 description: List, check, configure or refresh Plex teams and model profiles for Codex, Claude Code or Antigravity, at project or user scope.
+license: MIT
+compatibility: Python 3.11+ and Codex, Claude Code or Antigravity with native agents. BMad is optional.
 ---
 
 # Plex setup
@@ -108,3 +110,9 @@ remaining issues and any required host reload. File checks do not prove live mod
 
 BMad's optional [review policy](../../teams/bmad/review-policy.md) is a separate,
 explicitly requested change; ordinary setup does not apply it.
+
+## 4. Remove
+
+Preview `python3 <plugin-root>/skills/plex-setup/scripts/resolve_config.py uninstall <project> --host codex`.
+Select the actual host and scope. Add `--yes` only for an authorized removal.
+For checkout installations with managed skill aliases, use `plex uninstall` instead.

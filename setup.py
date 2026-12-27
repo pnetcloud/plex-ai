@@ -348,6 +348,10 @@ def build_plugin(host):
             name = source.relative_to(ROOT).as_posix()
             if name.startswith(prefix):
                 target = name[len(prefix):]
+            elif name == "plugins/INSTALL.md":
+                target = "README.md"
+            elif name == "docs/assets/readme/icon.png":
+                target = "assets/icon.png"
             elif host == "antigravity" and name == "docs/assets/readme/hero.webp":
                 target = "assets/hero.webp"
             elif source.relative_to(ROOT).parts[0] in ("skills", "teams") or name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
@@ -357,7 +361,7 @@ def build_plugin(host):
             if source.is_symlink() or not source.resolve().is_relative_to(ROOT) or not source.is_file():
                 raise ValueError(f"Missing or unsafe public package file: {name}")
             files[target] = source.read_bytes()
-    required = {f".{host}-plugin/plugin.json", "skills/plex/SKILL.md",
+    required = {"README.md", "assets/icon.png", f".{host}-plugin/plugin.json", "skills/plex/SKILL.md",
                 "skills/plex-setup/scripts/resolve_config.py",
                 "skills/plex-setup/assets/AGENTS.md.template", "teams/pnet/team.toml",
                 "teams/pnet/profiles/inherit.toml",

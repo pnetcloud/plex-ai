@@ -8,6 +8,8 @@
 
 Plex 在 Codex、Claude Code 和 Antigravity 中配置并协调智能体团队。
 
+[Codex 命令生成器](https://pnetcloud.github.io/plex-ai/)
+
 ## 从这里开始
 
 1. [安装 Plex](installation.md) — 环境要求、标准模式和开发模式。
@@ -24,6 +26,14 @@ Plex 在 Codex、Claude Code 和 Antigravity 中配置并协调智能体团队�
 | [角色契约](role-contracts.md) | 职责和执行指令 |
 | [开发](development.md) | 源码布局与检查 |
 | [测试与效率](testing.md) | 实测结果、token、成本和质量观察 |
+| [任务分配](orchestration.md) | 路径与审查 |
+| [自主执行与审批](autonomy.md) | 决策和边界 |
+| [上下文与记忆](context-management.md) | 任务交接 |
+| [模型选择](model-strategy.md) | 配置与成本 |
+| [任务示例](examples.md) | 对话示例 |
+| [安装包](distribution.md) | ZIP、CLI、插件 |
+| [工作方式对比](comparison.md) | PNet、BMad、Codex |
+| [基准测试实验室](benchmark.md) | 可重复试验 |
 
 实验请使用[评估协议](../../../EVALUATION.md)、[实验计划](templates/experiment-plan.md)
 和[报告模板](templates/evaluation-report.md)。英文是维护源；各语言版本使用相同文件名。
@@ -33,6 +43,7 @@ Plex 在 Codex、Claude Code 和 Antigravity 中配置并协调智能体团队�
 
 | 版本 | 变更 |
 |---|---|
+| [v0.26.0](releases/v0.26.0.md) | 独立技能与原生插件 |
 | [v0.25.0](releases/v0.25.0.md) | 在 Codex 对话中管理团队 |
 | [v0.24.0](releases/v0.24.0.md) | 在 Codex 对话中切换配置 |
 | [v0.23.1](releases/v0.23.1.md) | 按风险审查 |

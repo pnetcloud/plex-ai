@@ -2,15 +2,13 @@
 
 # Plex AI
 
-**Compose your team. Coordinate the work.**
+**One prompt. A coordinated team of AI agents.**
 
-An open-source **agent harness for multi-agent orchestration and coordination** in
-OpenAI Codex, Anthropic Claude Code and Google Antigravity. Compose specialist teams,
-choose model profiles, and integrate verified work inside your coding client.
+Plex is an open-source agent harness for **multi-agent orchestration** in OpenAI Codex, Claude Code and Google Antigravity. Give your chat a goal and a way to check it. Plex assigns specialists, coordinates their work and reports what they verified.
 
 [![Latest Release](https://img.shields.io/github/v/release/pnetcloud/plex-ai?display_name=tag&style=flat-square)](https://github.com/pnetcloud/plex-ai/releases/latest) [![CI](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/github/license/pnetcloud/plex-ai?style=flat-square)](https://github.com/pnetcloud/plex-ai/blob/main/LICENSE)
 
-**[Install](#quickstart)** · **[How it works](#how-it-works)** · **[Documentation](docs/README.md)** · **[Releases](https://github.com/pnetcloud/plex-ai/releases/latest)** · **[Report an issue](https://github.com/pnetcloud/plex-ai/issues)**
+**[Install](#quickstart)** · **[How it works](#how-it-works)** · **[Chat controls](#use-in-chat)** · **[Request builder](https://pnetcloud.github.io/plex-ai/)** · **[Documentation](docs/README.md)** · **[Releases](https://github.com/pnetcloud/plex-ai/releases/latest)** · **[Report an issue](https://github.com/pnetcloud/plex-ai/issues)**
 
 [English](README.md) · [Русский](docs/translations/ru/README.md) · [Deutsch](docs/translations/de/README.md) · [简体中文](docs/translations/zh-CN/README.md)
 
@@ -18,6 +16,8 @@ choose model profiles, and integrate verified work inside your coding client.
 client.
 
 ## Quickstart
+
+Prefer a standalone skill? [Install the complete portable package](docs/distribution.md).
 
 Run from your project directory. Requires Git, curl, the selected client CLI, and uv or Python 3.11+.
 [Review the installer](install.sh) before executing it.
@@ -30,7 +30,7 @@ Choose clients, team and model profile; confirm the plan. **Project** scope is r
 Open a new client session, then ask Plex to coordinate a task:
 
 ```text
-$plex Coordinate <task>. Requirements: <requirements>. Verify <acceptance criteria>.
+$plex pro x2 auto Map the project entry points and find the test command. No edits.
 ```
 
 This is a **Codex chat request**, not a shell command. [Other clients](#use-in-chat) use their native skill entry point.
@@ -52,26 +52,53 @@ are preserved. BMad mode offers its selected dependencies and project initializa
 
 [Prerequisites, installation options and BMad setup →](docs/installation.md)
 
+## Why Plex?
+
+- **[Autonomy and approvals](docs/autonomy.md)** — Let the team handle routine fixes. Keep approvals for decisions that need you.
+- **[Context and memory](docs/context-management.md)** — Give each specialist a goal, allowed files and a test. Keep detailed logs in the working thread.
+- **[Choosing models](docs/model-strategy.md)** — Choose reasoning and models by role without switching the main chat.
+- **[How Plex routes work](docs/orchestration.md)** — Run independent checks together. Reuse an adequate review of the same revision.
+- **[Check the result](docs/role-contracts.md)** — Agree on acceptance criteria before implementation. Ask for the observed result and any checks still missing.
+
+<details>
+<summary>Watch the 35-second walkthrough · Codex ×2</summary>
+
+![Explorer + QA](docs/assets/readme/plex-demo.gif)
+
+</details>
+
+## Use in chat
+
+New Codex projects start with **Pro ×4 balanced**. Client limits apply. Use these in chat.
+
+| Codex | Effect |
+|---|---|
+| `$plex` | Use saved defaults in a fresh chat |
+| `$plex pro` / `$plex ultra` | Switch profile and restore the saved limit |
+| `$plex ultra x8 auto` | Select Ultra, up to eight assignments, Auto |
+| `$plex x2` | Limit unfinished assignments to two |
+| `$plex balanced` | Change interaction only |
+| `$plex status` | Compare saved and active settings |
+| `$plex reset` | Clear chat overrides |
+| `$plex default pro x4 auto` | Save new defaults |
+
+**Claude Code** · `/plex:plex` · `/plex:plex-setup`
+
+**Antigravity** · `Use Plex`
+
+**Codex** · `$plex-setup` · [Tasks to try](docs/examples.md)
+
 ## How it works
 
-**Your current chat coordinates the work and keeps its model.** It sends clear tasks directly to the right specialist, asks PM for unresolved requirements or formal planning, and checks the result. Related followups reuse [session state](skills/plex/references/coordinator-state.md).
+| Task | Team | Example route |
+|---|---|---|
+| Known defect | PNet / BMad | Dev → targeted test |
+| Unknown regression | PNet | Explorer → Dev → QA |
+| Unclear acceptance criteria | BMad | PM → PO → Dev |
+| New service boundary | BMad | Architect → Dev → Reviewer |
+| New checkout interaction | BMad | UX → Dev → browser check |
 
-![The coordinator updates session state, defers unrelated requests, chooses a route, then verifies scoped specialist work.](docs/assets/readme/workflow.svg)
-
-The diagram illustrates the workflow, not a separate application interface. A team is a toolbox,
-not a pipeline that must run every role. Plex works within your client's permissions.
-Installation does not activate coordination: invoke the `plex` skill when you want it.
-
-## What you get
-
-| Capability | What it gives you |
-|---|---|
-| **Specialist teams** | [Planning, exploration, development, review and QA](docs/product.md), selected for the task |
-| **Model profiles** | [Subagent models and reasoning](docs/configuration.md) configured independently of the main chat |
-| **Bounded delegation** | [Clear assignments, context and write ownership](docs/role-contracts.md) |
-| **Review and verification** | [Independent checks and completion evidence](docs/role-contracts.md), with unresolved gaps reported |
-| **Native integration** | [Roles and skills inside your existing client](docs/host-compatibility.md) |
-| **Optional BMad** | [Installed BMad personas and workflows](teams/bmad/README.md), with model-aware delegation |
+[Choosing a workflow](docs/comparison.md) · [Tasks to try](docs/examples.md)
 
 ## Supported coding clients
 
@@ -97,75 +124,18 @@ recommendation without switching the running chat's model.
 
 ### Agent orchestration modes
 
-Plex is an **AI agent orchestrator** inside your coding client. Your chat acts as the
-**coordinator**: it frames the task, specialist subagents contribute decisions,
-and developers implement work for review. Model profiles assign Luna, Sol and Astra
-or Haiku, Sonnet and Opus to those roles; the coordinator retains your chat model.
-
-Choose three independent settings: **team** (`pnet` or BMad workflows),
-**model profile** (Inherit / Basic / Plus / Pro / Pro+ / Ultra / Ultra+) and **interaction mode**:
-
 | Mode | How the team works with you |
 |---|---|
 | **Interactive** | Discuss requirements and meaningful choices together |
 | **Balanced** · default | Resolve routine choices; ask about consequential unresolved decisions and required checkpoints |
 | **Auto** | Execute authorized work without waiting for answers; report results and blockers |
 
-### Models by profile
-
 These are **Plex configuration profiles**, independent of provider subscription plans.
 For **multi-agent orchestration in OpenAI Codex**, both teams recommend **GPT-6.2 Sol** for the coordinator on Plus (low), Pro (medium) and Pro+ (high). On Ultra (low) and Ultra+ (medium), both teams recommend **GPT-6.3 Astra** for the coordinator and assign it to Dev and DevOps. Select the main-chat model yourself. Plex configures only the subagents.
 
-Each cell shows **development → code review** in the bundled `pnet` team.
+PNet on Codex Pro uses **GPT-6.1 Terra** for development and **GPT-6.2 Sol** for review. Claude Code profiles combine Haiku, Sonnet and Opus. Antigravity can inherit the main Gemini model.
 
-| Client / model provider | Basic | Plus | Pro | Pro+ | Ultra | Ultra+ |
-|---|---|---|---|---|---|---|
-| OpenAI Codex | Luna → Luna | Luna → Sol | Terra → Sol | Sol → Sol | Astra → Astra | Astra → Astra |
-| Claude Code / Anthropic | Haiku → Haiku | Haiku → Sonnet | Haiku → Sonnet | Sonnet → Sonnet | Sonnet → Opus | Sonnet → Opus |
-| Antigravity / Google Gemini | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` | `inherit` → `inherit` |
-| Antigravity / Anthropic | Sonnet low → Sonnet low | Sonnet low → Sonnet medium | Sonnet low → Sonnet high | Sonnet medium → Sonnet high | Sonnet medium → Opus medium | Sonnet high → Opus high |
-
-For Google Antigravity, select the recommended main-chat model so Dev inherits it: Gemini 4 Hydrogen (Basic–Pro), Carbon (Pro+) or Neon (Ultra/Ultra+). Carbon and Neon require eligible Google access.
-
-- **Basic:** one base model across `pnet` roles. **Plus:** separate implementation and review models where configured.
-- **Pro:** Terra development in Codex; more reasoning for selected roles in other clients. **Pro+:** Sol/Sonnet development and review. **Ultra:** Astra/Opus specialists join. **Ultra+:** higher reasoning effort.
-- **BMad:** uses team- and provider-specific role recipes; the table above is for `pnet`.
-- **Inherit:** use client/session defaults. In the Gemini profiles, `inherit` is not a pinned Gemini Pro model.
-
-Configured IDs: Luna = `gpt-6-luna`, Terra = `gpt-6.1-terra`, Sol (GPT-6.2 Sol) = `gpt-6.2-sol`, Astra (GPT-6.3 Astra) = `gpt-6.3-astra`.
-Claude Code profiles pin Haiku 5.5, Sonnet 5.5 and Opus 5.5. Use Claude Code 2.1.293 or newer with access to these Anthropic model IDs. For a provider with different IDs, set a project model override or choose the inherit profile.
-
-Antigravity’s Anthropic profiles use `claude-sonnet-5-5-{low,medium,high}` and `claude-opus-5-5-{low,medium,high}`.
-These are shipped settings, not a guarantee of model availability or cost savings. Setup shows effective settings including project overrides.
-
-[All pnet role settings](teams/pnet/profiles/) · [All BMad role settings](teams/bmad/profiles/) · [Profile configuration](docs/configuration.md)
-
-Choose interaction and concurrency settings for your project. **Update only** preserves
-settings; **Reconfigure** opens the menus. See [configuration](docs/configuration.md).
-
-## Use in chat
-
-New Codex installations start with **Pro ×4 balanced**. Try `$plex ultra x8 auto` to run up to eight independent assignments in this chat.
-
-These are **chat requests, not terminal commands**. Replace the placeholders.
-
-**Codex** — the same short names work in standard and dev installations:
-
-```text
-$plex Coordinate <task>. Requirements: <requirements>. Verify <acceptance criteria>.
-$plex Review <change> against <requirements>. Report findings and verification gaps.
-$plex-setup Check this project's Plex configuration.
-```
-
-**Claude Code:**
-
-```text
-/plex:plex Coordinate <task>. Requirements: <requirements>. Verify <acceptance criteria>.
-/plex:plex-setup Check this project's Plex configuration.
-```
-
-In other clients, select the installed skill or ask: `Use Plex to coordinate <task>.`
-`plex-setup` configures the team; `plex` coordinates its work.
+[Choosing models](docs/model-strategy.md)
 
 ## Terminal commands
 
@@ -183,12 +153,9 @@ Uninstall preserves surrounding instructions, preferences, backups and the share
 
 ## Evidence and limitations
 
-[Testing and efficiency](docs/testing.md) documents how trials were conducted, measured token
-usage, historical cost estimates and the owner's subjective quality assessments. Early
-single-run comparisons are observations, not statistical proof or a guarantee of savings.
-[Compatibility](docs/host-compatibility.md) separates configuration checks from live model execution.
+In October 2026, 15 completed trials of one form passed all 12 browser checks. Stopped attempts are tracked separately. These historical trials have no plain Codex control and cannot establish a quality or cost advantage for 0.26.0.
 
-Plex has no separate daemon or web UI. Interfaces may change as the project develops.
+[Guides](docs/README.md) · [Measured results](docs/testing.md) · [Benchmark lab](docs/benchmark.md)
 
 ## Documentation and contributing
 

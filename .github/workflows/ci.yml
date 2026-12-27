@@ -43,3 +43,30 @@ jobs:
             --mount "type=bind,source=$PWD,target=/plex,readonly" \
             --workdir /plex --env PYTHONDONTWRITEBYTECODE=1 \
             python:3.11-slim python tests/smoke_install.py
+
+  distribution:
+    name: Portable skill and native packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm install --prefix "$RUNNER_TEMP/cli" --ignore-scripts --no-audit --no-fund skills@1.10.1
+      - name: Test the actual Skills CLI and build both distribution trees
+        run: |
+          export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
+          command -v skills
+          python3 -m unittest discover -s tests -p test_distribution.py -v
+          python3 distribution.py dist
+          (cd dist/release && sha256sum --check SHA256SUMS)
+      - name: Preserve installable Git trees for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: plex-distribution
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error

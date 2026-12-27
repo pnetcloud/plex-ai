@@ -33,7 +33,7 @@ ANTIGRAVITY_MODELS = (
     "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-3.8-flash-high",
     "gemini-4-argon-low", "gemini-4-argon-medium", "gemini-4-argon-high",
 )
-SUBCOMMANDS = {"chat", "resolve", "list", "render", "check", "apply"}
+SUBCOMMANDS = {"chat", "resolve", "list", "render", "check", "apply", "uninstall"}
 SKILL_PREFIX_RE = re.compile(
     r"^(Before substantive work, resolve and read these real installed skills "
     r"using the host active skill inventory:\s*)([^.\n]+)(\.)",
@@ -553,6 +553,8 @@ def list_catalog() -> dict:
     for path in sorted((ROOT / "teams").glob("*/team.toml")):
         if not path.is_symlink():
             teams[path.parent.name] = tomllib.loads(path.read_text(encoding="utf-8"))
+    if not teams:
+        raise ValueError("Incomplete Plex package. Install the complete plugin or portable skill from https://github.com/pnetcloud/plex-ai/releases.")
     return {"teams": teams, "model_profiles": {name: load_model_profiles(name) for name in teams}}
 
 
@@ -2367,9 +2369,16 @@ def main(argv=None):
     check_parser.add_argument("--scope", choices=("project", "user", "auto"), default="auto")
     apply_parser.add_argument("--scope", choices=("project", "user"), default="project")
     apply_parser.add_argument("--instructions", action="store_true", help="Also add/update the managed Plex block in the native instruction file")
+    remove = subparsers.add_parser("uninstall", help="Preview or remove managed roles for one client")
+    remove.add_argument("project", type=Path)
+    remove.add_argument("--host", choices=HOSTS, required=True)
+    remove.add_argument("--scope", choices=("project", "user"), default="project")
+    remove.add_argument("--yes", action="store_true", help="Apply the previewed removal")
     args = parser.parse_args(argv)
     try:
-        if args.subcommand == "chat":
+        if args.subcommand == "uninstall":
+            output = uninstall_project(args.project, args.host, args.scope, dry_run=not args.yes)
+        elif args.subcommand == "chat":
             output = codex_chat(args.project, " ".join(args.profile or []), args.role,
                                 select=args.select, current=args.current, active=args.active)
         elif args.subcommand == "resolve":

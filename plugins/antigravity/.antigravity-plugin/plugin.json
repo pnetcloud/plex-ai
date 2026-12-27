@@ -1,6 +1,15 @@
 {
   "name": "plex",
-  "version": "0.25.0",
-  "logo": "assets/hero.webp",
-  "description": "Coordinate specialized coding agents with project presets."
+  "version": "0.26.0",
+  "logo": "assets/icon.png",
+  "description": "Coordinate coding agents with project roles, model profiles and verified handoffs.",
+  "author": {
+    "name": "pnetcloud",
+    "url": "https://github.com/pnetcloud"
+  },
+  "displayName": "Plex AI",
+  "suggestedPrompts": [
+    "Preview Plex setup for this project.",
+    "Use Plex to review this change."
+  ]
 }

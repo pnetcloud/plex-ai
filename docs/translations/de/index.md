@@ -8,6 +8,8 @@
 
 Plex konfiguriert und koordiniert Agententeams in Codex, Claude Code und Antigravity.
 
+[Interaktive Codex-Steuerung](https://pnetcloud.github.io/plex-ai/)
+
 ## Hier beginnen
 
 1. [Plex installieren](installation.md) — Voraussetzungen, Standard- und Dev-Modus.
@@ -24,6 +26,14 @@ Plex konfiguriert und koordiniert Agententeams in Codex, Claude Code und Antigra
 | [Rollenverträge](role-contracts.md) | Verantwortlichkeiten und Anweisungen |
 | [Entwicklung](development.md) | Quellstruktur und Prüfungen |
 | [Tests und Effizienz](testing.md) | Ergebnisse, Token, Kosten und Qualitätsbeobachtungen |
+| [Wie Plex Aufgaben verteilt](orchestration.md) | Wege und Reviews |
+| [Autonomie und Freigaben](autonomy.md) | Entscheidungen und Grenzen |
+| [Kontext und Gedächtnis](context-management.md) | Übergaben |
+| [Modelle auswählen](model-strategy.md) | Profile und Kosten |
+| [Beispielaufgaben](examples.md) | Chat-Beispiele |
+| [Installationspakete](distribution.md) | ZIP, CLI, Plugins |
+| [Arbeitsweisen im Vergleich](comparison.md) | PNet, BMad, Codex |
+| [Testlabor](benchmark.md) | Reproduzierbare Tests |
 
 Für Experimente: [Prüfprotokoll](../../../EVALUATION.md),
 [Versuchsplan](templates/experiment-plan.md) und [Berichtsvorlage](templates/evaluation-report.md).
@@ -34,6 +44,7 @@ Englisch ist die gepflegte Quelle; Übersetzungen spiegeln die Dateinamen.
 
 | Version | Änderungen |
 |---|---|
+| [v0.26.0](releases/v0.26.0.md) | Portabler Skill und native Plugins |
 | [v0.25.0](releases/v0.25.0.md) | Teamsteuerung im Codex-Chat |
 | [v0.24.0](releases/v0.24.0.md) | Profile im Codex-Chat |
 | [v0.23.1](releases/v0.23.1.md) | Risikobasierte Reviews |

@@ -1,6 +1,8 @@
 ---
 name: plex
 description: Coordinate coding agents when the user invokes Plex or explicitly requests coordinated multi-agent work. Select roles, delegate bounded tasks and verify results.
+license: MIT
+compatibility: Python 3.11+ and Codex, Claude Code or Antigravity with native agents. BMad is optional.
 ---
 
 # Plex

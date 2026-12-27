@@ -1,6 +1,29 @@
 {
   "name": "plex",
-  "version": "0.25.0",
-  "description": "Coordinate specialized coding agents with project presets.",
-  "skills": "./skills"
+  "version": "0.26.0",
+  "description": "Coordinate coding agents with project roles, model profiles and verified handoffs.",
+  "skills": "./skills",
+  "author": {
+    "name": "pnetcloud",
+    "url": "https://github.com/pnetcloud"
+  },
+  "interface": {
+    "displayName": "Plex AI",
+    "shortDescription": "Coordinate specialized coding agents",
+    "longDescription": "Configure project roles, assign bounded work and verify results in Codex. Use the built-in PNet team or an existing BMad installation.",
+    "developerName": "pnetcloud",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://github.com/pnetcloud/plex-ai",
+    "defaultPrompt": [
+      "Preview Plex setup for this project.",
+      "Use Plex to review this change."
+    ],
+    "brandColor": "#06B6D4",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  },
+  "onboardingSkill": "./skills/plex-setup/SKILL.md"
 }
