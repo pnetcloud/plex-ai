@@ -211,7 +211,7 @@ class OutputTests(unittest.TestCase):
     def test_downloaded_bootstrap_remains_standalone(self):
         with tempfile.TemporaryDirectory() as temp:
             script = Path(temp) / "releases.py"
-            shutil.copy2(ROOT / "skills/plex-setup/scripts/releases.py", script)
+            shutil.copy2(ROOT / "releases.py", script)
             result = subprocess.run([sys.executable, str(script), "--help"], capture_output=True, text=True, timeout=10)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("--release", result.stdout)

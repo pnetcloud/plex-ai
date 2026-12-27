@@ -46,6 +46,7 @@ English is the maintained source; translations mirror these filenames.
 
 | Version | Changes |
 |---|---|
+| [v0.27.0](releases/v0.27.0.md) | Verified updates and optional Claude access |
 | [v0.26.0](releases/v0.26.0.md) | Portable skill and native plugins |
 | [v0.25.0](releases/v0.25.0.md) | Codex chat controls |
 | [v0.24.0](releases/v0.24.0.md) | Codex chat profiles |

@@ -199,10 +199,12 @@ class PackageTests(unittest.TestCase):
                 self.assertIn("interaction.md#questions-and-blockers", coordinator)
             for relative in ("references/assignments.md", "assets/assignment.md.template",
                              "scripts/check_assignment.py", "assets/response.md.template",
-                             "assets/coordinator-state.template", "references/coordinator-state.md",
-                             "scripts/check_coordinator_state.py"):
+                             "assets/coordinator-state.template", "references/coordinator-state.md"):
                 source = Path("skills/plex") / relative
                 self.assertEqual((package / source).read_bytes(), (ROOT / source).read_bytes())
+            checker = Path("skills/plex-setup/scripts/check_coordinator_state.py")
+            self.assertEqual((package / checker).read_bytes(), (ROOT / checker).read_bytes())
+            self.assertFalse((package / "skills/plex-setup/scripts/releases.py").exists())
             skill_root = (package / manifest.get("skills", "./skills")).resolve()
             self.assertTrue(skill_root.is_relative_to(package))
             names = set()
@@ -391,12 +393,12 @@ class PackageTests(unittest.TestCase):
 
             # Exercise the checkout entrypoint too: it must grant the cache path, not .build.
             project = Path(temp) / "pnet"
-            result = subprocess.run([sys.executable, str(ROOT / "setup.py"), "--host", "claude",
+            result = subprocess.run([sys.executable, str(ROOT / "setup.py"), "--host", "claude", "--allow-claude-read",
                                      "--project", str(project), "--team", "pnet", "--yes", "--no-command"],
                                     env=env, text=True, capture_output=True, timeout=60)
             self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
             permissions = json.loads((project / ".claude/settings.local.json").read_text())["permissions"]["allow"]
-            self.assertIn(f"Read(/{package}/**)", permissions)
+            self.assertIn(f"Read(/{package}/skills/plex/**)", permissions)
             self.assertFalse(any(str(export) in rule for rule in permissions))
             receipt = tomllib.loads((project / ".plex/applied.toml").read_text())
             self.assertEqual(receipt["hosts"]["claude"]["permissions"]["package"], str(package))

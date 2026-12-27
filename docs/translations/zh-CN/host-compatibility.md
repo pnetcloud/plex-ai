@@ -38,6 +38,6 @@ Plex 通过 `Agent.subagent_type` 选择原生角色。任务标签放入 `descr
 `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` 和 `CLAUDE_CODE_EFFORT_LEVEL`）可能覆盖角色设置；
 确认路由前应检查实际执行情况。
 
-Claude 安装器在 `.claude/settings.local.json` 中管理限定范围的 allow 规则（用户级为 Claude 配置目录中的 `settings.json`）。完整安装从原生清单获取真实插件缓存路径，并显式更新已有缓存。仅角色刷新保留已记录的包路径；独立运行的 resolver 使用自身包或源码根目录。保留个人规则；修改托管规则会产生冲突。卸载仅删除 Plex 自有规则，并使用备份与回滚。BMad 仅增加已安装技能目录的读取权限，不授予通用 runtime 执行权限。Claude 的 BMad 安装采用 `--copy`，与 Codex 共享技能副本分离。
+默认保留 Claude 的设置和现有授权。使用 `--allow-claude-read` 可将 Plex 管理的规则替换为仅允许读取两个 Plex 技能目录和团队目录的规则。不会自动批准 Shell 命令或 BMad 目录访问。卸载仅删除 Plex 管理的规则，保留个人设置。
 
 经过核验的插件绝对路径通过 Markdown Inputs 传递。文件检查不能证明活动会话权限或模型路由；更新插件后请重启 Claude。测试覆盖 CLI 2.1.310 的安装、缓存更新及配置，而非所有模型和配置组合。

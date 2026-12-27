@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills/plex/scripts/check_coordinator_state.py"
+SCRIPT = ROOT / "skills/plex-setup/scripts/check_coordinator_state.py"
 TEMPLATE = ROOT / "skills/plex/assets/coordinator-state.template"
 SPEC = importlib.util.spec_from_file_location("plex_coordinator_state", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
@@ -130,7 +130,7 @@ class CoordinatorStateTests(unittest.TestCase):
     def test_markdown_cli_conversion_does_not_write_or_hide_invalid_state(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            source = root / "legacy.json"
+            source = root / "session-123.json"
             before = json.dumps(state()).encode("utf-8")
             source.write_bytes(before)
             result = subprocess.run([sys.executable, str(SCRIPT), str(source), "--markdown"],
@@ -163,6 +163,9 @@ class CoordinatorStateTests(unittest.TestCase):
             self.assertFalse(legacy.exists())
             wrong = root / "another-session.md"
             wrong.write_text(markdown.read_text())
+            self.assertTrue(MODULE.validate_file(wrong))
+            self.assertTrue(MODULE.validate_file(wrong.with_suffix(".json")))
+            wrong.with_suffix(".json").write_text(json.dumps(state()))
             self.assertTrue(MODULE.validate_file(wrong.with_suffix(".json")))
 
     def test_private_work_ignore_rule_covers_session_state(self):
@@ -376,7 +379,7 @@ class CoordinatorStateTests(unittest.TestCase):
                         recursion_errors)
 
         with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp) / "state.json"
+            path = Path(temp) / "session-123.json"
             path.write_bytes(exact)
             before = path.read_bytes()
             result = subprocess.run([sys.executable, str(SCRIPT), str(path)],

@@ -12,6 +12,10 @@ Read applicable project instructions. Use Python 3.11+ and the resolver below,
 from this installed package. Do not merge settings or render native roles by hand.
 Do not install packages, initialize Git or change credentials and host permissions.
 
+Use the complete native plugin or portable archive from one release. A copy
+of this folder alone lacks the team catalog. Source updates run separately in
+the distribution CLI. Never infer permission grants from a saved receipt.
+
 ## 1. Identify the request
 
 Use the current host and working project unless the user specifies another target.

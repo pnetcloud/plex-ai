@@ -12,6 +12,6 @@
 
 Сверьте выбранный файл с SHA256SUMS того же выпуска. В исходной папке skills/plex нет каталога команд. После настройки откройте новый чат. Если изменились унаследованные настройки клиента, обновите роли в целевой среде.
 
-[GitHub releases](https://github.com/pnetcloud/plex-ai/releases) · [ZIP · v0.26.0](releases/v0.26.0.md) · [Build](../../../plugins/README.md)
+[GitHub releases](https://github.com/pnetcloud/plex-ai/releases) · [ZIP · v0.27.0](releases/v0.27.0.md) · [Build](../../../plugins/README.md)
 
 [← Руководства](index.md) · [Сравнение подходов](comparison.md)

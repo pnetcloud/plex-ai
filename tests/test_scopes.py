@@ -37,7 +37,7 @@ class ScopeTests(unittest.TestCase):
 
     def write_checkpoint(self, root, session="session-1"):
         checker = C._coordinator_state_checker()
-        value, errors = checker.load_file(ROOT / "skills/plex/assets/coordinator-state.template")
+        value, errors = checker.load_bytes((ROOT / "skills/plex/assets/coordinator-state.template").read_bytes())
         self.assertEqual(errors, [])
         value["session_id"] = session
         path = root / ".plex/work" / (session + ".json")
@@ -137,6 +137,19 @@ class ScopeTests(unittest.TestCase):
                 self.assertFalse((project / ".plex/applied.toml").exists())
                 self.assertFalse(list((project / ".codex/agents").glob("*.toml")))
 
+    def test_no_external_checker_execution(self):
+        work = self.project / ".plex/work"
+        work.mkdir(parents=True)
+        other = self.project / "skills/plex/scripts"
+        other.mkdir(parents=True)
+        (other / "check_coordinator_state.py").write_text("raise AssertionError('external checker ran')")
+        with patch.object(C, 'ROOT', self.project):
+            self.assertEqual(C.plan_coordinator_memory(self.project)[0]["issues"], [])
+        with patch.object(C, '__file__', str(other / "missing/resolve_config.py")):
+            summary, changes = C.plan_coordinator_memory(self.project)
+        self.assertEqual(summary["status"], "attention")
+        self.assertFalse(changes)
+
     def test_memory_migration_does_not_follow_symlinks(self):
         legacy, value, _ = self.write_checkpoint(self.project)
         original = legacy.read_bytes()
@@ -157,7 +170,7 @@ class ScopeTests(unittest.TestCase):
         ignore.write_bytes(original)
         result = C.apply_project(self.project, "codex", team="pnet")
         markdown = legacy.with_suffix(".md")
-        self.assertEqual(ignore.read_bytes(), original + b"*\n")
+        self.assertEqual(ignore.read_bytes(), original + f"/{markdown.name}\n".encode())
         self.assertEqual((self.project / ".gitignore").read_text(), "*.json\n")
         ignored = subprocess.run(["git", "-C", str(self.project), "check-ignore", "-q", "--no-index",
                                   str(markdown.relative_to(self.project))])

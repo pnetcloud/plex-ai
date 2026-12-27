@@ -171,6 +171,7 @@ Codex 也可通过 `/plugins` 浏览器卸载插件。参见 [OpenAI 插件指�
 |---|---|
 | `--dev / --no-dev` | 链接本地技能或退出开发模式，仅限 Codex/project。 |
 | `--archive-other-agents` | Codex：明确授权将所选范围内其他可处理代理移至备份。 |
+| `--allow-claude-read` | 允许读取 Plex 技能与团队目录，不授予 Bash 权限。 |
 | `--roles-only` | 跳过 Plex 插件安装；显式 BMad 选项仍有效。 |
 | `--command / --no-command` | 创建 ~/.local/bin/plex（默认）或跳过；开发模式不创建命令。 |
 | `--install-command` | 仅安装命令，不替换其他命令，不能与 --dev 组合。 |
@@ -191,6 +192,7 @@ Codex 也可通过 `/plugins` 浏览器卸载插件。参见 [OpenAI 插件指�
 
 | 参数 | 用途 |
 |---|---|
+| `--source-commit SHA` | 无人值守安装或更新时，请指定完整的 GitHub 提交 SHA。先运行 `plex update --dry-run` 核对。交互模式会在下载前请求确认。`--yes` 仅用于确认配置。 |
 | `--release TAG` | 使用发布标签，例如 v0.5.11。 |
 | `--development` | 使用 main，不启用 --dev。 |
 | `--checkout PATH` | 仅用于 GitHub 引导安装，默认 ~/.local/share/plex-ai。 |

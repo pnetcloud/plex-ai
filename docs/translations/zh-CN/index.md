@@ -43,6 +43,7 @@ Plex 在 Codex、Claude Code 和 Antigravity 中配置并协调智能体团队�
 
 | 版本 | 变更 |
 |---|---|
+| [v0.27.0](releases/v0.27.0.md) | 更新验证与可选的 Claude 权限 |
 | [v0.26.0](releases/v0.26.0.md) | 独立技能与原生插件 |
 | [v0.25.0](releases/v0.25.0.md) | 在 Codex 对话中管理团队 |
 | [v0.24.0](releases/v0.24.0.md) | 在 Codex 对话中切换配置 |

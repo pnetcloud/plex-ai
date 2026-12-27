@@ -4,6 +4,13 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.27.0] — 2026-12-27
+
+- Verify the downloaded helper, selected GitHub commit and setup entry points. Unattended updates require the full approved SHA via `--source-commit`.
+- Leave Claude permissions unchanged by default. Opt in with `--allow-claude-read` for read-only access to Plex resources without new Bash grants.
+- Restrict new backups, validate checkpoint session IDs and narrow migration ignore rules. Bundle the validator with setup and keep the updater outside skills.
+- Link the skills and installation packages to the Plex project page and source repository.
+
 ## [0.26.0] — 2026-12-27
 
 - Explore task routing, autonomy, context and model choices in four languages. Try a Codex request builder and a 35-second walkthrough.

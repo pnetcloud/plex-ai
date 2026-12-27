@@ -176,8 +176,8 @@ und erzwingt nicht das Lesen einer zusätzlichen Anweisungsdatei.
 | `.plex/applied.toml` | Client-Receipt und verwaltete Hashes |
 | `.plex/skill-aliases.toml` | Codex-Verknüpfungen für kurze Namen; erzeugter Eigentumsnachweis |
 | `.plex/dev.json` | Codex-Dev-Links und Projekt-Plugin-Override; Eigentumsnachweis |
-| `.plex/backups/` | Ersetzte Dateien und ausgeschiedene Rollen |
-| `.claude/settings.local.json` | Plex-eigene Claude-Berechtigungen; persönliche Einstellungen bleiben erhalten |
+| `.plex/backups/` | Ersetzte Dateien und ausgeschiedene Rollen — Neue Sicherungen sind nur für den Besitzer zugänglich und werden von Git ignoriert. Entfernen Sie unnötige Kopien nach der Prüfung. Die Rechte älterer Sicherungen bleiben erhalten. |
+| `.claude/settings.local.json` | Lesezugriff auf Plex-Skills und Teams erlauben. Keine Bash-Freigaben. |
 
 Generierte Rollen/Receipts nicht manuell bearbeiten. Fremde oder geänderte verwaltete
 Dateien, Symlinks und parallele Applies blockieren unsichere Updates.

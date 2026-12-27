@@ -173,6 +173,7 @@ Ausgelassene Einstellungen behalten ihre Werte. Jeder angewendete Preset speiche
 |---|---|
 | `--dev / --no-dev` | Lokale Skills verknüpfen oder Dev verlassen; nur Codex/project. |
 | `--archive-other-agents` | Codex: andere geeignete Agenten im gewählten Bereich ausdrücklich ins Backup verschieben. |
+| `--allow-claude-read` | Lesezugriff auf Plex-Skills und Teams erlauben. Keine Bash-Freigaben. |
 | `--roles-only` | Plex-Plugin überspringen; explizite BMad-Optionen gelten weiter. |
 | `--command / --no-command` | ~/.local/bin/plex erstellen (Standard) oder überspringen; Dev erstellt keinen Befehl. |
 | `--install-command` | Nur den Befehl installieren; fremde Befehle bleiben erhalten, nicht mit --dev kombinierbar. |
@@ -193,6 +194,7 @@ Ausgelassene Einstellungen behalten ihre Werte. Jeder angewendete Preset speiche
 
 | Option | Zweck |
 |---|---|
+| `--source-commit SHA` | Für unbeaufsichtigte Installationen und Updates den vollständigen GitHub-Commit angeben. Vorher mit `plex update --dry-run` prüfen. Im Dialog den Commit vor dem Download bestätigen. `--yes` gilt nur für die Konfiguration. |
 | `--release TAG` | Veröffentlichten Tag verwenden, z. B. v0.5.11. |
 | `--development` | main verwenden; aktiviert nicht --dev. |
 | `--checkout PATH` | Nur GitHub-Bootstrap; Standard ~/.local/share/plex-ai. |

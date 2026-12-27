@@ -363,6 +363,7 @@ def build_plugin(host):
             files[target] = source.read_bytes()
     required = {"README.md", "assets/icon.png", f".{host}-plugin/plugin.json", "skills/plex/SKILL.md",
                 "skills/plex-setup/scripts/resolve_config.py",
+                "skills/plex-setup/scripts/check_coordinator_state.py",
                 "skills/plex-setup/assets/AGENTS.md.template", "teams/pnet/team.toml",
                 "teams/pnet/profiles/inherit.toml",
                 "teams/pnet/coordinator.md", "teams/bmad/coordinator.md"}
@@ -857,6 +858,8 @@ def setup_clients(args, clients, interactive):
                               ("--yes", args.yes), ("--no-command", not args.command)):
             if enabled:
                 options.append(flag)
+        if args.allow_claude_read and client == "claude":
+            options.append("--allow-claude-read")
         if args.archive_other_agents and client == "codex":
             options.append("--archive-other-agents")
         if args.install_bmad:
@@ -1043,8 +1046,8 @@ def coordinator_memory_summary(memory):
           "ok" if memory["status"] == "in_sync" else "warn")
     if memory.get("migrated"):
         notice(f"Migrated {len(memory['migrated'])} coordinator checkpoints to Markdown; originals backed up.", "ok")
-    elif memory["json"] and not memory["issues"]:
-        notice("Legacy coordinator checkpoints migrate automatically when setup is applied.")
+    elif memory["json"]:
+        notice("Apply converts eligible JSON checkpoints and adds their Markdown filenames to .plex/work/.gitignore.")
     for issue in memory["issues"]:
         notice(issue, "warn")
 
@@ -1245,6 +1248,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
     update_options = parser.add_argument_group("Source updates")
     parser.add_argument("action", nargs="?", choices=("setup", "status", "update", "uninstall"), default="setup")
     output_options.add_argument("--json", action="store_true", help="Machine-readable status or uninstall output (no styling)")
+    update_options.add_argument("--source-commit", help="Approve a full commit for unattended update")
     update_options.add_argument("--release", help="Published tag for update; defaults to newest published release")
     update_options.add_argument("--development", action="store_true", help="Explicitly update to main")
     target_options.add_argument("--project", type=Path, help="Existing target project directory")
@@ -1272,6 +1276,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
     mode = output_options.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="Show planned commands and roles without writes")
     mode.add_argument("--install-command", action="store_true", help="Link this checkout as ~/.local/bin/plex")
+    output_options.add_argument("--allow-claude-read", action="store_true", help="Allow Claude to read Plex skills and teams only")
     output_options.add_argument("--yes", action="store_true", help="Apply without prompts; requires --client and --project for project scope")
     args = parser.parse_args(argv)
     if args.dev is not None and args.install_command:
@@ -1281,7 +1286,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
     if args.action in {"status", "uninstall", "update"}:
         try:
             if args.action == "update":
-                spec = importlib.util.spec_from_file_location("plex_releases", ROOT / "skills/plex-setup/scripts/releases.py")
+                spec = importlib.util.spec_from_file_location("plex_releases", ROOT / "releases.py")
                 release = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(release)
                 forwarded = list(argv)
@@ -1294,8 +1299,8 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
         except (EOFError, KeyboardInterrupt):
             notice("Plex maintenance interrupted; inspect the last reported state.", "warn", file=sys.stderr)
             return 130
-    if args.release or args.development:
-        parser.error("--release and --development require plex update")
+    if args.release or args.development or args.source_commit:
+        parser.error("Source options require plex update")
     if args.team == "default":
         args.team = "pnet"
     interactive = sys.stdin.isatty() and not args.yes
@@ -1618,7 +1623,10 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
         if args.host == "claude":
             settings = "settings.json" if args.scope == "user" else ".claude/settings.local.json"
             field("Package access", config_root / settings, "muted")
-            notice("Owned allow rules let Plex roles read the plugin package and run its read-only checkers.")
+            if args.allow_claude_read:
+                notice("Add Read rules for skills/plex/**, skills/plex-setup/** and teams/** under the Plex package. No Bash grants.")
+            else:
+                notice("Claude permissions unchanged. Use --allow-claude-read to grant read access to Plex resources.")
         if shortcut:
             field("Command", shortcut, "command")
         if state.get("resolved"):
@@ -1752,7 +1760,7 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
                                           scope=args.scope, instructions=args.instructions, archive_agents=archive_agents,
                                           expected_routing_plan=capacity_preview,
                                           replace_modified_roles=replace_modified_roles.get(args.host),
-                                          claude_package=claude_package)
+                                          claude_package=claude_package, allow_claude_read=args.allow_claude_read)
         for client in refresh_clients:
             if client != args.host:
                 other_instructions = bool(receipt["hosts"][client].get("instructions")) if setup_mode == "refresh" else args.instructions

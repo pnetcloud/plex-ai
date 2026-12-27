@@ -219,8 +219,8 @@ change the host's fallback configuration or make it read an additional instructi
 | `.plex/applied.toml` | Per-client receipt and managed hashes |
 | `.plex/skill-aliases.toml` | Codex short-name links; generated ownership receipt |
 | `.plex/dev.json` | Codex dev links and project plugin override; generated ownership receipt |
-| `.plex/backups/` | Replaced files and retired roles |
-| `.claude/settings.local.json` | Claude owned package permissions; personal settings preserved |
+| `.plex/backups/` | Replaced files and retired roles — New backups are private and ignored by Git. Keep them until you verify the installation, then remove unneeded copies. Older backups retain their original permissions. |
+| `.claude/settings.local.json` | Opt in to reading Plex skills and teams. No Bash grants. |
 
 Do not hand-edit generated roles or receipts. Foreign files, changed managed files,
 symlinks and concurrent applies block unsafe updates. Resolve the reported conflict

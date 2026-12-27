@@ -1,4 +1,5 @@
 """Piped Bash entrypoint, downloaded helper and terminal input; no network calls."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -23,6 +24,10 @@ from pathlib import Path
 if os.environ.get('EXPECT_MENU'):assert input('Choose: ')=='continue'
 Path(os.environ['RESULT']).write_text(json.dumps({'cwd':os.getcwd(),'tty':os.isatty(0),'args':sys.argv[1:]}))
 ''')
+        self.bootstrap = self.root / 'install.sh'
+        self.bootstrap.write_text((ROOT / 'install.sh').read_text().replace(
+            hashlib.sha256((ROOT / 'releases.py').read_bytes()).hexdigest(),
+            hashlib.sha256(fixture.read_bytes()).hexdigest()))
         curl=commands/'curl';curl.write_text('''#!/usr/bin/env python3
 import os,sys,shutil
 if os.environ.get('DOWNLOAD_FAILURE'):raise SystemExit(22)
@@ -34,7 +39,7 @@ shutil.copyfile(os.environ['HELPER_FIXTURE'],sys.argv[sys.argv.index('-o')+1])
                   'HELPER_FIXTURE':str(fixture),'RESULT':str(self.root/'result.json')}
 
     def run_script(self,*args):
-        return subprocess.run(['/bin/bash','-s','--',*args],input=(ROOT/'install.sh').read_text(),text=True,
+        return subprocess.run(['/bin/bash','-s','--',*args],input=self.bootstrap.read_text(),text=True,
                               cwd=self.project,env=self.env,capture_output=True,timeout=10)
 
     def test_forwards_flags_and_preserves_project_directory(self):
@@ -53,10 +58,18 @@ shutil.copyfile(os.environ['HELPER_FIXTURE'],sys.argv[sys.argv.index('-o')+1])
         self.assertEqual(self.run_script().returncode,22)
         self.assertFalse(Path(self.env['RESULT']).exists())
 
+    def test_modified_helper_is_rejected_before_execution(self):
+        with Path(self.env['HELPER_FIXTURE']).open('a') as stream:
+            stream.write('# modified')
+        result = self.run_script('--yes')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('checksum mismatch', result.stderr)
+        self.assertFalse(Path(self.env['RESULT']).exists())
+
     def test_pipe_restores_real_terminal_input(self):
         child,terminal=pty.fork()
         if child==0:
-            os.chdir(self.project);os.environ.update(self.env,EXPECT_MENU='1',BOOTSTRAP=str(ROOT/'install.sh'))
+            os.chdir(self.project);os.environ.update(self.env,EXPECT_MENU='1',BOOTSTRAP=str(self.bootstrap))
             os.execl('/bin/bash','bash','-c','cat "$BOOTSTRAP" | bash')
         try:
             output=b'';deadline=time.monotonic()+10

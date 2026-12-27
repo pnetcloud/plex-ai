@@ -171,6 +171,7 @@ Omitted settings keep their saved values. Interaction is explicitly saved in eve
 |---|---|
 | `--dev / --no-dev` | Link local Plex skills, or leave dev mode; Codex project only. |
 | `--archive-other-agents` | Codex: explicitly back up and remove eligible other agents in the selected scope. |
+| `--allow-claude-read` | Opt in to reading Plex skills and teams. No Bash grants. |
 | `--roles-only` | Skip Plex plugin installation; explicit BMad flags still apply. |
 | `--command / --no-command` | Create ~/.local/bin/plex (default), or skip; dev mode skips it. |
 | `--install-command` | Install only the shortcut; refuses foreign commands and cannot combine with --dev. |
@@ -191,6 +192,7 @@ Omitted settings keep their saved values. Interaction is explicitly saved in eve
 
 | Option | Purpose |
 |---|---|
+| `--source-commit SHA` | Approve the exact full GitHub commit for unattended installation or update. Review it first with `plex update --dry-run`. Interactive setup asks before downloading the checkout. `--yes` covers configuration only. |
 | `--release TAG` | Use a published tag, for example v0.5.11. |
 | `--development` | Use main; does not enable --dev mode. |
 | `--checkout PATH` | GitHub bootstrap only; default ~/.local/share/plex-ai. |
