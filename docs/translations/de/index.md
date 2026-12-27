@@ -44,6 +44,7 @@ Englisch ist die gepflegte Quelle; Übersetzungen spiegeln die Dateinamen.
 
 | Version | Änderungen |
 |---|---|
+| [v0.27.3](releases/v0.27.3.md) | Quelle im Entwicklungsmodus prüfen |
 | [v0.27.2](releases/v0.27.2.md) | Ausdrückliche Workflow-Freigaben |
 | [v0.27.1](releases/v0.27.1.md) | Sicherere Einrichtung und Sitzungsdaten |
 | [v0.27.0](releases/v0.27.0.md) | Geprüfte Updates und optionaler Claude-Zugriff |

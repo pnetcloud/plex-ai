@@ -1,6 +1,6 @@
 {
   "name": "plex",
-  "version": "0.27.2",
+  "version": "0.27.3",
   "logo": "assets/icon.png",
   "description": "Coordinate coding agents with project roles, model profiles and verified handoffs.",
   "author": {

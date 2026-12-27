@@ -4,6 +4,11 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.27.3] — 2026-12-27
+
+- Verify the Codex development receipt and both skill links against the running checkout before deriving development instructions.
+- Load the memory checker without writing bytecode during status checks.
+
 ## [0.27.2] — 2026-12-27
 
 - Preserve existing edits without treating workspace policy as user consent. Keep mandatory workflow checkpoints in every interaction mode.

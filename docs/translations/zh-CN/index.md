@@ -43,6 +43,7 @@ Plex 在 Codex、Claude Code 和 Antigravity 中配置并协调智能体团队�
 
 | 版本 | 变更 |
 |---|---|
+| [v0.27.3](releases/v0.27.3.md) | 验证开发模式的来源 |
 | [v0.27.2](releases/v0.27.2.md) | 明确工作流授权 |
 | [v0.27.1](releases/v0.27.1.md) | 加强安装和会话数据保护 |
 | [v0.27.0](releases/v0.27.0.md) | 更新验证与可选的 Claude 权限 |

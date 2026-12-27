@@ -36,6 +36,33 @@ class DevTests(unittest.TestCase):
         return I.main(["--project", str(project), "--client", "codex", "--scope", "project",
                        "--team", "pnet", "--yes", "--no-command", *options])
 
+    def test_project_receipt_cannot_select_another_checkout(self):
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            project = Path(temp)
+            self.assertEqual(self.setup_project(project, "--dev"), 0)
+            self.assertTrue(I.CONFIG.verified_dev_source(project))
+            receipt = project / ".plex/dev.json"
+            original = receipt.read_bytes()
+            data = json.loads(original)
+            data["source"] = str(project)
+            receipt.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "Unverified"):
+                I.CONFIG.plan_instructions(project, "codex", "project")
+            receipt.write_bytes(original)
+            link = project / ".agents/skills/plex"
+            link.unlink()
+            link.symlink_to(project)
+            with self.assertRaisesRegex(ValueError, "Unverified"):
+                I.CONFIG.plan_instructions(project, "codex", "project")
+
+    def test_status_checker_leaves_no_bytecode(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "check_coordinator_state.py"
+            path.write_text("value = 1")
+            with patch.object(I.CONFIG, "__file__", str(path)), patch("sys.dont_write_bytecode", False):
+                self.assertEqual(I.CONFIG._coordinator_state_checker().value, 1)
+                self.assertFalse((path.parent / "__pycache__").exists())
+
     def test_legacy_managed_override_migrates_on_refresh(self):
         with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
             project = Path(temp)

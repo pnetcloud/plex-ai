@@ -46,6 +46,7 @@ English is the maintained source; translations mirror these filenames.
 
 | Version | Changes |
 |---|---|
+| [v0.27.3](releases/v0.27.3.md) | Development source verification |
 | [v0.27.2](releases/v0.27.2.md) | Explicit workflow consent |
 | [v0.27.1](releases/v0.27.1.md) | Safer setup and checkpoint handling |
 | [v0.27.0](releases/v0.27.0.md) | Verified updates and optional Claude access |
