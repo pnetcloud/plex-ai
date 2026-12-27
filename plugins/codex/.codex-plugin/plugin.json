@@ -16,7 +16,7 @@
     "capabilities": [
       "Interactive"
     ],
-    "websiteURL": "https://github.com/pnetcloud/plex-ai",
+    "websiteURL": "https://pnet.cloud/projects/plex-ai",
     "defaultPrompt": [
       "Preview Plex setup for this project.",
       "Use Plex to review this change."

@@ -37,7 +37,8 @@ For coordination, follow the instructions below. Read relative package paths fro
     body = body.replace("# Plex\n", entry, 1).replace("](references/", "](runtime/skills/plex/references/")
     (target / "SKILL.md").write_text(header + "\n---\n" + body)
     (target / "README.md").write_text(
-        "# Plex AI\n\nInstall this entire plex folder in your client's skills directory. "
+        "# Plex AI\n\n[Project website](https://pnet.cloud/projects/plex-ai) · [GitHub](https://github.com/pnetcloud/plex-ai)\n\n"
+        "Install this entire plex folder in your client's skills directory. "
         "Ask Plex to preview project setup, then apply and reopen the client. "
         "Python 3.11+ is required. Remove project roles before removing this folder.\n")
 

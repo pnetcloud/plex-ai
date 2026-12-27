@@ -10,6 +10,8 @@
 
 Plex — открытый инструмент для **оркестрации ИИ-агентов** в OpenAI Codex, Claude Code и Google Antigravity. Задайте цель и способ проверки. Координатор выберет специалистов, распределит работу и покажет, что удалось проверить.
 
+[Сайт проекта](https://pnet.cloud/ru/projects/plex-ai) · [GitHub](https://github.com/pnetcloud/plex-ai)
+
 [![Latest Release](https://img.shields.io/github/v/release/pnetcloud/plex-ai?display_name=tag&style=flat-square)](https://github.com/pnetcloud/plex-ai/releases/latest) [![CI](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/github/license/pnetcloud/plex-ai?style=flat-square)](https://github.com/pnetcloud/plex-ai/blob/main/LICENSE)
 
 **[Начать](#quickstart)** · **[Как это работает](#how-it-works)** · **[Команды чата](#use-in-chat)** · **[Конструктор запросов](https://pnetcloud.github.io/plex-ai/)** · **[Документация](index.md)** · **[Релизы](https://github.com/pnetcloud/plex-ai/releases/latest)** · **[Сообщить о проблеме](https://github.com/pnetcloud/plex-ai/issues)**
