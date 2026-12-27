@@ -83,6 +83,97 @@ class MaintenanceTests(unittest.TestCase):
             self.assertEqual(before, snapshot(self.root))
             path.write_bytes(original)
 
+    def test_project_receipt_alone_cannot_authorize_removal(self):
+        for kind in ("role", "path", "block", "routing", "capacity"):
+            with self.subTest(kind=kind), patch.dict(os.environ, {"CODEX_HOME": str(self.root / "isolated-codex")}):
+                root = self.root / kind
+                root.mkdir()
+                C.apply_project(root, "codex", team="pnet", instructions=True)
+                receipt = root / ".plex/applied.toml"
+                data = tomllib.loads(receipt.read_text())
+                host = data["hosts"]["codex"]
+                if kind == "role":
+                    info = host["files"]["dev"]
+                    content = b'name = "plex-dev"\n# Personal role\n'
+                    (root / info["relpath"]).write_bytes(content)
+                elif kind in ("path", "block"):
+                    info = host["instructions"]
+                    if kind == "path":
+                        info["relpath"] = "notes.md"
+                        content = C.instruction_block()
+                    else:
+                        content = C.PLEX_START + b"\nPersonal instructions.\n" + C.PLEX_END
+                    (root / info["relpath"]).write_bytes(content)
+                else:
+                    info = host[kind]
+                    path = root / info["relpath"]
+                    raw = path.read_text()
+                    start, end = f"# plex-{kind}:start\n", f"# plex-{kind}:end\n"
+                    span = C._marker_span(raw, start, end, kind)
+                    content = raw[slice(*span)].replace(end, "personal = true\n" + end).encode()
+                    path.write_text(raw[:span[0]] + content.decode() + raw[span[1]:])
+                info["sha256"] = C.sha256_bytes(content)
+                receipt.write_text(C.metadata_toml(data))
+                before = snapshot(root)
+                for dry_run in (True, False):
+                    with self.assertRaises(ValueError):
+                        C.uninstall_project(root, "codex", dry_run=dry_run)
+                    self.assertEqual(before, snapshot(root))
+
+    def test_modified_role_with_forged_hash_cannot_be_retired(self):
+        self.install()
+        receipt = self.root / ".plex/applied.toml"
+        data = tomllib.loads(receipt.read_text())
+        info = data["hosts"]["codex"]["files"]["qa"]
+        content = b"private role"
+        (self.root / info["relpath"]).write_bytes(content)
+        info["sha256"] = C.sha256_bytes(content)
+        receipt.write_text(C.metadata_toml(data))
+        before = snapshot(self.root)
+        with self.assertRaisesRegex(ValueError, "Cannot verify"):
+            C.apply_project(self.root, "codex", team="bmad")
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_old_templates_refresh_in_place_before_retirement_or_uninstall(self):
+        original = C.load_role
+        def previous(*args):
+            source = original(*args)
+            return {**source, "instructions": "Previous release.\n" + source["instructions"]}
+        for host in C.HOSTS:
+            with self.subTest(host=host):
+                root = self.root / host
+                root.mkdir()
+                with patch.object(C, "load_role", side_effect=previous):
+                    C.apply_project(root, host, team="pnet", instructions=True)
+                before = snapshot(root)
+                with self.assertRaisesRegex(ValueError, "Cannot verify"):
+                    C.uninstall_project(root, host)
+                with self.assertRaisesRegex(ValueError, "Cannot verify"):
+                    C.apply_project(root, host, team="bmad")
+                self.assertEqual(snapshot(root), before)
+                self.assertIn("qa", C.apply_project(root, host, instructions=True)["written_roles"])
+                self.assertIn("qa", C.apply_project(root, host, team="bmad")["archived_roles"])
+                self.assertEqual(C.uninstall_project(root, host)["status"], "uninstalled")
+
+    def test_old_instruction_template_refreshes_before_removal(self):
+        block = C.instruction_block().replace(C.PLEX_END, b"Previous release.\n" + C.PLEX_END)
+        with patch.object(C, "instruction_block", return_value=block):
+            self.install()
+        before = snapshot(self.root)
+        with self.assertRaisesRegex(ValueError, "Cannot verify"):
+            C.uninstall_project(self.root, "codex")
+        self.assertEqual(snapshot(self.root), before)
+        C.apply_project(self.root, "codex", instructions=True)
+        self.assertEqual(C.uninstall_project(self.root, "codex")["status"], "uninstalled")
+
+    def test_removal_preview_identifies_paths_and_preserves_everything(self):
+        self.install()
+        before = snapshot(self.root)
+        result = C.uninstall_project(self.root, "codex", dry_run=True)
+        self.assertIn(".codex/agents/plex-dev.toml", result["role_paths"])
+        self.assertEqual(result["instruction_path"], "AGENTS.md")
+        self.assertEqual(before, snapshot(self.root))
+
     def test_shared_instruction_block_survives_until_last_client(self):
         self.install()
         self.install('antigravity')

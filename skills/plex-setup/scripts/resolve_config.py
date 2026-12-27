@@ -338,11 +338,15 @@ def resolve(config):
         load_role(process, role, team_name)
     bindings = table(team.get("skills", {}), "skills")
     keys(bindings, set(roles), "skills")
+    # A legacy project preset may select packaged role bindings, never add instructions.
+    approved = team if team_name else named_file("teams", "bmad" if process == "bmad" else "pnet")
     for role, names in bindings.items():
         if (not isinstance(names, list) or not names
-                or any(not isinstance(n, str) or not n.strip() for n in names)
+                or any(not isinstance(n, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", n) for n in names)
                 or len(names) != len(set(names))):
-            raise ValueError(f"skills.{role}: expected unique nonblank skill names")
+            raise ValueError(f"skills.{role}: expected unique skill identifiers")
+        if set(names) - set(approved.get("skills", {}).get(role, [])):
+            raise ValueError(f"skills.{role}: only packaged bindings for this role are supported")
     workflows = table(team.get("workflows", {}), "workflows")
     keys(workflows, set(roles), "workflows")
     for role, entries in workflows.items():
@@ -703,6 +707,9 @@ def plan_claude_permissions(root, scope, record=None, remove=False, process=None
     if record:
         # Never use an arbitrary receipt entry to remove personal Claude rules.
         old = Path(record["package"])
+        if (remove or allow_read) and old != ROOT:
+            # A user-supplied prefix alone cannot establish that this directory was Plex.
+            claude_permission_rules(package=old)
         known = {f"Read(/{old}/{part}**)" for part in ("", "skills/plex/", "skills/plex-setup/", "teams/")}
         for base in (user_root("claude") / "skills", Path.home() / ".agents/skills"):
             known.update(f"Read(/{base}/{prefix}*/**)" for prefix in ("bmad", "bmod"))
@@ -828,6 +835,8 @@ def _capacity_entries(config, label):
 def _managed_capacity_value(block):
     """Read either a table-local or root dotted-key capacity marker block."""
     dotted = re.search(r"(?m)^[ \t]*agents[ \t]*\.[ \t]*max_concurrent_threads_per_session[ \t]*=", block)
+    if not re.fullmatch(r"# plex-capacity:start\n(?:agents\.)?max_concurrent_threads_per_session = [1-9][0-9]*\n# plex-capacity:end\n", block):
+        raise ValueError("Managed Codex capacity changed or missing; config preserved")
     parsed = tomllib.loads(block if dotted else "[agents]\n" + block)
     agents = parsed.get("agents", {})
     return _capacity_pair(agents, "managed Codex capacity")
@@ -929,6 +938,10 @@ def plan_codex_routing(root, scope, record=None, max_agents=None, capacity_recor
             record = None
         elif sha256_bytes(text[slice(*route_span)].encode()) != record["sha256"]:
             raise ValueError("Managed Codex routing changed or missing; config preserved")
+        else:
+            entries = [f"{key} = {json.dumps(value)}\n" for key, value in required.items()]
+            if text[slice(*route_span)] not in {route_start + body + route_end for body in (*entries, "".join(entries))}:
+                raise ValueError("Managed Codex routing changed or missing; config preserved")
     elif route_span is not None:
         raise ValueError("Unmanaged Plex routing block; config preserved")
 
@@ -1165,6 +1178,25 @@ def _validate_receipt_structure(data: dict, scope="project") -> dict:
     return data
 
 
+def _verify_removal_roles(record, host, roles):
+    """Compare removal candidates with the installed catalog, independent of recorded hashes."""
+    if not roles:
+        return
+    team = record.get("team")
+    source = ({"team": team} if team is not None else {
+        "process": record.get("process"), "roles": record.get("roles"), "skills": record.get("skills", {})
+    })
+    trusted = resolve(source)
+    recorded = table(record.get("role_settings"), "applied role settings")
+    for role in roles:
+        if role not in trusted["roles"] or role not in recorded:
+            raise ValueError(f"Unknown removal candidate plex-{role}; files preserved")
+        trusted["hosts"][host][role] = settings(recorded[role], host, f"role_settings.{role}")
+        expected = render_role(trusted, host, role).encode()
+        if sha256_bytes(expected) != record["files"][role]["sha256"]:
+            raise ValueError(f"Cannot verify plex-{role} against installed templates; files preserved. Review before refresh.")
+
+
 def _inspect_host_state(
     project_root: Path,
     host: str,
@@ -1337,6 +1369,22 @@ def _coordinator_state_checker():
     return module
 
 
+def memory_preview(migrations, ignore):
+    """Expose relative paths and a change token, never checkpoint contents."""
+    if not migrations:
+        return None
+    paths = [item["source"].name for item in migrations]
+    token = hashlib.sha256()
+    for item in migrations:
+        token.update(item["source"].name.encode() + b"\0")
+        for key in ("before", "target_before", "after"):
+            data = item[key]
+            token.update(b"-" if data is None else hashlib.sha256(data).digest())
+    if ignore is not None:
+        token.update(hashlib.sha256(ignore).digest())
+    return {"sources": paths, "sha256": token.hexdigest()}
+
+
 def plan_coordinator_memory(root):
     """Read canonical session checkpoints; leave assignments and other artifacts alone."""
     summary = {"preferred_format": "markdown", "format": "none", "status": "in_sync",
@@ -1346,7 +1394,7 @@ def plan_coordinator_memory(root):
         work = _ensure_safe_project_path(root, ".plex/work")
         if not work.is_dir():
             return summary, migrations
-        _ensure_safe_project_path(root, ".plex/work/.gitignore")
+        ignore = _ensure_safe_project_path(root, ".plex/work/.gitignore")
         checker = _coordinator_state_checker()
         for candidate in sorted(work.iterdir()):
             if candidate.suffix not in {".json", ".md"}:
@@ -1391,6 +1439,8 @@ def plan_coordinator_memory(root):
                     continue
                 existing = None
                 if target.exists():
+                    if not target.is_file():
+                        raise ValueError(f"Non-file coordinator checkpoint preserved: {target.name}")
                     with target.open("rb") as stream:
                         existing = stream.read(checker.MAX_BYTES + 1)
                     saved, errors = checker.load_bytes(existing)
@@ -1402,7 +1452,12 @@ def plan_coordinator_memory(root):
                                    "target_before": existing, "after": after})
             except (OSError, ValueError) as error:
                 summary["issues"].append(str(error))
+        if migrations:
+            if ignore.exists() and not ignore.is_file():
+                raise ValueError("Non-file coordinator ignore path preserved")
+            summary["migration"] = memory_preview(migrations, ignore.read_bytes() if ignore.exists() else None)
     except (OSError, ValueError) as error:
+        migrations.clear()
         summary["issues"].append(str(error))
     summary["format"] = ("mixed" if summary["markdown"] and summary["json"]
                          else "markdown" if summary["markdown"] else "json" if summary["json"] else "none")
@@ -1714,7 +1769,8 @@ def other_codex_agents(root, roles, scope="project"):
 
 def apply_project(project_root, host, team=None, model_profile=None, max_agents=None, reset_overrides=False,
                   host_overrides=None, scope="project", instructions=False, interaction=None, archive_agents=None,
-                  expected_routing_plan=None, replace_modified_roles=None, claude_package=None, allow_claude_read=False):
+                  expected_routing_plan=None, replace_modified_roles=None, claude_package=None, allow_claude_read=False,
+                  expected_memory=None):
     project_root = installation_root(Path(project_root), host, scope)
     lock = _ensure_safe_project_path(project_root, ".plex/.apply.lock")
     lock.parent.mkdir(parents=True, exist_ok=True)
@@ -1726,7 +1782,7 @@ def apply_project(project_root, host, team=None, model_profile=None, max_agents=
     try:
         return _apply_project(project_root, host, team, model_profile, max_agents, reset_overrides, host_overrides,
                               scope, instructions, interaction, archive_agents, expected_routing_plan,
-                              replace_modified_roles, claude_package, allow_claude_read)
+                              replace_modified_roles, claude_package, allow_claude_read, expected_memory)
     finally:
         lock.unlink()
 
@@ -1747,6 +1803,7 @@ def _apply_project(
     replace_modified_roles: dict | None = None,
     claude_package: Path | None = None,
     allow_claude_read: bool = False,
+    expected_memory: dict | None = None,
 ) -> dict:
     if host not in HOSTS:
         raise ValueError(f"Unknown host: {host!r}")
@@ -1846,7 +1903,12 @@ def _apply_project(
                                                process=resolved["process"], package=claude_package, allow_read=allow_claude_read)
                        if host == "claude" else None)
     retire_roles = sorted(set(old_files.keys()) - set(resolved["roles"]))
-    _, memory_migrations = plan_coordinator_memory(project_root)
+    _verify_removal_roles(old_host_record, host, [
+        role for role in retire_roles if old_files[role]["relpath"] not in replace_modified_roles
+    ])
+    memory, memory_migrations = plan_coordinator_memory(project_root)
+    if expected_memory is not None and expected_memory.get("migration") != memory.get("migration"):
+        raise ValueError("Coordinator memory changed after preview; review the new plan and retry.")
 
     paths = {preset_path, resolved_path, applied_path}
     for migration in metadata_migrations:
@@ -1869,6 +1931,10 @@ def _apply_project(
         if (transaction.original[migration["source"]] != migration["before"]
                 or transaction.original[migration["target"]] != migration["target_before"]):
             raise ValueError("Plex metadata changed during migration planning; files preserved")
+    if memory_migrations:
+        ignore = _ensure_safe_project_path(project_root, ".plex/work/.gitignore")
+        if memory_preview(memory_migrations, transaction.original[ignore]) != memory["migration"]:
+            raise ValueError("Coordinator ignore rules changed during planning; files preserved")
     for migration in memory_migrations:
         if (transaction.original[migration["source"]] != migration["before"]
                 or transaction.original[migration["target"]] != migration["target_before"]):
@@ -2054,8 +2120,8 @@ def _apply_project(
                 transaction.write(ignore, after)
         for migration in memory_migrations:
             source, target = migration["source"], migration["target"]
-            if migration["target_before"] != migration["after"]:
-                transaction.write(target, migration["after"])
+            # Recreate an identical pre-existing target privately, without chmod on a possible hard link.
+            transaction.write(target, migration["after"])
             backup = ensure_backup() / "coordinator-memory" / source.name
             backup.parent.mkdir(mode=0o700, exist_ok=True)
             transaction.archive(source, backup)
@@ -2156,15 +2222,22 @@ def uninstall_project(project_root, host, scope="project", dry_run=False):
             if not path.is_file() or sha256_bytes(path.read_bytes()) != info["sha256"]:
                 raise ValueError(f"Managed role changed or missing; preserved: {info['relpath']}")
             roles[path] = info["sha256"]
+        _verify_removal_roles(record, host, record.get("files", {}))
         instruction_path = None
         instruction_before = instruction_after = None
         info = record.get("instructions")
         if info:
+            if info["relpath"] != instruction_relpath(root, host, scope):
+                raise ValueError("Unexpected managed instruction path; files preserved")
             path = _ensure_safe_project_path(root, info["relpath"])
             data = path.read_bytes() if path.is_file() else b""
             span = instruction_span(data)
             if span is None or sha256_bytes(data[span[0]:span[1]]) != info["sha256"]:
                 raise ValueError("Managed instruction block changed or missing; preserved")
+            block = data[slice(*span)]
+            canonical = block.replace(LEGACY_PLEX_MARKERS[0], PLEX_START).replace(LEGACY_PLEX_MARKERS[1], PLEX_END)
+            if canonical not in (instruction_block(), instruction_block(dev=True)):
+                raise ValueError("Cannot verify managed instruction block against installed templates; preserved")
             shared = any(other.get("instructions", {}).get("relpath") == info["relpath"] for other in remaining.values())
             if not shared:
                 instruction_path, instruction_before = path, data
@@ -2208,6 +2281,8 @@ def uninstall_project(project_root, host, scope="project", dry_run=False):
             raise ValueError("Concurrent Claude settings change; retry uninstall")
         result = {"status": "planned" if dry_run else "uninstalled", "host": host, "scope": scope,
                   "root": str(root), "removed_roles": list(record.get("files", {})),
+                  "role_paths": [info["relpath"] for info in record.get("files", {}).values()],
+                  "instruction_path": record["instructions"]["relpath"] if instruction_path else None,
                   "instruction_block_removed": instruction_path is not None,
                   "routing_settings_removed": bool(routing_plan and record.get("routing")),
                   "capacity_settings_removed": bool(routing_plan and record.get("capacity")),

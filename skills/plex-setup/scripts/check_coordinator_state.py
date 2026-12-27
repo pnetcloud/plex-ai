@@ -9,6 +9,15 @@ import sys
 
 
 MAX_BYTES = 32768
+# High-confidence credential forms only. Never echo the matching text.
+CREDENTIAL = re.compile(
+    r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"
+    r"|\b(?:gh[pousr]_|github_pat_|sk-(?:proj-|ant-)?)[a-zA-Z0-9_-]{20,}"
+    r"|\bBearer[ \t]+[a-zA-Z0-9._~+/-]{16,}"
+    r"|https?://[^\s/:@]+:[^\s/@]+@"
+    r"|\b(?:password|api[_-]?key|access[_-]?token)\s*=\s*[a-zA-Z0-9._~+/-]{12,}",
+    re.IGNORECASE,
+)
 MAX_ITEMS = {"queued": 8, "paused": 8, "recently_completed": 4, "decisions": 16}
 ROOT_KEYS = {"version", "session_id", "primary_id", "active", *MAX_ITEMS}
 OUTCOME_KEYS = {"id", "goal", "reference", "owner", "authorization", "priority",
@@ -228,8 +237,11 @@ def load_bytes(raw):
         else:
             value = json.loads(text, object_pairs_hook=_unique_object,
                                parse_constant=_reject_constant)
-    except (UnicodeError, ValueError, RecursionError) as error:
-        return None, [f"invalid state {format_name}: {error}"]
+        # Check decoded values, including JSON escapes, before reporting any field.
+        if CREDENTIAL.search(json.dumps(value, ensure_ascii=False)):
+            return None, ["possible credential in checkpoint; use a protected reference"]
+    except (UnicodeError, ValueError, RecursionError):
+        return None, [f"invalid state {format_name}: malformed input"]
     errors = validate(value)
     return (None if errors else value), errors
 
@@ -253,6 +265,8 @@ def load_file(path):
         actual = state_path(path)
         if actual.is_symlink() or actual.parent.is_symlink():
             return None, ["symlinked state paths are not supported"]
+        if not actual.is_file():
+            return None, ["checkpoint must be a regular file"]
         with actual.open("rb") as stream:
             value, errors = load_bytes(stream.read(MAX_BYTES + 1))
         if value is not None and value["session_id"] != actual.stem:

@@ -115,7 +115,11 @@ automatisch von JSON nach Markdown mit den bestehenden Sicherungen und Rollback.
 Eine zusätzliche Bestätigung entfällt. `plex status` zeigt das Speicherformat;
 konfliktbehaftete oder ungültige Dateien bleiben mit einer Warnung erhalten.
 
+Der Plan zeigt die Dateinamen der Prüfpunkte, den Sicherungsort und die lokale Git-Ignore-Datei. Ändern sich die Migrationsdaten nach der Vorschau, starten Sie das Setup erneut.
+
 ## Deinstallation
+
+Ältere Voreinstellungen dürfen nur die für die jeweilige Rolle mitgelieferten Skills auswählen. Beim Entfernen prüft Plex Rollendateien und Anweisungsblöcke anhand der installierten Vorlagen. Prüfen Sie bei Abweichungen vor der Aktualisierung die Dateien und die installierte Version.
 
 **Projektteam** · im Projektverzeichnis ausführen:
 

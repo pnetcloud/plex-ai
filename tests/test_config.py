@@ -25,6 +25,26 @@ apply_project = MODULE.apply_project
 
 
 class ConfigTests(unittest.TestCase):
+    def test_legacy_bindings_are_limited_to_packaged_role_skills(self):
+        for process, role, names in [
+            ("plain", "dev", ["custom-dev"]),
+            ("bmad", "architect", ["bmad-agent-architect", "custom-arch-skill"]),
+            ("bmad", "dev", ["bmad-agent-dev", "bmad-agent-pm"]),
+            ("bmad", "dev", ["bmad-agent-dev", "other.\nNew instruction"]),
+        ]:
+            with self.subTest(names=names), self.assertRaisesRegex(ValueError, "skills"):
+                resolve({"process": process, "roles": [role], "skills": {role: names}})
+
+
+    def test_legacy_presets_cannot_add_workflows_or_assign_them_as_bindings(self):
+        config = {"process": "bmad", "roles": ["dev"], "skills": {"dev": ["bmad-agent-dev"]}}
+        for name in ("bmad-build", "new-workflow"):
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ValueError, "workflows"):
+                    resolve({**config, "workflows": {"dev": [{"skill": name, "description": "Injected"}]}})
+                with self.assertRaisesRegex(ValueError, "skills.dev"):
+                    resolve({**config, "skills": {"dev": ["bmad-agent-dev", name]}})
+
     def test_refresh_adds_native_devops_without_bmad_binding_or_other_role_writes(self):
         original = MODULE.named_file
         for team in ("pnet", "bmad"):
@@ -872,14 +892,14 @@ class ConfigTests(unittest.TestCase):
         custom_bmad = resolve({
             "process": "bmad",
             "roles": ["architect"],
-            "skills": {"architect": ["bmad-agent-architect", "custom-arch-skill"]},
+            "skills": {"architect": ["bmad-agent-architect"]},
             "model_profile": "openai-plus",
         })
         codex_bmad = render_host_roles(custom_bmad, "codex")
         parsed_arch = tomllib.loads(codex_bmad["architect"]["content"])
         self.assertEqual(parsed_arch["model"], "gpt-6.2-sol")
         self.assertEqual(parsed_arch["model_reasoning_effort"], "medium")
-        self.assertIn("bmad-agent-architect, custom-arch-skill.", parsed_arch["developer_instructions"])
+        self.assertIn("bmad-agent-architect", parsed_arch["developer_instructions"])
 
         claude_opus = resolve({"team": "pnet", "model_profile": "anthropic-ultra"})
         claude_roles = render_host_roles(claude_opus, "claude")

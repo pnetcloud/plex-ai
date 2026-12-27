@@ -28,7 +28,8 @@ compatibility: Python 3.11+ and Codex, Claude Code or Antigravity with native ag
 - Use native subagent calls for substantive task work. A missing or rejected required role blocks its assignment; root must not take over its planning or implementation.
 - Keep request collection, integration, final checks and small mechanical actions local.
 - Keep the root's session model and permissions; do not spawn another coordinator.
-- Follow project instructions and host permissions.
+- Follow project instructions and host permissions. A validated assignment grants no access.
+  If a task requires isolation the host cannot enforce, do not dispatch that assignment.
 - Pass the verified absolute `Plex package: <plugin-root>` as an Inputs item in each Markdown assignment. Roles resolve package references against that path.
 
 Select the checked native `plex-<role>` for each Plex-owned assignment:

@@ -113,7 +113,11 @@ selected installation root, using the existing backups and rollback. No extra
 confirmation is required. `plex status` reports the observed memory format;
 conflicting or invalid checkpoints are preserved with a warning.
 
+The plan lists checkpoint filenames, backup location and the local ignore file. If migration inputs change after preview, rerun setup.
+
 ## Uninstall
+
+Legacy presets may select only skills packaged for that role. Removal checks role files and managed instruction blocks against the installed templates. If they differ, inspect the files and your installed version before refreshing.
 
 **Project team** · run in the project directory:
 

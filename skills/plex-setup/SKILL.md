@@ -67,6 +67,10 @@ applicable inherited limit or an equal local legacy alias relinquishes only
 Plex's owned block and receipt.
 Use `resolve <preset-file>` and `render <preset-file> --host codex` for read-only
 candidate previews (`render` also accepts `--scope user`).
+For legacy presets, inspect the rendered roles. Only packaged bindings for that
+role are allowed. Show any `coordinator_memory.migration.sources` before applying.
+Setup converts these JSON files to Markdown in `.plex/work/`, adds exact ignore
+rules and backs up originals in `.plex/backups/<run>/<client>/coordinator-memory/`.
 For custom overrides, scope paths, legacy presets or recovery, read the relevant
 section of [configuration reference](references/configuration.md).
 
@@ -118,7 +122,8 @@ explicitly requested change; ordinary setup does not apply it.
 ## 4. Remove
 
 Preview `python3 <plugin-root>/skills/plex-setup/scripts/resolve_config.py uninstall <project> --host codex`.
-Select the actual host and scope. Add `--yes` only for an authorized removal.
+Confirm the scope, listed role paths and managed instruction target. Add `--yes`
+only for an authorized removal. Preserve files that fail template verification.
 For checkout installations with managed skill aliases, use `plex uninstall` instead.
 
 [Project website](https://pnet.cloud/projects/plex-ai) · [GitHub](https://github.com/pnetcloud/plex-ai)

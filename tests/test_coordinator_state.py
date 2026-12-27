@@ -84,6 +84,24 @@ class CoordinatorStateTests(unittest.TestCase):
         if needle:
             self.assertTrue(any(needle in error for error in errors), errors)
 
+    def test_credential_values_never_reach_output_or_migration(self):
+        value = state()
+        for prefix in ("Bearer ", "ghp_", "https://user:", "api_key="):
+            secret = prefix + "x" * 24 + "@example.org"
+            value["active"][0]["reference"] = secret
+            for raw in (json.dumps(value), MODULE.render_markdown(value)):
+                decoded, errors = MODULE.load_bytes(raw.replace("x" * 24, r"\u0078" * 24).encode())
+                self.assertIsNone(decoded)
+                self.assertIn("credential", errors[0])
+                self.assertNotIn(secret, str(errors))
+        value["active"][0]["reference"] = "Read API_KEY from the host secret store"
+        self.assertEqual(MODULE.validate_bytes(json.dumps(value).encode()), [])
+
+    def test_malformed_state_does_not_echo_input(self):
+        errors = MODULE.validate_bytes(b"# Plex coordinator state\n## confidential-input")
+        self.assertTrue(errors)
+        self.assertNotIn("confidential-input", str(errors))
+
     def test_template_is_valid_and_validation_is_read_only(self):
         before = TEMPLATE.read_bytes()
         self.assertEqual(MODULE.validate(self.value), [])

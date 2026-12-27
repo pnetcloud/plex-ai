@@ -4,6 +4,12 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.27.1] — 2026-12-27
+
+- Restrict legacy skill bindings to the bundled role catalog. Verify removal targets independently of project receipts.
+- Preview automatic checkpoint migrations and stop if inputs change before apply. Restrict migrated files and backups to the owner.
+- Reject common credential patterns before displaying or migrating session state. Keep required worker isolation under host control.
+
 ## [0.27.0] — 2026-12-27
 
 - Verify the downloaded helper, selected GitHub commit and setup entry points. Unattended updates require the full approved SHA via `--source-commit`.

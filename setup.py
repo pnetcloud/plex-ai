@@ -889,7 +889,7 @@ def setup_clients(args, clients, interactive):
     if not args.dry_run:
         # All selected clients must acknowledge the final shared configuration.
         for client in clients:
-            CONFIG.apply_project(project, client, scope=args.scope, instructions=instruction_choices[client])
+            CONFIG.apply_project(project, client, scope=args.scope, instructions=instruction_choices[client], expected_memory={})
         for client in clients:
             if CONFIG.check_project(project, client, args.scope)["status"] != "in_sync":
                 raise ValueError(f"Final check failed for client {client}; rerun setup")
@@ -1046,8 +1046,11 @@ def coordinator_memory_summary(memory):
           "ok" if memory["status"] == "in_sync" else "warn")
     if memory.get("migrated"):
         notice(f"Migrated {len(memory['migrated'])} coordinator checkpoints to Markdown; originals backed up.", "ok")
-    elif memory["json"]:
-        notice("Apply converts eligible JSON checkpoints and adds their Markdown filenames to .plex/work/.gitignore.")
+    elif memory.get("migration"):
+        for name in memory["migration"]["sources"]:
+            field("Checkpoint", f".plex/work/{name} → {Path(name).with_suffix('.md')}", "warn")
+        notice("Apply backs up originals in .plex/backups/<run>/<client>/coordinator-memory/ "
+               "and adds missing Markdown names to .plex/work/.gitignore.")
     for issue in memory["issues"]:
         notice(issue, "warn")
 
@@ -1122,10 +1125,10 @@ def removal_report(results, preview=False):
             field("Root", item["root"], "muted")
         roles = item["removed_roles"]
         field("Remove roles" if preview else "Removed roles", len(roles))
-        if roles:
-            notice(", ".join(f"plex-{role}" for role in roles))
+        for path in item.get("role_paths", []):
+            field("Role file", path)
         if item.get("instruction_block_removed"):
-            field("Instructions", "Remove managed block only" if preview else "Managed block removed")
+            field("Instructions", f"{item['instruction_path']} · managed Plex block only")
         if item.get("routing_settings_removed"):
             field("Role selection", "Remove owned Codex routing settings" if preview else "Owned Codex routing settings removed")
         if item.get("capacity_settings_removed"):
@@ -1654,6 +1657,10 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
         coordinator_summary(resolved, args.host)
         print("\n  " + style(f"Subagents · {len(resolved['roles'])} roles"))
         role_table(resolved["hosts"][args.host])
+        if resolved["team"] is None and resolved["skills"]:
+            for role in resolved["skills"]:
+                field("Role source", rendered[role]["relpath"])
+                print(rendered[role]["content"])
         if resolved["inactive_overrides"][args.host]:
             notice("Inactive overrides: " + ", ".join(resolved["inactive_overrides"][args.host]))
         for role in state["hosts"][args.host].get("installed_roles", []):
@@ -1759,12 +1766,13 @@ def main(argv=None, *, shared_profile=False, selection=None, setup_mode=None):
                                           max_agents=args.max_agents, host_overrides=host_overrides, interaction=args.interaction,
                                           scope=args.scope, instructions=args.instructions, archive_agents=archive_agents,
                                           expected_routing_plan=capacity_preview,
+                                          expected_memory=state["coordinator_memory"],
                                           replace_modified_roles=replace_modified_roles.get(args.host),
                                           claude_package=claude_package, allow_claude_read=args.allow_claude_read)
         for client in refresh_clients:
             if client != args.host:
                 other_instructions = bool(receipt["hosts"][client].get("instructions")) if setup_mode == "refresh" else args.instructions
-                CONFIG.apply_project(project, client, scope=args.scope, instructions=other_instructions,
+                CONFIG.apply_project(project, client, scope=args.scope, instructions=other_instructions, expected_memory={},
                                      replace_modified_roles=replace_modified_roles.get(client))
         for client in refresh_clients:
             if CONFIG.check_project(project, client, args.scope)["status"] != "in_sync":

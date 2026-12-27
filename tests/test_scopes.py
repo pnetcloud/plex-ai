@@ -77,6 +77,32 @@ class ScopeTests(unittest.TestCase):
                     self.assertIsNone(refreshed["backup_dir"])
                     self.assertEqual(checker.load_file(markdown), (value, []))
 
+    def test_memory_plan_names_only_verified_sources_and_rejects_changes(self):
+        legacy, value, _ = self.write_checkpoint(self.project)
+        ignore = legacy.parent / ".gitignore"
+        (legacy.parent / "unrelated.json").write_bytes(legacy.read_bytes())
+        summary = C.check_project(self.project, "codex")["coordinator_memory"]
+        self.assertEqual(summary["migration"]["sources"], [legacy.name])
+        output = io.StringIO()
+        with redirect_stdout(output):
+            SETUP.coordinator_memory_summary(summary)
+        self.assertIn("session-1.json", output.getvalue())
+        self.assertIn("session-1.md", output.getvalue())
+        self.assertIn(".plex/backups/", output.getvalue())
+        self.assertIn(".plex/work/.gitignore", output.getvalue())
+        self.assertNotIn(value["active"][0]["goal"], output.getvalue())
+        ignore.write_text("!session-1.md\n")
+        with self.assertRaisesRegex(ValueError, "memory changed after preview"):
+            C.apply_project(self.project, "codex", expected_memory=summary)
+        ignore.unlink()
+        value["active"][0]["goal"] = "A new objective"
+        legacy.write_text(json.dumps(value))
+        with self.assertRaisesRegex(ValueError, "memory changed after preview"):
+            C.apply_project(self.project, "codex", expected_memory=summary)
+        self.assertTrue(legacy.exists())
+        self.assertFalse(legacy.with_suffix(".md").exists())
+        self.assertFalse((self.project / ".plex/applied.toml").exists())
+
     def test_memory_conflicts_and_unrelated_artifacts_are_preserved(self):
         legacy, value, checker = self.write_checkpoint(self.project)
         original = legacy.read_bytes()
@@ -160,6 +186,27 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(result["coordinator_memory"]["status"], "attention")
         self.assertEqual(external.read_text(), "Unrelated content")
         self.assertEqual(legacy.read_bytes(), original)
+
+    @unittest.skipUnless(os.name == "posix", "POSIX file modes")
+    def test_memory_files_and_backups_are_private_even_with_permissive_umask(self):
+        for existing in (False, True):
+            with self.subTest(existing=existing):
+                root = self.base / f"private-{existing}"
+                legacy, value, checker = self.write_checkpoint(root)
+                legacy.chmod(0o644)
+                markdown = legacy.with_suffix(".md")
+                if existing:
+                    markdown.write_text(checker.render_markdown(value))
+                    markdown.chmod(0o644)
+                old_mask = os.umask(0)
+                try:
+                    result = C.apply_project(root, "codex", team="pnet")
+                finally:
+                    os.umask(old_mask)
+                backup = root / result["backup_dir"] / "coordinator-memory" / legacy.name
+                self.assertEqual(markdown.stat().st_mode & 0o777, 0o600)
+                self.assertEqual(backup.stat().st_mode & 0o777, 0o600)
+                self.assertEqual(backup.parent.stat().st_mode & 0o777, 0o700)
 
     def test_memory_migration_keeps_markdown_private_and_preserves_ignore_rules(self):
         subprocess.run(["git", "init", "-q", str(self.project)], check=True)

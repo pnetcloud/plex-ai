@@ -46,6 +46,7 @@ English is the maintained source; translations mirror these filenames.
 
 | Version | Changes |
 |---|---|
+| [v0.27.1](releases/v0.27.1.md) | Safer setup and checkpoint handling |
 | [v0.27.0](releases/v0.27.0.md) | Verified updates and optional Claude access |
 | [v0.26.0](releases/v0.26.0.md) | Portable skill and native plugins |
 | [v0.25.0](releases/v0.25.0.md) | Codex chat controls |
