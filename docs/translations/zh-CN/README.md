@@ -10,6 +10,8 @@
 
 Plex 是面向 OpenAI Codex、Claude Code 和 Google Antigravity 的开源**多智能体编排**工具。告诉主对话目标和验收方式，Plex 会选择专家、协调任务并报告验证结果。
 
+[项目主页](https://pnet.cloud/projects/plex-ai) · [GitHub](https://github.com/pnetcloud/plex-ai)
+
 [![Latest Release](https://img.shields.io/github/v/release/pnetcloud/plex-ai?display_name=tag&style=flat-square)](https://github.com/pnetcloud/plex-ai/releases/latest) [![CI](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/github/license/pnetcloud/plex-ai?style=flat-square)](https://github.com/pnetcloud/plex-ai/blob/main/LICENSE)
 
 **[安装](#quickstart)** · **[工作原理](#how-it-works)** · **[对话控制](#use-in-chat)** · **[命令生成器](https://pnetcloud.github.io/plex-ai/)** · **[文档](index.md)** · **[版本](https://github.com/pnetcloud/plex-ai/releases/latest)** · **[报告问题](https://github.com/pnetcloud/plex-ai/issues)**

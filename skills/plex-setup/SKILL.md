@@ -116,3 +116,5 @@ explicitly requested change; ordinary setup does not apply it.
 Preview `python3 <plugin-root>/skills/plex-setup/scripts/resolve_config.py uninstall <project> --host codex`.
 Select the actual host and scope. Add `--yes` only for an authorized removal.
 For checkout installations with managed skill aliases, use `plex uninstall` instead.
+
+[Project website](https://pnet.cloud/projects/plex-ai) · [GitHub](https://github.com/pnetcloud/plex-ai)

@@ -6,6 +6,8 @@
 
 Plex is an open-source agent harness for **multi-agent orchestration** in OpenAI Codex, Claude Code and Google Antigravity. Give your chat a goal and a way to check it. Plex assigns specialists, coordinates their work and reports what they verified.
 
+[Project website](https://pnet.cloud/projects/plex-ai) · [GitHub](https://github.com/pnetcloud/plex-ai)
+
 [![Latest Release](https://img.shields.io/github/v/release/pnetcloud/plex-ai?display_name=tag&style=flat-square)](https://github.com/pnetcloud/plex-ai/releases/latest) [![CI](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/github/license/pnetcloud/plex-ai?style=flat-square)](https://github.com/pnetcloud/plex-ai/blob/main/LICENSE)
 
 **[Install](#quickstart)** · **[How it works](#how-it-works)** · **[Chat controls](#use-in-chat)** · **[Request builder](https://pnetcloud.github.io/plex-ai/)** · **[Documentation](docs/README.md)** · **[Releases](https://github.com/pnetcloud/plex-ai/releases/latest)** · **[Report an issue](https://github.com/pnetcloud/plex-ai/issues)**

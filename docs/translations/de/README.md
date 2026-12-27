@@ -10,6 +10,8 @@
 
 Plex ist ein offenes Werkzeug für **Multi-Agenten-Orchestrierung** in OpenAI Codex, Claude Code und Google Antigravity. Geben Sie Ziel und Prüfkriterien vor. Plex wählt Fachrollen aus, koordiniert ihre Arbeit und zeigt die geprüften Ergebnisse.
 
+[Projektseite](https://pnet.cloud/de/projects/plex-ai) · [GitHub](https://github.com/pnetcloud/plex-ai)
+
 [![Latest Release](https://img.shields.io/github/v/release/pnetcloud/plex-ai?display_name=tag&style=flat-square)](https://github.com/pnetcloud/plex-ai/releases/latest) [![CI](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/pnetcloud/plex-ai/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/github/license/pnetcloud/plex-ai?style=flat-square)](https://github.com/pnetcloud/plex-ai/blob/main/LICENSE)
 
 **[Installieren](#quickstart)** · **[Funktionsweise](#how-it-works)** · **[Chat-Steuerung](#use-in-chat)** · **[Befehle erstellen](https://pnetcloud.github.io/plex-ai/)** · **[Dokumentation](index.md)** · **[Releases](https://github.com/pnetcloud/plex-ai/releases/latest)** · **[Problem melden](https://github.com/pnetcloud/plex-ai/issues)**

@@ -1,5 +1,7 @@
 # Plex AI
 
+[Project website](https://pnet.cloud/projects/plex-ai) · [GitHub](https://github.com/pnetcloud/plex-ai)
+
 Coordinate specialized coding agents from a local project. Requires Python 3.11+
 and a client with native role selection. Use one installation method per client.
 
