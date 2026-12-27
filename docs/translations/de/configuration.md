@@ -209,7 +209,7 @@ Setup zeigt andere `.toml`-Agenten im gewählten Geltungsbereich und bietet **Be
 
 ## Arbeitsverzeichnis und native Delegation
 
-Nicht eingecheckte Änderungen allein erfordern keine Bestätigung. Plex erfasst den Ausgangszustand, weist Aufgabendateien zu und bewahrt bestehende Änderungen, auch fremde Abschnitte innerhalb einer zugewiesenen Datei. Diese Erlaubnis wird an Workflows weitergegeben; eine reine Dirty-Tree-Rückfrage ist damit beantwortet. Konflikte blockieren nur betroffene Arbeiten. Plex erstellt keine Worktrees und führt keinen Branchwechsel, Stash, Reset, Clean oder Commit aus, um einen sauberen Zustand herzustellen.
+Plex fragt bei nicht eingecheckten Änderungen allein nicht nach. Erhalten Sie bestehende Änderungen und übergeben Sie Ausgangszustand und Arbeitsumfang. Pflichtfreigaben erfordern eine ausdrückliche Nutzerentscheidung oder einen für diesen Schritt unterstützten und autorisierten automatischen Übergang. Im Auto-Modus läuft unabhängige Arbeit weiter.
 
 Für Codex ergänzt Setup fehlende Werte `hide_spawn_agent_metadata = false` und `tool_namespace = "agents"` unter `[features.multi_agent_v2]`. Wenn weder die Zielkonfiguration noch bekannte geerbte Konfiguration eine Kapazität festlegt, speichert es zusätzlich `agents.max_concurrent_threads_per_session` → `max(16, max_agents)` in derselben Transaktion. Der Tabellenkopf `[agents]` bleibt außerhalb des entfernbaren Blocks, damit persönliche Schlüssel ihren Geltungsbereich behalten.
 

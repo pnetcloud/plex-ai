@@ -12,6 +12,6 @@
 
 用同一版本的 SHA256SUMS 校验文件。源码目录 skills/plex 本身不含团队目录。配置后重新打开会话。如果继承的客户端设置变化，请在目标环境刷新角色。
 
-[GitHub releases](https://github.com/pnetcloud/plex-ai/releases) · [ZIP · v0.27.1](releases/v0.27.1.md) · [Build](../../../plugins/README.md)
+[GitHub releases](https://github.com/pnetcloud/plex-ai/releases) · [ZIP · v0.27.2](releases/v0.27.2.md) · [Build](../../../plugins/README.md)
 
 [← 指南](index.md) · [工作方式对比](comparison.md)

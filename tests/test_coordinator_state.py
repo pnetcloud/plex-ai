@@ -102,6 +102,19 @@ class CoordinatorStateTests(unittest.TestCase):
         self.assertTrue(errors)
         self.assertNotIn("confidential-input", str(errors))
 
+    def test_workspace_scope_cannot_answer_a_workflow_gate(self):
+        policy = (ROOT / "skills/plex/references/interaction.md").read_text()
+        self.assertIn("Plex adds no prompt for uncommitted changes alone", policy)
+        self.assertIn("for that exact gate", policy)
+        self.assertIn("block only dependent work", policy)
+        contract = (ROOT / "teams/bmad/workflow-contract.md").read_text()
+        self.assertIn("A workspace rule never supplies user consent", contract)
+        for file in ("teams/bmad/coordinator.md", "teams/pnet/coordinator.md",
+                     "skills/plex-setup/assets/AGENTS.md.template"):
+            text = (ROOT / file).read_text()
+            self.assertNotIn("dirty-tree authorization", text)
+            self.assertNotIn("pass that authorization", text)
+
     def test_template_is_valid_and_validation_is_read_only(self):
         before = TEMPLATE.read_bytes()
         self.assertEqual(MODULE.validate(self.value), [])

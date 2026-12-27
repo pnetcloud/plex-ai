@@ -12,6 +12,6 @@ Choose one installation method per client. Python 3.11+ is required. Start with 
 
 Verify the selected file against SHA256SUMS from the same release. The source folder skills/plex alone lacks the team catalog. Reopen the client after configuration. Refresh in the destination environment if inherited client settings change.
 
-[GitHub releases](https://github.com/pnetcloud/plex-ai/releases) · [ZIP · v0.27.1](releases/v0.27.1.md) · [Build](../plugins/README.md)
+[GitHub releases](https://github.com/pnetcloud/plex-ai/releases) · [ZIP · v0.27.2](releases/v0.27.2.md) · [Build](../plugins/README.md)
 
 [← Guides](README.md) · [Choosing a workflow](comparison.md)

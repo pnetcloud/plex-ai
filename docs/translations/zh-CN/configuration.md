@@ -179,7 +179,7 @@ Plex 自有任务只使用已检查的活动团队中准确的 `plex-<role>` 名
 
 ## 工作区与原生代理委派
 
-存在未提交的修改本身不需要再次确认。Plex 记录初始状态、分配任务文件，并保留已有修改，包括任务文件中他人的修改片段。此授权会传递给工作流；仅针对工作区不干净的确认已得到回答。冲突只阻塞受影响的工作。Plex 不会为了获得干净的工作区而创建 worktree、切换分支、stash、reset、clean 或 commit。
+Plex 不会仅因存在未提交的修改而要求确认。保留现有修改，并向执行者说明初始状态和工作范围。必要的确认必须由用户明确决定，或使用该步骤支持且已获授权的自动流程。在自动模式下，其他独立任务可以继续。
 
 对于 Codex，安装程序会在 `[features.multi_agent_v2]` 下补充缺失的 `hide_spawn_agent_metadata = false` 和 `tool_namespace = "agents"`。如果目标配置和已检查的继承配置都没有显式容量设置，还会在同一事务中写入 `agents.max_concurrent_threads_per_session` → `max(16, max_agents)`。`[agents]` 表头位于可移除的容量块之外，确保个人键保留正确的作用域。
 

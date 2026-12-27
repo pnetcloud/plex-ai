@@ -12,6 +12,6 @@ Wählen Sie pro Client einen Installationsweg. Python 3.11+ ist erforderlich. Oh
 
 Prüfen Sie die Datei mit SHA256SUMS desselben Releases. Dem Quellordner skills/plex allein fehlt der Teamkatalog. Öffnen Sie eine neue Sitzung. Aktualisieren Sie Rollen bei geänderten geerbten Einstellungen in der Zielumgebung.
 
-[GitHub releases](https://github.com/pnetcloud/plex-ai/releases) · [ZIP · v0.27.1](releases/v0.27.1.md) · [Build](../../../plugins/README.md)
+[GitHub releases](https://github.com/pnetcloud/plex-ai/releases) · [ZIP · v0.27.2](releases/v0.27.2.md) · [Build](../../../plugins/README.md)
 
 [← Anleitungen](index.md) · [Arbeitsweisen im Vergleich](comparison.md)

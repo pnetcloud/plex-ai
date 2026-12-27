@@ -4,6 +4,11 @@ Important changes retained in Plex, grouped by release. Interfaces and configura
 may change before 1.0. Releases through v0.5.4 were previews; v0.5.5 and later are
 regular releases.
 
+## [0.27.2] — 2026-12-27
+
+- Preserve existing edits without treating workspace policy as user consent. Keep mandatory workflow checkpoints in every interaction mode.
+- Require trusted BMad sources and host verification of required isolation. Explain backup contents and retention before applying changes.
+
 ## [0.27.1] — 2026-12-27
 
 - Restrict legacy skill bindings to the bundled role catalog. Verify removal targets independently of project receipts.

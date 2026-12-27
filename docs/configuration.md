@@ -153,7 +153,7 @@ of unattended completion for every BMad workflow.
 
 ## Workspace and native delegation
 
-Existing uncommitted changes alone do not require confirmation. Plex records the initial state, assigns task-owned files and preserves pre-existing changes, including unrelated hunks inside an assigned file. That authorization is passed to workflows; a dirty-tree-only confirmation is already answered. Conflicting edits block affected work only. Plex does not create worktrees, switch branches, stash, reset, clean or commit to make the tree clean.
+Plex adds no prompt for uncommitted changes alone. Preserve existing edits and pass the baseline and write scope to workers. Required workflow confirmations still apply. Only an explicit user decision or an authorized noninteractive transition supported by that step can satisfy them. In Auto, continue independent work while the affected step is blocked.
 
 For Codex, setup manages missing `hide_spawn_agent_metadata = false` and `tool_namespace = "agents"` settings under `[features.multi_agent_v2]`. When no explicit native capacity applies, it also manages `agents.max_concurrent_threads_per_session` → `max(16, max_agents)` in the same config transaction. The `[agents]` header stays outside the removable capacity block so later personal keys keep their table scope.
 
